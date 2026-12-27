@@ -35,6 +35,8 @@ const W={
 'Watch Coach Kiwi on one side and copy the move':['Ek side Coach Kiwi ko dekho aur waisa hi karo','एक साइड कोच कीवी को देखो और वैसा ही करो'],
 'Copy Coach Kiwi. Bigger moves, more stars':['Coach Kiwi ko copy karo. Jitne bade moves, utne zyada stars','कोच कीवी को कॉपी करो। जितने बड़े मूव्स, उतने ज़्यादा स्टार्स'],
 'Sit tall and copy Coach Kiwi, nice and slow':['Seedhe baitho aur aaram se Coach Kiwi ko copy karo','सीधे बैठो और आराम से कोच कीवी को कॉपी करो'],
+/* speed */
+'Slow':'Dheere','Medium':'Medium','Normal':'Normal',
 /* dance party */
 'Dance Party':['Dance Party','डांस पार्टी'],'Dance with Coach Kiwi in neon lights':'Neon lights mein Coach Kiwi ke saath naacho',
 'Dance with Coach Kiwi! Copy each move on the beat and light up':['Coach Kiwi ke saath naacho! Beat par har step copy karo aur chamak jao','कोच कीवी के साथ नाचो! बीट पर हर स्टेप कॉपी करो और चमक जाओ'],
