@@ -573,7 +573,7 @@ function sndUI(){
   document.querySelectorAll('[data-snd]').forEach(b=>{ const k=b.dataset.snd, v=AU[k]; b.classList.toggle('off',!v); b.textContent=T(k==='sfx'?(v?'🔊 Sounds: on':'🔇 Sounds: off'):k==='music'?(v?'🎵 Music: on':'🎵 Music: off'):(v?'🗣️ Coach voice: on':'🤐 Coach voice: off')) }) }
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-snd]'); if(b){ unlockAudio(); setSnd(b.dataset.snd,!AU[b.dataset.snd]); if(b.dataset.snd==='voice'&&AU.voice) say('Hi! I am Coach Kiwi!',{now:true}); else sfx('click') } });
 
-/* ---------- background music: 12 original jazzy loops, kept very quiet ---------- */
+/* ---------- background music: 13 original loops, kept quiet (the dance one is louder, its beat leads the game) ---------- */
 const BGM=(()=>{
 const T={maj7:[0,4,7,11],m7:[0,3,7,10],d7:[0,4,7,10],maj:[0,4,7],m:[0,3,7],d9:[0,4,7,10,14]};
 const N={C:48,Db:49,D:50,Eb:51,E:52,F:53,Gb:54,G:55,Ab:56,A:57,Bb:58,B:59};
@@ -592,9 +592,10 @@ const TR=[
  {bpm:140,sw:.3,ch:['Cmaj7','Ad7','Dm7','Gd7'],bass:'walk',dr:{r:'x.xx.xx.',k:'x...x...',s:'......x.'},keys:{i:'brass',st:[0,3,6],len:.3},lead:{i:'brass',rh:'x.x.x.xx',oct:2}},
  {bpm:112,sw:.1,ch:['C','Ad7','Dd7','Gd7'],bass:'stride',dr:{h:'..x...x.'},keys:{i:'piano',st:[2,6],len:.2},lead:{i:'piano',rh:'xxx.x.xx',oct:2}},
  {bpm:112,sw:0,ch:['F','C','Gd7','C'],bass:'calypso',dr:{k:'x..x..x.',x:'..x..x..',h:'xxxxxxxx'},keys:{i:'pluck',st:[1,3,5,7],len:.15},lead:{i:'steel',rh:'x.xx.xx.',oct:2}},
+ {bpm:108,sw:0,vol:.15,ch:['Am7','Fmaj7','Cmaj7','Gd7'],bass:'octave',dr:{k:'x.x.x.x.',c:'..x...x.',h:'.x.x.x.x'},keys:{i:'organ',st:[1,3,6],len:.2},lead:{i:'square',rh:'x..x..x.',oct:2}},
 ];
 const VOL=.07; // very low: sits under the coach voice and sound effects
-let ac,out,nb,timer=0,cur=-1;
+let ac,out,nb,timer=0,cur=-1,t0=0;
 function env(g,t,a,p,d,s,r,l){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(p,t+a);g.gain.setTargetAtTime(p*s,t+a,d);g.gain.setTargetAtTime(0,t+l,r)}
 function osc(type,f,t,l,v,o={}){const g=ac.createGain(),x=ac.createOscillator();x.type=type;x.frequency.value=f;let d=g;
   if(o.lp){const fl=ac.createBiquadFilter();fl.type='lowpass';fl.frequency.value=o.lp;fl.Q.value=o.q||.7;g.connect(fl);d=fl}
@@ -626,11 +627,11 @@ const rng=s=>()=>(s=(s*16807)%2147483647)/2147483647;
 function start(i){
   stop(); if(i<0) return; cur=i;
   if(!out||out.context!==ac){ out=ac.createGain(); out.connect(ac.destination); nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate); const d=nb.getChannelData(0); for(let j=0;j<d.length;j++) d[j]=Math.random()*2-1 }
-  out.gain.cancelScheduledValues(ac.currentTime); out.gain.setValueAtTime(0,ac.currentTime); out.gain.linearRampToValueAtTime(VOL,ac.currentTime+1.2);
-  const tr=TR[i],e8=60/tr.bpm/2; let step=0,t=ac.currentTime+.1,R=rng(i*99+7),last=72;
+  out.gain.cancelScheduledValues(ac.currentTime); out.gain.setValueAtTime(0,ac.currentTime); out.gain.linearRampToValueAtTime(TR[i].vol||VOL,ac.currentTime+1.2);
+  const tr=TR[i],vol=tr.vol||VOL,e8=60/tr.bpm/2; let step=0,t=t0=ac.currentTime+.1,R=rng(i*99+7),last=72;
   timer=setInterval(()=>{
     let talk=false; try{ talk=speechSynthesis.speaking }catch{} // duck under the coach voice
-    out.gain.setTargetAtTime(talk?VOL*.45:VOL,ac.currentTime,.15);
+    out.gain.setTargetAtTime(talk?vol*.45:vol,ac.currentTime,.15);
     while(t<ac.currentTime+.25){
       const n=tr.ch.length,bar=Math.floor(step/8)%n,s=step%8; if(bar===0&&s===0) R=rng(i*99+7);
       const c=ch(tr.ch[bar]),nx=ch(tr.ch[(bar+1)%n]),tt=t+(s%2?tr.sw*e8:0);
@@ -644,7 +645,7 @@ function start(i){
   },50) }
 function stop(){ clearInterval(timer); timer=0; cur=-1; if(out&&ac){ out.gain.cancelScheduledValues(ac.currentTime); out.gain.setTargetAtTime(0,ac.currentTime,.08) } }
 // which tune fits the screen we are on right now (numbers match the music box page, minus 1)
-const TUNE={wash:11,ninja:7,rope:2,race:2,bunny:2,rps:3,says:4,puddle:4,posep:5,coachPower:7,rocket:7,coachWarm:8,gates:8,coachDesk:10};
+const TUNE={wash:11,ninja:7,rope:2,race:2,bunny:2,rps:3,says:4,puddle:4,posep:5,coachPower:7,rocket:7,coachWarm:8,gates:8,coachDesk:10,dance:12};
 const vis=id=>{const e=document.getElementById(id); return !!e&&e.style.display!==''&&e.style.display!=='none'};
 function want(){
   if(!AU.music||document.hidden) return -1;
@@ -660,7 +661,9 @@ function want(){
   return -1 }
 function tick(){ ac=AU.ctx; if(!ac||ac.state!=='running') return; const w=want(); if(w!==cur) start(w) }
 setInterval(tick,300);
-return {tick,stop,get cur(){return cur}} })();
+// how many beats of tune i you have heard so far (null when it is not playing)
+const beat=i=>cur===i&&ac?.state==='running'?(ac.currentTime-(ac.outputLatency||0)-t0)*TR[i].bpm/60:null;
+return {tick,stop,beat,get cur(){return cur},get t0(){return t0}} })();
 document.addEventListener('pointerdown',()=>unlockAudio(),{capture:true});
 
 function shout(t,col='#ffd23f',x=W/2,y=H*.3){ SH.push({t,col,x,y,life:1}); if(col==='#ff5d8f') sfx('oops'); say(t) }
@@ -1296,32 +1299,34 @@ const MOVES={
     a:()=>!D.shrug(),b:()=>D.shrug(), anim:u=>({shrug:wave(u)})},
 };
 function coachFig(x,y,s,P={},seated=false){
-  const {al=.2,ar=.2,eb=0,ls=0,c=0,kl=0,kr=0,jump=0,tilt=0,shrug=0,lean=0,rope=null,fa=null}=P, wr=[];
+  const {al=.2,ar=.2,eb=0,ls=0,c=0,kl=0,kr=0,jump=0,tilt=0,shrug=0,lean=0,rope=null,fa=null,hip=0}=P, wr=[], J=[];
   g.save(); g.lineCap='round'; g.lineJoin='round';
-  const fy=y-jump*s, hipY=fy-s*.52*(1-c*.38), hx=x+lean*s*.5, shY=hipY-s*.44+shrug*s*.02, shx=x+lean*s, sh=s*.17;
+  const fy=y-jump*s, hipY=fy-s*.52*(1-c*.38), hx=x+lean*s*.5+hip*s, shY=hipY-s*.44+shrug*s*.02, shx=x+lean*s+hip*s*.35, sh=s*.17;
   const SKIN=P.skin||'#ffcfa8', SHIRT=P.shirt||'#3ce0b4', SHORTS=P.shorts||'#2b1d6b', SHOE=P.shoe||'#ff5d8f';
   if(P.cape&&!seated){ g.fillStyle=P.cape; g.beginPath(); g.moveTo(shx-sh,shY); g.lineTo(shx+sh,shY); g.quadraticCurveTo(hx+s*.42,hipY,hx+s*.36,fy-s*.08); g.lineTo(hx-s*.36,fy-s*.08); g.quadraticCurveTo(hx-s*.42,hipY,shx-sh,shY); g.fill() }
   if(!seated){ // legs
-    for(const sd of [-1,1]){ const k=sd<0?kl:kr, fx=hx+sd*(s*.09+ls*s*.22), kx=hx+sd*(s*.08+ls*s*.12+c*s*.14);
+    for(const sd of [-1,1]){ const k=sd<0?kl:kr, fx=hx-hip*s+sd*(s*.09+ls*s*.22), kx=hx-hip*s*.4+sd*(s*.08+ls*s*.12+c*s*.14);
       const ky=k>0?hipY+s*.2-k*s*.12:hipY+(fy-hipY)*.5, fyy=k>0?fy-k*s*.22:fy;
-      g.strokeStyle=SKIN; g.lineWidth=s*.1; g.beginPath(); g.moveTo(hx+sd*s*.07,hipY); g.lineTo(kx,ky); g.lineTo(fx,fyy); g.stroke();
+      g.strokeStyle=SKIN; g.lineWidth=s*.1; g.beginPath(); g.moveTo(hx+sd*s*.07,hipY); g.lineTo(kx,ky); g.lineTo(fx,fyy); g.stroke(); const o=sd<0?0:1; J[23+o]=[hx+sd*s*.1,hipY]; J[25+o]=[kx,ky]; J[27+o]=[fx,fyy];
       g.fillStyle=SHOE; g.beginPath(); g.ellipse(fx+sd*s*.03,fyy+s*.01,s*.08,s*.045,0,0,7); g.fill() }
     g.fillStyle=SHORTS; g.beginPath(); g.roundRect(hx-s*.17,hipY-s*.06,s*.34,s*.15,s*.05); g.fill();
     if(P.tutu){ g.fillStyle=P.tutu; g.beginPath(); for(let i=0;i<=8;i++){ const tx=hx-s*.32+i*s*.08; g.arc(tx,hipY+s*.04,s*.06,0,Math.PI) } g.lineTo(hx+s*.2,hipY-s*.04); g.lineTo(hx-s*.2,hipY-s*.04); g.fill() }
   }
   // arms (angle 0 = down, PI/2 = out, PI = up)
-  for(const [sd,a] of [[-1,al],[1,ar]]){ const sx=shx+sd*sh, sy=shY+s*.04-shrug*s*.08, L1=s*.25, L2=s*.24;
+  const arms=()=>{ for(const [sd,a] of [[-1,al],[1,ar]]){ const sx=shx+sd*sh, sy=shY+s*.04-shrug*s*.08, L1=s*.25, L2=s*.24;
     const ex=sx+sd*Math.sin(a)*L1, ey=sy+Math.cos(a)*L1, a2=fa!=null?(Array.isArray(fa)?fa[sd<0?0:1]:fa):a+eb*(a<1.5?1:-1)*.6, wx=ex+sd*Math.sin(a2)*L2, wy=ey+Math.cos(a2)*L2;
     g.strokeStyle=SHIRT; g.lineWidth=s*.11; g.beginPath(); g.moveTo(sx,sy); g.lineTo(sx+(ex-sx)*.45,sy+(ey-sy)*.45); g.stroke();
     g.strokeStyle=SKIN; g.lineWidth=s*.085; g.beginPath(); g.moveTo(sx+(ex-sx)*.4,sy+(ey-sy)*.4); g.lineTo(ex,ey); g.lineTo(wx,wy); g.stroke();
-    g.fillStyle=P.glove||SKIN; g.beginPath(); g.arc(wx,wy,s*(P.glove?.075:.055),0,7); g.fill(); wr.push([wx,wy])
-    if(P.leaves){ g.fillStyle='#4caf6a'; for(const [dx,dy] of [[0,-1],[-.8,-.4],[.8,-.4]]){ g.beginPath(); g.ellipse(wx+dx*s*.07,wy+dy*s*.07,s*.05,s*.035,dx,0,7); g.fill() } } }
+    g.fillStyle=P.glove||SKIN; g.beginPath(); g.arc(wx,wy,s*(P.glove?.075:.055),0,7); g.fill(); wr.push([wx,wy]); const o=sd<0?0:1; J[11+o]=[sx,sy]; J[13+o]=[ex,ey]; J[15+o]=[wx,wy];
+    if(P.leaves){ g.fillStyle='#4caf6a'; for(const [dx,dy] of [[0,-1],[-.8,-.4],[.8,-.4]]){ g.beginPath(); g.ellipse(wx+dx*s*.07,wy+dy*s*.07,s*.05,s*.035,dx,0,7); g.fill() } } } };
+  if(!P.front) arms();
   if(rope!=null&&Math.sin(rope)>=0) drawRope(wr[0],wr[1],shY-s*.48,y+s*.03,rope,'#ff5d8f',s*.03);
   // body
   g.fillStyle=SHIRT; g.beginPath(); g.moveTo(shx-sh-s*.03,shY); g.quadraticCurveTo(shx,shY-s*.05,shx+sh+s*.03,shY); g.lineTo(hx+s*.16,hipY+s*.02); g.lineTo(hx-s*.16,hipY+s*.02); g.closePath(); g.fill();
   g.fillStyle='#fff'; g.font=`900 ${s*.12}px "Baloo 2",sans-serif`; g.textAlign='center'; g.textBaseline='middle'; g.fillText(P.badge??'K',(shx+hx)/2,(shY+hipY)/2+s*.02);
   if(!P.shirt){ g.strokeStyle='#ffd23f'; g.lineWidth=s*.015; g.beginPath(); g.moveTo(shx-s*.06,shY); g.lineTo(shx,shY+s*.12); g.lineTo(shx+s*.06,shY); g.stroke(); // whistle string
   g.fillStyle='#ffd23f'; g.beginPath(); g.roundRect(shx-s*.025,shY+s*.11,s*.05,s*.04,s*.01); g.fill() }
+  if(P.front) arms();
   // head
   g.translate(shx,shY-s*.2+shrug*s*.06); g.rotate(-tilt*Math.PI/180);
   g.fillStyle=SKIN; g.fillRect(-s*.04,s*.08,s*.08,s*.08);
@@ -1337,15 +1342,17 @@ function coachFig(x,y,s,P={},seated=false){
   g.strokeStyle='#2b1d6b'; g.lineWidth=s*.02; g.beginPath(); g.arc(0,s*.06,s*.05,.2,Math.PI-.2); g.stroke();
   g.restore();
   if(rope!=null&&Math.sin(rope)<0) drawRope(wr[0],wr[1],shY-s*.48,y+s*.03,rope,'#ff5d8f',s*.03);
+  J[0]=[shx,shY-s*.2]; return J;   // where the joints are, numbered like the body tracker
 }
 function splitRects(){ const land=W>H*1.05; return land?{land,coach:[0,0,W/2,H],me:[W/2,0,W/2,H]}:{land,coach:[0,0,W,H/2],me:[0,H/2,W,H/2]} }
 const BONES=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28]];
-function drawMe(r,seated){
+function drawMe(r,seated,lights){   // lights: draws its own body lines (used by Dance Party)
   const [x,y,w,h]=r; g.save(); g.beginPath(); g.rect(x,y,w,h); g.clip();
   if(camOn&&video.readyState>=2){
     const sc=Math.max(w/vw(),h/vh()), ox=x+(w-vw()*sc)/2, oy=y+(h-vh()*sc)/2;
-    g.save(); g.translate(2*x+w,0); g.scale(-1,1); g.filter='saturate(1.15) contrast(1.05) brightness(1.04)'; g.drawImage(video,ox,oy,vw()*sc,vh()*sc); g.restore();
-    const lm=M.lms; if(lm){ const P=i=>[2*x+w-(ox+lm[i].x*vw()*sc), oy+lm[i].y*vh()*sc], vis=i=>(lm[i].visibility??1)>.5;
+    g.save(); g.translate(2*x+w,0); g.scale(-1,1); if(!lights) g.filter='saturate(1.15) contrast(1.05) brightness(1.04)'; g.drawImage(video,ox,oy,vw()*sc,vh()*sc); g.restore();
+    const lm=M.lms; if(lights) lights(lm&&(i=>(lm[i].visibility??1)>.5?[2*x+w-(ox+lm[i].x*vw()*sc), oy+lm[i].y*vh()*sc]:null));
+    else if(lm){ const P=i=>[2*x+w-(ox+lm[i].x*vw()*sc), oy+lm[i].y*vh()*sc], vis=i=>(lm[i].visibility??1)>.5;
       g.strokeStyle='#ffffffcc'; g.lineWidth=Math.max(3,Math.min(w,h)*.012); g.lineCap='round';
       for(const [a,b] of BONES) if(vis(a)&&vis(b)){ g.beginPath(); g.moveTo(...P(a)); g.lineTo(...P(b)); g.stroke() }
       g.fillStyle='#3ce0b4'; for(const i of [11,12,13,14,15,16,23,24,25,26,27,28]) if(vis(i)){ g.beginPath(); g.arc(...P(i),Math.min(w,h)*.014,0,7); g.fill() } }
@@ -1428,6 +1435,133 @@ function coachGame(k,o){
     stats:s=>[['Reps',s.score],['In sync',Math.round((s.syncN?s.syncSum/s.syncN:0)*100)+'%'],['Moves',s.done.length+' / '+s.list.length]]
   },o));
 }
+/* ---------- Dance Party: dance with the coach, your body drawn in neon lights ---------- */
+// Each move is a loop of key poses, one per beat. An arm is [upper arm, forearm] in degrees: 0 down, 90 out, 180 up, below 0 across the body.
+// L = the arm on your left of the screen, for both the coach and you (like a mirror).
+const K=(L,R,o={})=>({L,R,hip:0,lean:0,ls:.5,c:0,kl:0,kr:0,...o}), both=(a,o)=>K(a,a,o), CLAP=[20,-110];
+const DANCE=[
+  {name:'Clap and Open',em:'👏',tip:'Open wide, then clap',k:[both([75,110],{hip:-.09}),both(CLAP,{hip:0}),both([75,110],{hip:.09}),both(CLAP,{hip:0})]},
+  {name:'Butterfly',em:'🦋',tip:'Flap your wings',k:[both([125,105],{hip:-.05}),both([55,75],{c:.25}),both([125,105],{hip:.05}),both([55,75],{c:.25})]},
+  {name:'Disco Point',em:'🕺',tip:'Point up, then across',k:[K([150,150],[45,-45],{hip:.1}),K([-15,-35],[45,-45],{hip:-.1}),K([150,150],[45,-45],{hip:.1}),K([-15,-35],[45,-45],{hip:-.1}),
+    K([45,-45],[150,150],{hip:-.1}),K([45,-45],[-15,-35],{hip:.1}),K([45,-45],[150,150],{hip:-.1}),K([45,-45],[-15,-35],{hip:.1})]},
+  {name:'Ocean Wave',em:'🌊',tip:'Sway your arms up high',k:[K([140,130],[205,215],{hip:-.1,lean:-.05}),both([170,175]),K([205,215],[140,130],{hip:.1,lean:.05}),both([170,175])]},
+  {name:'Robot Rock',em:'🤖',tip:'One arm up, one arm down',k:[K([90,180],[90,0],{lean:-.03}),K([90,0],[90,180],{lean:.03})]},
+  {name:'Bhangra Bounce',em:'🪘',tip:'Hands up, lift your knees',k:[both([120,170],{kl:.9}),both([95,140],{c:.2}),both([120,170],{kr:.9}),both([95,140],{c:.2})]},
+  {name:'Twist',em:'🌪️',tip:'Swing your arms side to side',k:[K([75,95],[15,-85],{hip:.1,c:.25}),K([15,-85],[75,95],{hip:-.1,c:.25})]},
+  {name:'Muscle Groove',em:'💪',tip:'Flex, then open wide',k:[both([90,175],{c:.3}),both([90,90],{hip:-.07}),both([90,175],{c:.3}),both([90,90],{hip:.07})]},
+  {name:'Sky Punch',em:'✊',tip:'Punch up high, swap arms',k:[K([170,175],[35,165],{hip:-.08}),K([35,165],[170,175],{hip:.08})]},
+  {name:'Superstar',em:'⭐',tip:'Clap, open, up high, clap',k:[both(CLAP,{ls:.2}),both([90,90],{ls:.6}),both([140,140],{ls:1}),both([165,195],{ls:.6})]}
+];
+const D_TUNE=12, D_BPM=108, D_LEN=16, D_MOVES=8, D_READY=8, D_IDLE=[both([20,60],{hip:-.05}),both([20,60],{hip:.05})], D_END=both([145,145],{ls:1});
+const dMove=(s,n)=>s.list[Math.floor(n/D_LEN)];
+const dKeyPose=(s,n)=>n<0?D_IDLE[n&1]:n>=D_LEN*D_MOVES?D_END:(k=>k[(n%D_LEN)%k.length])(dMove(s,n).k);
+function dPose(A,B,t){ // snap from one key pose to the next, landing right on the beat
+  const e=(u=>u*u*(3-2*u))(clamp((t-.2)/.8,0,1)), mix=(a,b)=>a+(b-a)*e, rad=Math.PI/180;
+  return {al:mix(A.L[0],B.L[0])*rad,ar:mix(A.R[0],B.R[0])*rad,fa:[mix(A.L[1],B.L[1])*rad,mix(A.R[1],B.R[1])*rad],hip:mix(A.hip,B.hip),lean:mix(A.lean,B.lean),ls:mix(A.ls,B.ls),kl:mix(A.kl,B.kl),kr:mix(A.kr,B.kr),
+    c:mix(A.c,B.c)+.09*(1+Math.cos(t*Math.PI*2)),tilt:-mix(A.hip,B.hip)*70} }
+const D_LOOK={front:true,shirt:'#8a5cff',band:'#ffd23f',badge:'★',shoe:'#59c3ff',shorts:'#ff5d8f'};
+// how well your arms match a key pose, 0 to 1. Compares arm directions, so size and distance do not matter.
+function dMatch(k){
+  if(!camOn) return keyAny()?1:0;
+  const lm=M.lms; if(!lm||!M.upper) return 0; const v=i=>(lm[i].visibility??1)>.5, rad=Math.PI/180;
+  const off=(a,b,sd,deg)=>{ const d=Math.atan2(sd*(lm[b].x-lm[a].x)*M.A,lm[b].y-lm[a].y)-deg*rad; return Math.abs(Math.atan2(Math.sin(d),Math.cos(d))) };
+  const arm=(a,b,c,sd,[up,fore])=>{ if(!v(b)) return 0; const e=v(c)?(off(a,b,sd,up)+off(b,c,sd,fore))/2:off(a,b,sd,up)+.3; return 1-clamp((e-.3)/.9,0,1) };
+  return (arm(11,13,15,1,k.L)+arm(12,14,16,-1,k.R))/2 }
+// how much your hands have moved in the last moment, in shoulder widths. Holding one pose is not dancing.
+function dMoved(s,dt){ s.moved*=Math.exp(-dt/.5); const lm=M.lms; if(!lm||!M.upper){ s.hp=null; return }
+  const h=[[11,15],[12,16]].map(([a,b])=>[(lm[b].x-lm[a].x)*M.A/M.sw,(lm[b].y-lm[a].y)/M.sw]);
+  if(s.hp) h.forEach((p,i)=>{ s.moved+=Math.min(1,Math.hypot(p[0]-s.hp[i][0],p[1]-s.hp[i][1])) }); s.hp=h }
+// neon lights: each limb has its own color, the same on the coach and on you
+const LIMBS=[[[11,13,15,19],325],[[12,14,16,20],190],[[11,12,24,23,11],48],[[23,25,27,31],275],[[24,26,28,32],130]];
+function limbPath(p,ids){ let on=false; g.beginPath(); for(const i of ids){ if(!p[i]){ if(i<19) on=false; continue } if(on) g.lineTo(...p[i]); else g.moveTo(...p[i]); on=true } }
+function neon(p,w,hue,b,{core=true,echo=null}={}){ // no canvas shadows here: they are slow on phones. Stacked see-through strokes glow just as well.
+  g.save(); g.globalCompositeOperation='lighter'; g.lineCap='round'; g.lineJoin='round';
+  if(echo) for(const [q,a] of echo) for(const [ids,h] of LIMBS){ if(h===48) continue; g.strokeStyle=`hsla(${h+hue+a*90},100%,60%,${a*.34})`; g.lineWidth=w*1.5*a; limbPath(q,ids); g.stroke() }
+  for(const [ids,h] of LIMBS){ const c=`${(h+hue)%360},100%`; limbPath(p,ids);
+    g.strokeStyle=`hsla(${c},55%,.2)`; g.lineWidth=w*3.6; g.stroke(); g.strokeStyle=`hsla(${c},58%,.55)`; g.lineWidth=w*1.7; g.stroke();
+    if(!core) continue; g.strokeStyle=`hsla(${c},90%,.95)`; g.lineWidth=w*.55; g.stroke();
+    // a light that runs down the limb on every beat
+    const L=ids.map(i=>p[i]).filter(Boolean); if(L.length>1){ const u=((b%1)+1)%1*(L.length-1), i=Math.min(L.length-2,Math.floor(u)), f=u-i, x=L[i][0]+(L[i+1][0]-L[i][0])*f, y=L[i][1]+(L[i+1][1]-L[i][1])*f;
+      g.fillStyle=`hsla(${c},60%,.5)`; g.beginPath(); g.arc(x,y,w*1.9,0,7); g.fill(); g.fillStyle='#fff'; g.beginPath(); g.arc(x,y,w*.75,0,7); g.fill() } }
+  if(core&&p[0]){ const r=p[7]&&p[8]?Math.hypot(p[7][0]-p[8][0],p[7][1]-p[8][1])*.8:p[11]&&p[12]?Math.hypot(p[11][0]-p[12][0],p[11][1]-p[12][1])*.36:w*6;
+    for(const [lw,a,l] of [[3,.2,55],[1.4,.55,58],[.5,.95,90]]){ g.strokeStyle=`hsla(${(48+hue)%360},100%,${l}%,${a})`; g.lineWidth=w*lw; g.beginPath(); g.ellipse(p[0][0],p[0][1]-r*.15,r,r*1.25,0,0,7); g.stroke() } }
+  g.restore() }
+function danceFloor(x,y,w,h,fy,b,hue){ // dark stage, slow spotlights, and floor tiles that change color on the beat
+  const gr=g.createLinearGradient(0,y,0,y+h); gr.addColorStop(0,'#160b3d'); gr.addColorStop(1,'#3d1470'); g.fillStyle=gr; g.fillRect(x,y,w,h);
+  g.save(); g.globalCompositeOperation='lighter';
+  for(let i=0;i<4;i++){ const sx=x+w*(i+.5)/4, a=Math.sin(b*Math.PI/8+i*1.7)*.35, tx=sx+Math.sin(a)*h; g.fillStyle=`hsla(${(i*90+hue)%360},100%,60%,.13)`; g.beginPath(); g.moveTo(sx-w*.01,y); g.lineTo(sx+w*.01,y); g.lineTo(tx+w*.13,y+h); g.lineTo(tx-w*.13,y+h); g.fill() }
+  g.restore();
+  const top=fy-h*.05, n=8, rows=3, bot=y+h, cx=x+w/2, X=(c,q)=>cx+(c-n/2)*w*(.13+.13*q), Y=q=>top+(bot-top)*q*q, bi=Math.floor(b), k=1-(b-bi);
+  for(let r=0;r<rows;r++) for(let c=0;c<n;c++){ const q=r/rows, q2=(r+1)/rows, lit=((c*3+r*5+bi)%4+4)%4===0;
+    g.fillStyle=`hsl(${(c*40+r*70+bi*30)%360},85%,${lit?34+18*k:24}%)`; g.beginPath(); g.moveTo(X(c,q),Y(q)); g.lineTo(X(c+1,q)-2,Y(q)); g.lineTo(X(c+1,q2)-2,Y(q2)-2); g.lineTo(X(c,q2),Y(q2)-2); g.fill() } }
+function sparks(x,y,hue,n){ for(let i=0;i<n;i++){ const a=Math.random()*7, sp=U*rnd(.12,.4); FX.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-U*.1,t:.8,col:`hsl(${hue+rnd(-30,30)},100%,70%)`,r:U*rnd(.005,.011),sq:false}) } }
+
+def('dance',{name:'Dance Party',em:'💃',col:'#c79bff',blurb:'Dance with Coach Kiwi in neon lights!',tag:'both',secs:0,split:true,coach:true,jumpThr:.5,
+  how:'Dance with Coach Kiwi! Copy each move on the beat and light up!',
+  // an easy move first, the big one last, and a new mix in between every time
+  init(){ const mid=DANCE.slice(2,-1); for(let i=mid.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [mid[i],mid[j]]=[mid[j],mid[i]] }
+    return {score:0,b:-D_READY,j:0,best:{},list:[pick(DANCE.slice(0,2)),...mid.slice(0,D_MOVES-2),DANCE.at(-1)],hits:0,perf:0,streak:0,top:0,groove:.4,word:'',wordT:0,flash:0,said:-99,p:[],trail:[],trailT:0,drawT:0,slow:.016,lite:false,sum:0,moved:0,hp:null} },
+  update(s,dt){
+    // follow the music. If the music is off, keep our own beat.
+    s.b+=dt*D_BPM/60; const mb=BGM.beat(D_TUNE);
+    if(mb!=null){ const near=(x,m)=>{ const d=(((mb-x)%m)+m)%m; return d>m/2?d-m:d };
+      if(s.t0!==BGM.t0){ s.t0=BGM.t0; s.b+=near(s.b,4) } else s.b+=near(s.b,1)*Math.min(1,dt*6) }
+    s.slow+=(dt-s.slow)*.02; if(s.slow>.05) s.lite=true;   // slow phone: fewer lights
+    s.wordT=Math.max(0,s.wordT-dt); s.flash=Math.max(0,s.flash-dt*3);
+    const end=D_LEN*D_MOVES, bi=Math.floor(s.b);
+    // the coach talks a little ahead of the beat
+    if(bi>s.said){ s.said=bi; const at=((bi%D_LEN)+D_LEN)%D_LEN, i=Math.floor(bi/D_LEN);
+      if(!s.intro){ s.intro=true; say(`First up: ${s.list[0].name}! ${s.list[0].tip}.`,{now:true}) } else if(bi===-4) say('Five, six, seven, eight!',{now:true});
+      else if(bi===end) { say('What a dance!',{now:true}); const r=splitRects().me; burst(r[0]+r[2]/2,r[1]+r[3]*.4) }
+      else if(bi>=0&&bi<end){ if(at===12&&s.list[i+1]) say(`Next: ${s.list[i+1].name}!`,{now:true}); else if(at===2) say(s.list[i].tip,{now:true});
+        else if(at===8) say(s.groove>.45?pick(['Super dancing!','You have got the moves!','Love that groove!']):'Watch me and copy!') } }
+    // one check per beat: the best match from just before the beat until three quarters of a beat after it
+    dMoved(s,dt);
+    for(const n of [bi,bi+1]) if(n>=s.j&&n<end&&s.b>n-.3&&(!camOn||s.moved>1.2)) s.best[n]=Math.max(s.best[n]||0,dMatch(dKeyPose(s,n)));
+    while(s.j<end&&s.b>s.j+.75){ const m=s.best[s.j]||0, r=splitRects().me; delete s.best[s.j]; s.j++;
+      const pts=m>=.75?10:m>=.5?5:0; s.score+=pts; s.sum+=pts/10; s.groove+=((pts/10)-s.groove)*.18;
+      if(pts){ s.hits++; if(pts===10) s.perf++; s.streak++; s.top=Math.max(s.top,s.streak); s.word=pts===10?'Perfect!':'Good!'; s.wordT=.42; s.flash=pts/10;
+        if(pts===10&&!s.lite) for(const [i,h] of [[15,325],[16,190]]) if(s.p[i]) sparks(...s.p[i],h,4);
+        if(s.streak%16===0){ sfx('go'); shout(s.streak+' in a row!','#ffd23f',r[0]+r[2]/2,r[1]+r[3]*.45); burst(r[0]+r[2]/2,r[1]+r[3]*.45) } }
+      else { s.streak=0; s.word='' } } },
+  draw(s){ const R=splitRects(), [x,y,w,h]=R.coach, u0=Math.min(w,h), now=performance.now(), b=phase==='play'?s.b:-D_READY-8+(now/1000*D_BPM/60)%8, hue=now/60%360, n=Math.floor(b), end=D_LEN*D_MOVES;
+    const ddt=Math.min(.1,(now-s.drawT)/1000); s.drawT=now;
+    const i=clamp(Math.floor(b/D_LEN),0,D_MOVES-1), mv=s.list[i], nx=s.list[i+1], at=b-i*D_LEN;
+    // coach side
+    g.save(); g.beginPath(); g.rect(x,y,w,h); g.clip();
+    const topPad=R.land?u0*.27:u0*.4, botPad=u0*.13, figH=h-topPad-botPad, cs=Math.min(figH*.68,w*.5), fy=y+topPad+figH*.99, cx=x+w/2, ty=y+(R.land?u0*.16:u0*.29);
+    danceFloor(x,y,w,h,fy,b,hue);
+    const P={...dPose(dKeyPose(s,n),dKeyPose(s,n+1),b-n),...D_LOOK};   // an invisible first pass finds the joints, so the glow can sit behind the coach
+    g.globalAlpha=0; const joints=coachFig(cx,fy,cs,P); g.globalAlpha=1; neon(joints,cs*.075,hue,b,{core:false}); coachFig(cx,fy,cs,P);
+    text(mv.em+' '+mv.name,cx,ty,u0*.075,'#fff');
+    for(let k=0;k<4;k++){ const on=((n%4)+4)%4===k; g.fillStyle=on?'#ffd23f':'#ffffff44'; g.beginPath(); g.arc(cx+(k-1.5)*u0*.05,ty+u0*.065,u0*(on?.016:.011),0,7); g.fill() }
+    text(mv.tip,cx,y+h-botPad*.5,u0*.05,'#fff');
+    if(phase==='play'&&nx&&at>=D_LEN-5&&b<end){ // a small coach shows what comes next
+      const cw=u0*.25, ch=cw*1.25, px=x+w-cw-u0*.03, py=y+h-ch-botPad-u0*.02; g.fillStyle='#fffffff0'; g.beginPath(); g.roundRect(px,py,cw,ch,cw*.14); g.fill();
+      coachFig(px+cw/2,py+ch*.95,cw*.62,{...dPose(nx.k[n%nx.k.length],nx.k[(n+1)%nx.k.length],b-n),...D_LOOK}); text('Next',px+cw/2,py+ch*.02,u0*.042,'#ffd23f') }
+    g.restore();
+    // your side
+    const [mx,my,mw,mh]=R.me, m0=Math.min(mw,mh), mid=mx+mw/2;
+    drawMe(R.me,false,P=>{ g.fillStyle='#12063a8c'; g.fillRect(mx,my,mw,mh); if(!P){ s.p=[]; s.trail.length=0; return }
+      const k=1-Math.exp(-ddt*28); for(let j=0;j<33;j++){ const q=P(j), o=s.p[j]; s.p[j]=q?o?[o[0]+(q[0]-o[0])*k,o[1]+(q[1]-o[1])*k]:q:null }
+      if(now-s.trailT>65){ s.trailT=now; s.trail.push([s.p.slice(),now]); if(s.trail.length>7) s.trail.shift() }
+      const lw=Math.max(3.5,M.sw*mh*.05)*(1+.5*s.flash);
+      neon(s.p,lw,hue,b,{echo:s.lite?null:s.trail.map(([q,t])=>[q,clamp(1-(now-t)/520,0,1)])}) });
+    if(phase!=='play'){} else if(b<0){ text('Get ready!',mid,my+mh*.4,m0*.1,'#ffd23f'); text(b<-4?'Watch Coach Kiwi, then copy!':String(clamp(n+9,5,8)),mid,my+mh*.56,b<-4?m0*.05:m0*.17,'#fff') }
+    else { const bw=mw*.56, bx=mx+(mw-bw)/2, by=my+(R.land?m0*.2:m0*.06), bh=m0*.045;
+      g.fillStyle='#0008'; g.beginPath(); g.roundRect(bx,by,bw,bh,bh/2); g.fill();
+      const gr=g.createLinearGradient(bx,0,bx+bw,0); ['#59c3ff','#3ce0b4','#ffd23f','#ff5d8f'].forEach((c,j)=>gr.addColorStop(j/3,c)); g.fillStyle=gr; g.beginPath(); g.roundRect(bx,by,Math.max(bh,bw*s.groove),bh,bh/2); g.fill();
+      text(s.groove>.6?'On the beat! 🔥':s.groove>.3?'Almost!':'Copy the coach',mid,by+m0*.095,m0*.045,'#fff');
+      if(s.wordT>0) text(s.word,mid,my+mh*.86,m0*(s.word==='Perfect!'?.1:.075)*(1+s.wordT*.4),s.word==='Perfect!'?'#ffd23f':'#3ce0b4');
+      if(s.streak>3) text('🔥 '+s.streak+' streak',mx+m0*.2,my+mh-m0*.06,m0*.055,'#fff');
+      ring(bx-m0*.08,by+bh/2,m0*.04,1-clamp(b/end,0,1),'#fff','#ffffff44') }
+    g.fillStyle='#fff'; if(R.land) g.fillRect(W/2-1.5,0,3,H); else g.fillRect(0,H/2-1.5,W,3) },
+  world(){}, fx(){}, hud:()=>[],
+  done:s=>s.b>=D_LEN*D_MOVES+4,
+  stars:s=>{ const m=s.sum/(D_LEN*D_MOVES); return m>=.6?3:m>=.3?2:1 },
+  kcal:s=>Math.round((s._dur||0)/60*(2+4*s.sum/(D_LEN*D_MOVES))), reps:s=>({stretch:s.hits}),
+  stats:s=>[['On the beat',Math.round(s.hits/(D_LEN*D_MOVES)*100)+'%'],['Perfect',s.perf],['Best streak',s.top]]
+});
 coachGame('coachWarm',{name:'Warm-up with Coach',em:'🧢',col:'#ffd23f',blurb:'Copy Coach Kiwi, 5 easy moves',moves:['march','reach','plane','side','squat'],
   how:'Watch Coach Kiwi on one side and copy the move!'});
 coachGame('coachPower',{name:'Power Moves',em:'💪',col:'#ff9a3d',blurb:'Jacks, rope jumps and a star!',moves:['jacks','rope','squat','march','star','rope'],
@@ -1453,6 +1587,7 @@ const META={
   posep:{area:'Whole body',len:'1 minute',low:true,steps:[STAND1,'A cartoon friend strikes a pose: superhero, ninja, robot, ballerina and more.','Copy it fast! Quicker copies get more points.']},
   rps:{area:'Hands and fingers',len:'First to 3 wins',low:true,steps:['Sit where the camera sees your hand.','Rock: make a fist. Paper: open your hand. Scissors: hold up two fingers.','Make your hand sign when Kiwi says "Shoot!" and see who wins.']},
   says:{area:'Whole body',len:'Until 3 hearts are gone',low:true,steps:[STAND1,'Kiwi tells you a move. Listen carefully!','Only do it if Kiwi says "Kiwi says". If not, stay still!']},
+  dance:{area:'Whole body',len:'About 1 min',low:true,steps:['Stand where the camera sees your head, arms and hips.','Coach Kiwi dances on one side. Copy each move on the beat!','Your body lights up in neon colors. Stay on the beat for a big streak!']},
   coachWarm:{area:'Whole body',len:'About 2 min',low:true,steps:[STAND1,'Coach Kiwi shows each move on one side of the screen.','Copy the coach. Stay in sync for more stars!']},
   coachPower:{area:'Whole body',len:'About 3 min',low:false,steps:[STAND1,'Coach Kiwi shows each move on one side of the screen.','Copy the coach. Big moves, more stars!']},
   coachDesk:{area:'Neck, shoulders and arms',len:'About 2 min',low:true,steps:['Sit tall where the camera sees your head and shoulders.','Coach Kiwi shows each stretch.','Copy slowly and stay in sync.']}

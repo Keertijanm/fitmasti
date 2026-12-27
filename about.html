@@ -124,7 +124,7 @@ footer{text-align:center;font-size:14px;opacity:.8;padding:10px 0 30px}
   <h2>Features kids and parents love</h2>
   <div class="grid">
    <div class="card"><b class="e">🎮</b><h3>Body movement games</h3><p>Bunny Bounce, Rope Jump, Ninja Spots, Bubble Pop and more: a jumping game online with no rope needed!</p></div>
-   <div class="card"><b class="e">🧑‍🏫</b><h3>Follow the coach</h3><p>Split-screen workouts: copy Coach Kiwi on one side while you see yourself on the other.</p></div>
+   <div class="card"><b class="e">🧑‍🏫</b><h3>Follow the coach</h3><p>Split-screen workouts and a neon Dance Party: copy Coach Kiwi on one side while you see yourself on the other.</p></div>
    <div class="card"><b class="e">🎉</b><h3>Party games</h3><p>Pose Party with cartoon heroes, and Kiwi Says: only move when Kiwi says!</p></div>
    <div class="card"><b class="e">🪑</b><h3>Sit &amp; play</h3><p>Rock Paper Scissors with real hand signs, gentle desk stretches and seated games for classrooms, offices and sofas.</p></div>
    <div class="card"><b class="e">🗣️</b><h3>Cheerful coach voice</h3><p>Counting, instructions and praise, plus cute sounds and soft background music.</p></div>
@@ -151,7 +151,7 @@ footer{text-align:center;font-size:14px;opacity:.8;padding:10px 0 30px}
    <div class="card stat"><b class="e">👀</b><h3 id="stVisits">…</h3><p>visits to FitMasti</p></div>
    <div class="card stat"><b class="e">🎮</b><h3 id="stPlays">…</h3><p>games started</p></div>
    <div class="card stat"><b class="e">🏅</b><h3 id="stDone">…</h3><p>games finished</p></div>
-   <div class="card stat"><b class="e">🕹️</b><h3>17</h3><p>motion games to play</p></div>
+   <div class="card stat"><b class="e">🕹️</b><h3>18</h3><p>motion games to play</p></div>
   </div>
   <h3 class="toph">Most played games</h3>
   <div id="stTop" class="top5"><p class="muted">Loading the latest numbers…</p></div>
@@ -409,7 +409,7 @@ window.__film={frame,DUR,async audioWav(){ const sr=44100, oc=new OfflineAudioCo
 <script>
 /* public, anonymous counts from GoatCounter */
 (()=>{ const GC='https://fitmasti.goatcounter.com/counter/', MIN=10;
- const G=[['bunny','Bunny Bounce','🐰'],['rope','Rope Skip','🪢'],['race','Turbo Feet','🏁'],['rocket','Rocket Squat','🚀'],['puddle','Puddle Hop','🐸'],['gates','Magic Gates','🌀'],['bubbles','Bubble Pop','🫧'],['ninja','Ninja Spots','🥷'],['wash','Window Wash','🧽'],['kite','Kite Flyer','🪁'],['garden','Tilt Garden','🌷'],['posep','Pose Party','🦸'],['rps','Rock Paper Scissors','✊'],['says','Kiwi Says','🗣️'],['coachWarm','Warm-up with Coach','🧢'],['coachPower','Power Moves','💪'],['coachDesk','Desk Stretch','🪑']];
+ const G=[['bunny','Bunny Bounce','🐰'],['rope','Rope Skip','🪢'],['race','Turbo Feet','🏁'],['rocket','Rocket Squat','🚀'],['puddle','Puddle Hop','🐸'],['gates','Magic Gates','🌀'],['bubbles','Bubble Pop','🫧'],['ninja','Ninja Spots','🥷'],['wash','Window Wash','🧽'],['kite','Kite Flyer','🪁'],['garden','Tilt Garden','🌷'],['posep','Pose Party','🦸'],['rps','Rock Paper Scissors','✊'],['says','Kiwi Says','🗣️'],['dance','Dance Party','💃'],['coachWarm','Warm-up with Coach','🧢'],['coachPower','Power Moves','💪'],['coachDesk','Desk Stretch','🪑']];
  const num=p=>fetch(GC+encodeURIComponent(p)+'.json').then(r=>r.ok?r.json():null).then(d=>parseInt(String(d?.count||'0').replace(/\D/g,''))||0).catch(()=>0);
  const show=n=>n>=MIN?n.toLocaleString('en-IN')+'+':T('Coming soon');
  Promise.all([num('/fitmasti/'),num('/fitmasti/about.html'),...G.map(g=>num('play-'+g[0])),...G.map(g=>num('finish-'+g[0]))]).then(v=>{ const draw=()=>{
