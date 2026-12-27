@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>FitMasti – Pick our music!</title>
+<style>
+:root{--ink:#2b2350;--bg:#fff8e7}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Baloo 2","Nunito",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{text-align:center;padding:22px 16px 8px}
+h1{margin:0;font-size:30px}
+header p{margin:6px 0 0;opacity:.8}
+.bar{display:flex;gap:10px;justify-content:center;align-items:center;margin:12px 0 4px;flex-wrap:wrap}
+.bar button{border:0;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;background:#2b2350;color:#fff;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;padding:14px;max-width:1100px;margin:0 auto}
+.card{background:#fff;border-radius:22px;padding:14px 14px 12px;box-shadow:0 4px 0 rgba(43,35,80,.12);display:flex;gap:12px;align-items:center;border:3px solid transparent;transition:.15s}
+.card.on{border-color:var(--c);transform:translateY(-2px)}
+.num{font-weight:800;font-size:13px;opacity:.6}
+.emo{font-size:38px;width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:var(--c)}
+.info{flex:1;min-width:0}
+.info b{display:block;font-size:18px;line-height:1.1}
+.info small{display:block;opacity:.75;margin-top:2px}
+.info i{display:block;font-style:normal;font-size:12px;margin-top:4px;opacity:.6}
+.play{width:52px;height:52px;border-radius:50%;border:0;background:var(--c);font-size:22px;cursor:pointer;flex:none}
+.eq{display:inline-flex;gap:2px;height:12px;align-items:flex-end;margin-left:6px;vertical-align:middle}
+.eq span{width:3px;background:var(--ink);height:3px}
+.card.on .eq span{animation:eq .5s infinite alternate}
+.card.on .eq span:nth-child(2){animation-delay:.15s}.card.on .eq span:nth-child(3){animation-delay:.3s}
+@keyframes eq{to{height:12px}}
+footer{text-align:center;font-size:13px;opacity:.7;padding:10px 16px 30px}
+</style></head>
+<body>
+<header>
+  <h1>🎷 FitMasti Music Box</h1>
+  <p>Tap ▶ to listen. Tell us the numbers you like and which screen each one should play on!</p>
+  <div class="bar"><button id="stop">⏹ Stop</button><label>🔊 <input id="vol" type="range" min="0" max="1" step="0.05" value="0.7"></label></div>
+</header>
+<div class="grid" id="grid"></div>
+<footer>All tunes are original and made live in your browser. No downloads, free to use in FitMasti.</footer>
+<script>
+// ---------- music helpers ----------
+const T={maj7:[0,4,7,11],m7:[0,3,7,10],d7:[0,4,7,10],maj:[0,4,7],m:[0,3,7],six:[0,4,7,9],m6:[0,3,7,9],d9:[0,4,7,10,14],sus:[0,5,7,10]};
+const N={C:48,Db:49,D:50,Eb:51,E:52,F:53,Gb:54,G:55,Ab:56,A:57,Bb:58,B:59};
+function ch(s){const m=s.match(/^([A-G]b?)(.*)$/);return{root:N[m[1]],t:T[m[2]||'maj']};}
+const hz=m=>440*Math.pow(2,(m-69)/12);
+
+// ---------- tracks (8 steps = 8th notes per bar) ----------
+const TRACKS=[
+ {n:'Sunny Scat Swing',e:'☀️',c:'#ffd84d',d:'Easy happy swing',g:'Home page, menus',bpm:132,sw:.33,
+  ch:['Fmaj7','Dm7','Gm7','C7'],bass:'walk',dr:{r:'x.xx.xx.',k:'x...x...',h:'..x...x.'},keys:{i:'ep',st:[1,5],len:.6},lead:{i:'vibe',rh:'x.x..x.x',oct:2}},
+ {n:'Bubblegum Bossa',e:'🍬',c:'#ff9ecf',d:'Gentle bouncy bossa',g:'Game detail, camera check',bpm:118,sw:0,
+  ch:['Cmaj7','Am7','Dm7','G7'],bass:'bossa',dr:{x:'x..x..x.',h:'xxxxxxxx',k:'x..xx..x'},keys:{i:'pluck',st:[0,3,6],len:.35},lead:{i:'flute',rh:'x...x.x.',oct:2}},
+ {n:'Hoppy Boogie',e:'🐰',c:'#9be36d',d:'Rolling boogie-woogie piano',g:'Rope jump, Turbo Feet',bpm:150,sw:.3,
+  ch:['C7','C7','F7','C7','G7','F7','C7','G7'].map(s=>s.replace('7','d7')),bass:'boogie',dr:{s:'..x...x.',k:'x...x...',h:'xxxxxxxx'},keys:{i:'piano',st:[1,3,5,7],len:.2},lead:null},
+ {n:'Jelly Bean Jive',e:'🍭',c:'#c7a4ff',d:'Fast, giggly swing with vibes',g:'Party games, Rock Paper Scissors',bpm:176,sw:.33,
+  ch:['Bbmaj7','Gm7','Cm7','F7'].map(s=>s.replace(/7$/,'d7').replace('majd7','maj7').replace('md7','m7')),bass:'walk',dr:{r:'x.xx.xx.',k:'x.......',s:'......x.'},keys:{i:'ep',st:[1,4],len:.4},lead:{i:'vibe',rh:'xxx.x.xx',oct:2}},
+ {n:'Tiptoe Cartoon Sneak',e:'🐾',c:'#7fd6ff',d:'Sneaky, funny tiptoe walk',g:'Kiwi Says, Freeze games',bpm:104,sw:.2,
+  ch:['Am','Am','Dm','E7'].map(s=>s.replace('E7','Ed7')),bass:'pizz',dr:{x:'..x...x.',h:'x.x.x.x.'},keys:{i:'pluck',st:[0,4],len:.2},lead:{i:'clar',rh:'x.x.x..x',oct:1}},
+ {n:'Funky Monkey',e:'🐒',c:'#ffb259',d:'Groovy funk with a wah feel',g:'Pose Party, dance moves',bpm:104,sw:0,
+  ch:['Ed9','Ed9','Ad9','Ed9'],bass:'funk',dr:{k:'x..x.x..',s:'..x...x.',h:'xxxxxxxx'},keys:{i:'organ',st:[1,2,5],len:.15},lead:{i:'brass',rh:'....x.xx',oct:1}},
+ {n:'Lazy Lemonade Lounge',e:'🍋',c:'#fff176',d:'Slow, calm and comfy',g:'Rest breaks, cool-down',bpm:78,sw:.25,
+  ch:['Dm7','G7','Cmaj7','Amaj7'.replace('maj7','m7')].map(s=>s.replace('G7','Gd7')),bass:'two',dr:{x:'....x...',h:'x.x.x.x.'},keys:{i:'ep',st:[0,3],len:1.2},lead:{i:'vibe',rh:'x...x...',oct:2}},
+ {n:'Disco Dino',e:'🦖',c:'#ff7a7a',d:'Four-on-the-floor party beat',g:'Coach workouts (power)',bpm:120,sw:0,
+  ch:['Am7','Dm7','Gd7','Cmaj7'],bass:'octave',dr:{k:'x.x.x.x.',c:'..x...x.',h:'.x.x.x.x'},keys:{i:'brass',st:[1,6],len:.2},lead:{i:'square',rh:'x.xx.x.x',oct:2}},
+ {n:'Marching Band Bounce',e:'🥁',c:'#8ad1c2',d:'Proud parade, two-step beat',g:'Warm-up, Follow the coach',bpm:116,sw:0,
+  ch:['Bb','F','Bb','F'],bass:'tuba',dr:{k:'x...x...',s:'..x...xx',h:'x.x.x.x.'},keys:{i:'brass',st:[2,6],len:.25},lead:{i:'flute',rh:'x.x.xxx.',oct:2}},
+ {n:'Victory Jazz Hands',e:'🏆',c:'#ffcf3f',d:'Big shiny "you did it!" tune',g:'Win / results screen',bpm:140,sw:.3,
+  ch:['Cmaj7','Ad7','Dm7','Gd7'],bass:'walk',dr:{r:'x.xx.xx.',k:'x...x...',s:'......x.'},keys:{i:'brass',st:[0,3,6],len:.3},lead:{i:'brass',rh:'x.x.x.xx',oct:2}},
+ {n:'Rainbow Ragtime',e:'🌈',c:'#b8e986',d:'Old-time bouncy piano',g:'Sit & play games',bpm:112,sw:.1,
+  ch:['C','Ad7','Dd7','Gd7'],bass:'stride',dr:{h:'..x...x.'},keys:{i:'piano',st:[2,6],len:.2},lead:{i:'piano',rh:'xxx.x.xx',oct:2}},
+ {n:'Coconut Calypso',e:'🥥',c:'#5ad1a3',d:'Sunny island steel drums',g:'Profile, Add to Home screen',bpm:112,sw:0,
+  ch:['F','C','Gd7','C'],bass:'calypso',dr:{k:'x..x..x.',x:'..x..x..',h:'xxxxxxxx'},keys:{i:'pluck',st:[1,3,5,7],len:.15},lead:{i:'steel',rh:'x.xx.xx.',oct:2}},
+];
+
+// ---------- audio engine ----------
+let ac,master,comp,noiseBuf,cur=null,timer=null;
+function initAudio(){
+  if(ac)return;
+  ac=new (window.AudioContext||window.webkitAudioContext)();
+  comp=ac.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;comp.connect(ac.destination);
+  master=ac.createGain();master.gain.value=+vol.value*.6;master.connect(comp);
+  noiseBuf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+}
+function env(g,t,a,peak,dec,sus,rel,len){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.setTargetAtTime(peak*sus,t+a,dec);g.gain.setTargetAtTime(0,t+len,rel);}
+function osc(type,f,t,len,vol,o={}){
+  const g=ac.createGain(),x=ac.createOscillator();x.type=type;x.frequency.value=f;
+  let out=g;
+  if(o.lp){const fl=ac.createBiquadFilter();fl.type='lowpass';fl.frequency.value=o.lp;fl.Q.value=o.q||.7;g.connect(fl);out=fl;}
+  out.connect(master);x.connect(g);
+  env(g,t,o.a||.005,vol,o.d||.15,o.s??.4,o.r||.08,len);
+  if(o.vib){const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=o.vib;lg.gain.value=f*.006;l.connect(lg);lg.connect(x.frequency);l.start(t);l.stop(t+len+.6);}
+  if(o.trem){const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=o.trem;lg.gain.value=vol*.35;l.connect(lg);lg.connect(g.gain);l.start(t);l.stop(t+len+.6);}
+  x.start(t);x.stop(t+len+.6);
+}
+function fm(f,t,len,vol,ratio,idx,o={}){
+  const c=ac.createOscillator(),m=ac.createOscillator(),mg=ac.createGain(),g=ac.createGain();
+  c.frequency.value=f;m.frequency.value=f*ratio;mg.gain.setValueAtTime(f*idx,t);mg.gain.exponentialRampToValueAtTime(f*idx*.08+1,t+(o.md||.4));
+  m.connect(mg);mg.connect(c.frequency);c.connect(g);g.connect(master);
+  env(g,t,o.a||.004,vol,o.d||.3,o.s??.3,o.r||.15,len);
+  c.start(t);m.start(t);c.stop(t+len+.8);m.stop(t+len+.8);
+}
+const INST={
+  ep:(f,t,l,v)=>fm(f,t,l,v*.5,1,1.2,{d:.5,s:.35,r:.3,trem:0}),
+  vibe:(f,t,l,v)=>osc('sine',f,t,l,v*.45,{d:.6,s:.3,r:.4,trem:5.5}),
+  piano:(f,t,l,v)=>fm(f,t,l,v*.45,2,.9,{d:.25,s:.2,r:.15,md:.2}),
+  pluck:(f,t,l,v)=>osc('triangle',f,t,l,v*.5,{d:.08,s:.1,r:.06,lp:2400}),
+  organ:(f,t,l,v)=>{osc('square',f,t,l,v*.13,{a:.01,s:.9,lp:1800});osc('sine',f*2,t,l,v*.15,{a:.01,s:.9});},
+  brass:(f,t,l,v)=>osc('sawtooth',f,t,l,v*.25,{a:.03,d:.2,s:.6,lp:1600,q:2,vib:5}),
+  flute:(f,t,l,v)=>osc('sine',f,t,l,v*.4,{a:.04,s:.8,vib:5.5,r:.1}),
+  clar:(f,t,l,v)=>osc('square',f,t,l,v*.18,{a:.02,s:.7,lp:1200}),
+  square:(f,t,l,v)=>osc('square',f,t,l,v*.14,{d:.1,s:.4,lp:3000}),
+  steel:(f,t,l,v)=>fm(f,t,l,v*.5,3.5,1.5,{d:.25,s:.15,r:.2,md:.15}),
+  bass:(f,t,l,v)=>{osc('triangle',f,t,l,v*.7,{d:.2,s:.5,lp:700});osc('sine',f,t,l,v*.5,{d:.25,s:.5});},
+};
+function drum(k,t){
+  if(k==='k'){const x=ac.createOscillator(),g=ac.createGain();x.frequency.setValueAtTime(150,t);x.frequency.exponentialRampToValueAtTime(45,t+.12);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);x.connect(g);g.connect(master);x.start(t);x.stop(t+.3);return;}
+  const n=ac.createBufferSource();n.buffer=noiseBuf;const f=ac.createBiquadFilter(),g=ac.createGain();n.connect(f);f.connect(g);g.connect(master);
+  const P={h:['highpass',7000,.12,.04],r:['highpass',5000,.1,.22],s:['bandpass',1800,.35,.12],c:['bandpass',1200,.4,.1],x:['bandpass',3200,.25,.03]}[k];
+  f.type=P[0];f.frequency.value=P[1];g.gain.setValueAtTime(P[2],t);g.gain.exponentialRampToValueAtTime(.001,t+P[3]);n.start(t,Math.random()*.5);n.stop(t+P[3]+.05);
+  if(k==='x'){osc('triangle',820,t,.02,.15,{d:.02,s:0});}
+}
+function bassNote(kind,step,c,nx){
+  const r=c.root-12,t=c.t,nr=nx.root-12;
+  switch(kind){
+    case 'walk':return [r,r+t[1],r+7,nr+(nr>r+7?-1:1)][step/2]??null;
+    case 'bossa':return step===0?r:step===3?r+7:step===4?r+7:step===7?r:null;
+    case 'boogie':return r+[0,4,7,9,10,9,7,4][step];
+    case 'pizz':return step%2?null:[r,r+7,r+12,r+7][step/2];
+    case 'funk':return {0:r,3:r+12,5:r+10,6:r+7}[step]??null;
+    case 'two':return step===0?r:step===4?r+7:null;
+    case 'octave':return step%2?r+12:r;
+    case 'tuba':return step===0?r-12+12:step===4?r+7-12+12:null;
+    case 'stride':return step===0?r:step===4?r+7:null;
+    case 'calypso':return {0:r,3:r+7,4:r+7,6:r+12}[step]??null;
+  }
+}
+// seeded random so every loop sounds the same
+function rng(s){return()=>(s=(s*16807)%2147483647)/2147483647;}
+function play(i){
+  initAudio();ac.resume();stop();
+  const tr=TRACKS[i],e8=60/tr.bpm/2;cur=i;
+  document.querySelectorAll('.card').forEach((c,j)=>{c.classList.toggle('on',j===i);c.querySelector('.play').textContent=j===i?'⏸':'▶';});
+  let step=0,t=ac.currentTime+.08,R=rng(i*99+7),lastLead=72;
+  timer=setInterval(()=>{
+    while(t<ac.currentTime+.2){
+      const nb=tr.ch.length,bar=Math.floor(step/8)%nb,s=step%8;
+      if(bar===0&&s===0)R=rng(i*99+7);
+      const c=ch(tr.ch[bar]),nx=ch(tr.ch[(bar+1)%nb]);
+      const tt=t+(s%2?tr.sw*e8:0);
+      for(const k in tr.dr)if(tr.dr[k][s]==='x')drum(k,tt);
+      const b=bassNote(tr.bass,s,c,nx);if(b!=null)INST.bass(hz(b),tt,e8*.9,.55);
+      if(tr.bass==='stride'&&(s===2||s===6))c.t.forEach(o=>INST.piano(hz(c.root+12+o),tt,e8*.6,.35));
+      if(tr.keys.st.includes(s))c.t.slice(0,4).forEach(o=>INST[tr.keys.i](hz(c.root+12+o),tt,e8*tr.keys.len*2,.32));
+      if(tr.lead&&tr.lead.rh[s]==='x'&&R()<.85){
+        const pool=[];c.t.forEach(o=>{pool.push(c.root+12*tr.lead.oct+o);pool.push(c.root+12*tr.lead.oct+12+o);});
+        pool.sort((a,b)=>Math.abs(a-lastLead)-Math.abs(b-lastLead));
+        const n=pool[Math.floor(R()*Math.min(4,pool.length))];lastLead=n;
+        INST[tr.lead.i](hz(n),tt,e8*(R()<.3?1.8:.8),.4);
+      }
+      step++;t+=e8;
+    }
+  },40);
+}
+function stop(){clearInterval(timer);timer=null;cur=null;document.querySelectorAll('.card').forEach(c=>{c.classList.remove('on');c.querySelector('.play').textContent='▶';});}
+
+// ---------- UI ----------
+const grid=document.getElementById('grid'),vol=document.getElementById('vol');
+TRACKS.forEach((tr,i)=>{
+  const d=document.createElement('div');d.className='card';d.style.setProperty('--c',tr.c);
+  d.innerHTML=`<div class="emo">${tr.e}</div><div class="info"><span class="num">#${i+1}<span class="eq"><span></span><span></span><span></span></span></span><b>${tr.n}</b><small>${tr.d}</small><i>Idea: ${tr.g}</i></div><button class="play" aria-label="Play ${tr.n}">▶</button>`;
+  d.querySelector('.play').onclick=()=>cur===i?stop():play(i);
+  grid.appendChild(d);
+});
+document.getElementById('stop').onclick=stop;
+vol.oninput=()=>{if(master)master.gain.value=+vol.value*.6;};
+window.__dbg={TRACKS,play,stop};
+</script>
+</body></html>
