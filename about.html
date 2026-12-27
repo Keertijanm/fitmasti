@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b1d6b">
+<title>About FitMasti – The Real-Time Motion Game for Kids &amp; Families | Watch the Film</title>
+<meta name="description" content="Meet FitMasti, the free motion game that turns your camera into a fitness coach. Real-time body tracking, fun exercise games for kids, family workouts and online PE games. Watch the FitMasti film and meet developer Keerti Gupta.">
+<meta name="keywords" content="FitMasti, FitMasti motion game, about FitMasti, motion game, motion games for kids, exercise games for kids, camera exercise game, body movement games, fun workout at home, online PE games, kids fitness games free, jumping game online, real-time motion tracking, Keerti Gupta">
+<meta name="author" content="Keerti Gupta">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://keertijanm.github.io/fitmasti/about.html">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="FitMasti">
+<meta property="og:title" content="About FitMasti – the real-time motion game for kids &amp; families">
+<meta property="og:description" content="Watch the FitMasti film: your body is the controller. Free camera exercise games for kids, families and schools.">
+<meta property="og:url" content="https://keertijanm.github.io/fitmasti/about.html">
+<meta property="og:image" content="https://keertijanm.github.io/fitmasti/og-image.png">
+<meta property="og:video" content="https://keertijanm.github.io/fitmasti/fitmasti-intro.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About FitMasti – the real-time motion game">
+<meta name="twitter:image" content="https://keertijanm.github.io/fitmasti/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"AboutPage","name":"About FitMasti","url":"https://keertijanm.github.io/fitmasti/about.html","inLanguage":"en-IN",
+ "about":{"@type":"WebApplication","name":"FitMasti","alternateName":["Fit Masti","FitMasti Motion Game"],"url":"https://keertijanm.github.io/fitmasti/","applicationCategory":"HealthApplication","operatingSystem":"Any web browser with a camera","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}},
+{"@type":"VideoObject","name":"FitMasti – Move. Play. Get fit! (brand film)","description":"A short film introducing FitMasti, the free real-time motion game where your body is the controller.","thumbnailUrl":"https://keertijanm.github.io/fitmasti/og-image.png","contentUrl":"https://keertijanm.github.io/fitmasti/fitmasti-intro.mp4","uploadDate":"2026-12-27","duration":"PT35S"},
+{"@type":"Person","name":"Keerti Gupta","alternateName":"Keerti","url":"https://github.com/Keertijanm","sameAs":["https://github.com/Keertijanm"],"jobTitle":"Software Engineer","image":"https://github.com/Keertijanm.png"}
+]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2b1d6b;--bg2:#3a2a8a;--sun:#ffd23f;--pop:#ff5d8f;--mint:#3ce0b4;--sky:#59c3ff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 50% at 100% 0,#ff5d8f44,transparent 60%),radial-gradient(90% 40% at 0 60%,#3ce0b422,transparent 60%),var(--bg);color:#fff;font:700 16px/1.5 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;line-height:1.08;margin:0}
+a{color:var(--sun)}
+.wrap{max-width:1000px;margin:0 auto;padding:16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font:800 28px "Baloo 2",sans-serif;color:var(--sun);text-shadow:3px 3px 0 var(--pop);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo img{width:36px;height:36px;border-radius:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--sun);color:#2b1d6b;border:0;border-radius:999px;padding:12px 22px;font:800 17px Nunito,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 #c9a100}
+.btn.soft{background:#ffffff1f;color:#fff;box-shadow:none}
+.hero{text-align:center;margin:18px 0 14px}
+.hero h1{font-size:clamp(30px,7vw,52px);color:var(--sun);text-shadow:3px 3px 0 var(--pop)}
+.hero p{max-width:640px;margin:8px auto 0;font-size:17px;opacity:.92}
+.film{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#000;box-shadow:0 10px 40px #0008,0 0 0 3px #ffffff22}
+.film canvas{width:100%;height:100%;display:block}
+.film .play{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle,#0000 30%,#0007);border:0;border-radius:0;cursor:pointer;box-shadow:none;padding:0}
+.film .play span{width:86px;height:86px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-size:34px;color:#2b1d6b;box-shadow:0 0 0 10px #ffd23f44,0 8px 30px #0008;padding-left:6px}
+.film .play b{position:absolute;bottom:14%;font:800 18px Nunito,sans-serif;color:#fff;text-shadow:0 2px 6px #000}
+.ctrl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0 4px}
+.ctrl button,.ctrl a{font-size:15px;padding:9px 16px}
+.bar{height:6px;border-radius:3px;background:#ffffff22;margin:10px 4px 0;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sun),var(--pop))}
+section{margin:34px 0}
+section>h2{font-size:clamp(24px,5vw,34px);color:var(--sun);margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.card{background:var(--bg2);border-radius:20px;padding:14px}
+.card b.e{font-size:30px;display:block}.card h3{font-size:19px;margin:4px 0}.card p{margin:0;font-size:14.5px;opacity:.86}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.steps div{background:var(--bg2);border-radius:20px;padding:14px 14px 14px 60px;position:relative}
+.steps div::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--mint);color:#2b1d6b;display:grid;place-items:center;font:800 18px "Baloo 2"}
+.steps h3{font-size:18px;margin-bottom:2px}.steps p{margin:0;font-size:14.5px;opacity:.86}
+.dev{display:grid;grid-template-columns:180px 1fr;gap:22px;align-items:center;background:linear-gradient(135deg,#3a2a8a,#5b2fa8 60%,#ff5d8f88);border-radius:28px;padding:22px}
+.dev img{width:180px;height:180px;border-radius:50%;object-fit:cover;border:5px solid var(--sun);box-shadow:0 8px 24px #0006;background:#1d1450}
+.dev h3{font-size:30px}.dev .role{color:var(--mint);margin:2px 0 8px}
+.dev p{margin:0 0 12px;opacity:.92}
+@media(max-width:600px){.dev{grid-template-columns:1fr;text-align:center}.dev img{margin:0 auto;width:150px;height:150px}}
+.cta{text-align:center;background:#1d1450;border-radius:28px;padding:26px 16px}
+.cta h2{color:var(--sun);font-size:32px;margin-bottom:6px}
+footer{text-align:center;font-size:14px;opacity:.8;padding:10px 0 30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><a class="logo" href="./"><img src="icons/icon-192.png" alt="">FitMasti</a><a class="btn" href="./">▶ Play now</a></div>
+
+ <header class="hero">
+  <h1>About FitMasti</h1>
+  <p>FitMasti is a free <b>motion game</b> for kids and families. Your camera tracks your body in real time, so you play by jumping, squatting, dancing and posing. <b>Your body is the controller!</b></p>
+ </header>
+
+ <div class="film" id="film">
+  <canvas id="fc" width="1280" height="720" aria-label="FitMasti brand film"></canvas>
+  <button class="play" id="fplay" aria-label="Play the FitMasti film"><span>▶</span><b>Watch the FitMasti film (35 sec)</b></button>
+ </div>
+ <div class="bar"><i id="fbar"></i></div>
+ <div class="ctrl">
+  <button class="btn soft" id="fpause">⏸ Pause</button>
+  <button class="btn soft" id="freplay">↺ Replay</button>
+  <button class="btn soft" id="fsound">🔊 Sound on</button>
+  <a class="btn soft" href="fitmasti-intro.mp4" download>⬇ Download MP4</a>
+ </div>
+
+ <section>
+  <h2>What is FitMasti?</h2>
+  <p>FitMasti (“fit” + “masti”, which means fun) is a website full of <b>exercise games for kids</b> and grown-ups. Open it on a phone, tablet or laptop, allow the camera, and start moving. There is no app to download, no equipment to buy and no sign-up. It's a <b>fun workout at home</b>, a set of <b>online PE games</b> for school, and a happy break from sitting still.</p>
+ </section>
+
+ <section>
+  <h2>How the motion tracking works</h2>
+  <div class="steps">
+   <div><h3>Camera on, only in a game</h3><p>FitMasti asks for your camera only when you start a game, and turns it off when you stop.</p></div>
+   <div><h3>AI finds your body</h3><p>A small AI model on your device spots your head, arms and legs many times every second.</p></div>
+   <div><h3>The game moves with you</h3><p>Jump, squat or wave and the game reacts instantly. The video never leaves your device.</p></div>
+  </div>
+ </section>
+
+ <section>
+  <h2>Features kids and parents love</h2>
+  <div class="grid">
+   <div class="card"><b class="e">🎮</b><h3>Body movement games</h3><p>Bunny Bounce, Rope Jump, Ninja Spots, Bubble Pop and more: a jumping game online with no rope needed!</p></div>
+   <div class="card"><b class="e">🧑‍🏫</b><h3>Follow the coach</h3><p>Split-screen workouts: copy Coach Kiwi on one side while you see yourself on the other.</p></div>
+   <div class="card"><b class="e">🎉</b><h3>Party games</h3><p>Rock Paper Scissors with your whole body, Pose Party with cartoon heroes, and Kiwi Says.</p></div>
+   <div class="card"><b class="e">🪑</b><h3>Sit &amp; play</h3><p>Gentle desk stretches and seated games for classrooms, offices and sofas.</p></div>
+   <div class="card"><b class="e">🗣️</b><h3>Cheerful coach voice</h3><p>Counting, instructions and praise, plus cute sounds and soft background music.</p></div>
+   <div class="card"><b class="e">⭐</b><h3>Stars and progress</h3><p>Player profiles, high scores, weekly active minutes and rest breaks.</p></div>
+   <div class="card"><b class="e">🔒</b><h3>Safe and private</h3><p>Nothing is recorded or uploaded. No accounts, no ads, free for everyone.</p></div>
+   <div class="card"><b class="e">📲</b><h3>Works everywhere</h3><p>Android, iPhone, tablets and laptops. Add it to your home screen like an app.</p></div>
+  </div>
+ </section>
+
+ <section>
+  <h2>Who is it for?</h2>
+  <div class="grid">
+   <div class="card"><h3>🧒 Kids, classes 2–8</h3><p>Kids fitness games, free and fun, that make exercise feel like play.</p></div>
+   <div class="card"><h3>👪 Families</h3><p>Play together after school or on weekends. Grown-ups get a workout too!</p></div>
+   <div class="card"><h3>🏫 Schools &amp; teachers</h3><p>Ready-made online PE games and brain breaks on the classroom screen.</p></div>
+   <div class="card"><h3>💪 Adults at home</h3><p>A quick camera exercise game when you need to move, no gym required.</p></div>
+  </div>
+ </section>
+
+ <section id="developer">
+  <h2>Meet the developer</h2>
+  <div class="dev">
+   <img src="https://github.com/Keertijanm.png?size=360" alt="Keerti Gupta, developer of FitMasti" width="180" height="180" loading="lazy">
+   <div>
+    <h3>Keerti Gupta</h3>
+    <div class="role">Software Engineer · Creator of FitMasti</div>
+    <p>Keerti is a software engineer with hands-on experience building full-stack web apps, leading QA automation and working on AI/ML-powered systems. Keerti built FitMasti to help children and families stay fit and happy by moving and playing, with nothing more than a camera.</p>
+    <a class="btn" href="https://github.com/Keertijanm/" target="_blank" rel="noopener">🐙 Visit Keerti on GitHub</a>
+   </div>
+  </div>
+ </section>
+
+ <section>
+  <h2>Sponsored by</h2>
+  <div class="card"><h3>🏫 R.B. Gupta Public School</h3><p>Mangalpur, Kanpur Dehat, Uttar Pradesh. <a href="https://www.google.com/maps/search/?api=1&amp;query=R.B.+Gupta+Public+School%2C+Mangalpur%2C+Kanpur+Dehat%2C+Uttar+Pradesh" target="_blank" rel="noopener">📍 Find the school on Google Maps</a></p></div>
+ </section>
+
+ <div class="cta"><h2>Ready to move?</h2><p>Free, no app, no equipment. Just you!</p><a class="btn" href="./">▶ Play FitMasti now</a></div>
+ <footer>© 2026 FitMasti · Developed by <a href="https://github.com/Keertijanm/" target="_blank" rel="noopener">Keerti Gupta</a></footer>
+</div>
+
+<script>
+/* ===== FitMasti brand film: drawn live on a canvas, 35 seconds, original art ===== */
+const FW=1280, FH=720, DUR=35;
+const cv=document.getElementById('fc'), g=cv.getContext('2d');
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const eo=t=>1-Math.pow(1-cl(t),3), eio=t=>{t=cl(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}, back=t=>{t=cl(t);const c=1.7;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+const win=(t,a,b,f=.6)=>cl(Math.min((t-a)/f,(b-t)/f)); // fade in/out window
+function hash(n){ n=Math.sin(n*127.1+311.7)*43758.5453; return n-Math.floor(n) }
+const COL={sun:'#ffd23f',pop:'#ff5d8f',mint:'#3ce0b4',sky:'#59c3ff',vio:'#b28cff',ink:'#2b1d6b'};
+function txt(s,x,y,size,col='#fff',{al='center',sp=0,font='"Baloo 2",Nunito,sans-serif',w=800,a=1,glow=0,stroke=0}={}){
+  g.save(); g.globalAlpha*=a; g.font=`${w} ${size}px ${font}`; g.textAlign=al; g.textBaseline='middle'; try{g.letterSpacing=sp+'px'}catch{}
+  if(glow){ g.shadowColor=col; g.shadowBlur=glow } if(stroke){ g.lineWidth=stroke; g.strokeStyle='#1d1450'; g.lineJoin='round'; g.strokeText(s,x,y) } g.fillStyle=col; g.fillText(s,x,y); g.restore() }
+function emo(e,x,y,s,a=1,r=0){ g.save(); g.globalAlpha*=a; g.translate(x,y); g.rotate(r); g.font=`${s}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; g.textAlign='center'; g.textBaseline='middle'; g.fillText(e,0,0); g.restore() }
+function bg(c1,c2,c3){ const gr=g.createRadialGradient(FW*.5,FH*.45,50,FW*.5,FH*.5,FW*.8); gr.addColorStop(0,c1); gr.addColorStop(.6,c2); gr.addColorStop(1,c3); g.fillStyle=gr; g.fillRect(0,0,FW,FH) }
+function bokeh(t,n,cols,seed=1){ for(let i=0;i<n;i++){ const x=(hash(i*3+seed)*FW*1.2+t*(10+hash(i+seed)*30))%(FW*1.2)-FW*.1, y=hash(i*7+seed)*FH+Math.sin(t*.5+i)*12, r=8+hash(i*11+seed)*40;
+  g.globalAlpha=.08+.12*hash(i*5+seed); g.fillStyle=cols[i%cols.length]; g.beginPath(); g.arc(x,y,r,0,7); g.fill() } g.globalAlpha=1 }
+function star(x,y,r,col,rot=0,a=1){ g.save(); g.globalAlpha*=a; g.fillStyle=col; g.beginPath(); for(let i=0;i<10;i++){ const an=i*Math.PI/5-Math.PI/2+rot, rr=i%2?r*.45:r; g.lineTo(x+Math.cos(an)*rr,y+Math.sin(an)*rr) } g.closePath(); g.fill(); g.restore() }
+
+/* a friendly figure built from joints, so we can show the tracking dots */
+function figure(x,ground,s,p,col,{track=0,skin='#f2c39b',hair='#3b2314',face=true,a=1}={}){
+  const th=s*.27, sh=s*.26, up=s*.2, lo=s*.19, torso=s*.34, hr=s*.11;
+  const leg=(h,k)=>[Math.sin(h)*th+Math.sin(h+k)*sh, Math.cos(h)*th+Math.cos(h+k)*sh];
+  const L=leg(p.lh,p.lk), R=leg(p.rh,p.rk), lift=p.lift||0;
+  const hipY=ground-Math.max(L[1],R[1])-lift, hip=[x,hipY];
+  const neck=[x+Math.sin(p.lean||0)*torso, hipY-Math.cos(p.lean||0)*torso];
+  const sL=[neck[0]-s*.1,neck[1]+s*.02], sR=[neck[0]+s*.1,neck[1]+s*.02];
+  const arm=(o,sa,ea,dir)=>{ const e=[o[0]+dir*Math.sin(sa)*up,o[1]+Math.cos(sa)*up]; return [e,[e[0]+dir*Math.sin(sa+ea)*lo,e[1]+Math.cos(sa+ea)*lo]] };
+  const [eL,wL]=arm(sL,p.la,p.le,-1), [eR,wR]=arm(sR,p.ra,p.re,1);
+  const kL=[x-s*.05+(-1)*Math.sin(p.lh)*th,hipY+Math.cos(p.lh)*th], fL=[x-s*.05-L[0],hipY+L[1]];
+  const kR=[x+s*.05+Math.sin(p.rh)*th,hipY+Math.cos(p.rh)*th], fR=[x+s*.05+R[0],hipY+R[1]];
+  const head=[neck[0],neck[1]-hr*1.15];
+  g.save(); g.globalAlpha*=a; g.lineCap='round'; g.lineJoin='round';
+  const limb=(pts,w,c)=>{ g.strokeStyle=c; g.lineWidth=w; g.beginPath(); g.moveTo(...pts[0]); for(const q of pts.slice(1)) g.lineTo(...q); g.stroke() };
+  // shadow
+  g.fillStyle='#0003'; g.beginPath(); g.ellipse(x,ground+s*.02,s*.22*(1-cl(lift/s)),s*.035,0,0,7); g.fill();
+  limb([[x-s*.05,hipY],kL,fL],s*.085,'#2b2a6b'); limb([[x+s*.05,hipY],kR,fR],s*.085,'#2b2a6b');
+  g.fillStyle='#fff'; for(const f of [fL,fR]){ g.beginPath(); g.ellipse(f[0],f[1],s*.06,s*.035,0,0,7); g.fill() }
+  limb([sL,eL,wL],s*.07,skin); limb([sR,eR,wR],s*.07,skin);
+  g.fillStyle=col; g.beginPath(); g.moveTo(sL[0]-s*.03,sL[1]); g.lineTo(sR[0]+s*.03,sR[1]); g.lineTo(x+s*.09,hipY+s*.03); g.lineTo(x-s*.09,hipY+s*.03); g.closePath(); g.fill();
+  limb([sL,[sL[0]+(eL[0]-sL[0])*.45,sL[1]+(eL[1]-sL[1])*.45]],s*.08,col); limb([sR,[sR[0]+(eR[0]-sR[0])*.45,sR[1]+(eR[1]-sR[1])*.45]],s*.08,col);
+  g.fillStyle=skin; g.beginPath(); g.arc(...head,hr,0,7); g.fill();
+  g.fillStyle=hair; g.beginPath(); g.arc(head[0],head[1]-hr*.15,hr*1.02,Math.PI*1.05,-Math.PI*.05); g.fill();
+  if(p.pony){ g.beginPath(); g.ellipse(head[0]+hr*1.05,head[1]-hr*.1,hr*.35,hr*.6,-.5,0,7); g.fill() }
+  if(face){ g.fillStyle=COL.ink; g.beginPath(); g.arc(head[0]-hr*.35,head[1]+hr*.05,hr*.11,0,7); g.arc(head[0]+hr*.35,head[1]+hr*.05,hr*.11,0,7); g.fill();
+    g.strokeStyle=COL.ink; g.lineWidth=hr*.1; g.beginPath(); g.arc(head[0],head[1]+hr*.25,hr*.3,.2,Math.PI-.2); g.stroke();
+    g.fillStyle='#ff7aa888'; g.beginPath(); g.arc(head[0]-hr*.6,head[1]+hr*.35,hr*.15,0,7); g.arc(head[0]+hr*.6,head[1]+hr*.35,hr*.15,0,7); g.fill() }
+  if(track>0){ const J=[head,sL,sR,eL,eR,wL,wR,hip,kL,kR,fL,fR], B=[[1,2],[1,3],[3,5],[2,4],[4,6],[1,7],[2,7],[7,8],[8,10],[7,9],[9,11]];
+    g.globalAlpha=a*cl(track); g.strokeStyle=COL.mint; g.lineWidth=3; g.shadowColor=COL.mint; g.shadowBlur=12;
+    B.forEach(([i,j],k)=>{ const tk=cl(track*B.length-k); if(tk<=0) return; g.beginPath(); g.moveTo(...J[i]); g.lineTo(lerp(J[i][0],J[j][0],tk),lerp(J[i][1],J[j][1],tk)); g.stroke() });
+    J.forEach((q,k)=>{ const tk=cl(track*J.length-k); if(tk<=0) return; g.fillStyle='#fff'; g.beginPath(); g.arc(q[0],q[1],6*tk,0,7); g.fill(); g.strokeStyle=COL.mint; g.beginPath(); g.arc(q[0],q[1],11*tk,0,7); g.stroke() }) }
+  g.restore(); return {head,wL,wR,fL,fR,hip};
+}
+const STAND={la:.12,le:.08,ra:.12,re:.08,lh:.06,lk:0,rh:.06,rk:0};
+const mixP=(A,B,t)=>{ const o={}; for(const k in A) o[k]=typeof A[k]==='number'?lerp(A[k],B[k]??A[k],t):A[k]; return o };
+const JACK_OUT={la:2.7,le:.1,ra:2.7,re:.1,lh:.32,lk:0,rh:.32,rk:0}, SQUAT={la:1.5,le:0,ra:1.5,re:0,lh:1.3,lk:-2.2,rh:1.3,rk:-2.2,lean:.15}, STARP={la:2.3,le:0,ra:2.3,re:0,lh:.45,lk:0,rh:.45,rk:0};
+
+/* ---- scenes ---- */
+const SC=[
+ [0,5.2,(t)=>{ // logo reveal
+   bg('#3a2a8a','#1d1450','#08051a'); bokeh(t,26,[COL.pop,COL.sun,COL.mint,COL.sky],3);
+   for(let i=0;i<60;i++){ const an=hash(i)*7, r0=700*(.6+hash(i+9)), p=eio((t-.2)/1.8), r=lerp(r0,0,p); if(p>=1) break;
+     g.globalAlpha=.8*(1-p*.5); g.fillStyle=[COL.sun,COL.pop,COL.mint,COL.sky][i%4]; g.beginPath(); g.arc(FW/2+Math.cos(an+p*2)*r,FH*.45+Math.sin(an+p*2)*r*.6,3+hash(i+4)*4,0,7); g.fill() } g.globalAlpha=1;
+   const p=back((t-1.8)/.9), sc=lerp(.4,1,p);
+   if(t>1.8){ const fl=cl(1-(t-1.8)/.5); if(fl>0){ g.fillStyle=`rgba(255,255,255,${fl*.7})`; g.fillRect(0,0,FW,FH) }
+     g.save(); g.translate(FW/2,FH*.44); g.scale(sc,sc); txt('Fit',-2,0,150,COL.sun,{glow:30,al:'right'}); txt('Masti',2,0,150,'#fff',{glow:20,al:'left'}); g.restore();
+     // light sweep across the word
+     const sx=lerp(-300,FW+300,cl((t-2.4)/1.2)); const gr=g.createLinearGradient(sx-120,0,sx+120,0); gr.addColorStop(0,'#fff0'); gr.addColorStop(.5,'#fff7'); gr.addColorStop(1,'#fff0');
+     g.save(); g.globalCompositeOperation='lighter'; g.fillStyle=gr; g.fillRect(sx-120,FH*.3,240,FH*.3); g.restore() }
+   txt('MOVE · PLAY · GET FIT',FW/2,FH*.66,34,COL.mint,{sp:lerp(30,10,eo((t-2.8)/1.5)),a:eo((t-2.8)/.8)});
+ }],
+ [5.2,10.8,(t)=>{ // real-time motion tracking
+   bg('#24186a','#140d45','#05030f'); g.strokeStyle='#ffffff10'; g.lineWidth=1; for(let x=0;x<FW;x+=40){ g.beginPath(); g.moveTo(x,0); g.lineTo(x,FH); g.stroke() } for(let y=0;y<FH;y+=40){ g.beginPath(); g.moveTo(0,y); g.lineTo(FW,y); g.stroke() }
+   const wave=Math.sin(t*2.2)*.5+.5, p=mixP(STAND,{...STAND,ra:2.6,re:.4},t>2.6?wave:0);
+   figure(FW*.36,FH*.86,FH*.64,p,COL.pop,{track:cl((t-.8)/2),pony:1});
+   const sy=lerp(FH*.05,FH*.9,(t*.55)%1); const gr=g.createLinearGradient(0,sy-30,0,sy+30); gr.addColorStop(0,'#3ce0b400'); gr.addColorStop(.5,'#3ce0b455'); gr.addColorStop(1,'#3ce0b400'); g.fillStyle=gr; g.fillRect(FW*.16,sy-30,FW*.4,60);
+   g.strokeStyle=COL.mint; g.lineWidth=4; const bx=FW*.16,by=FH*.08,bw=FW*.4,bh=FH*.84,c=34; g.beginPath(); for(const [x,y,dx,dy] of [[bx,by,1,1],[bx+bw,by,-1,1],[bx,by+bh,1,-1],[bx+bw,by+bh,-1,-1]]){ g.moveTo(x+dx*c,y); g.lineTo(x,y); g.lineTo(x,y+dy*c) } g.stroke();
+   txt('● LIVE',bx+60,by+28,20,COL.pop,{al:'left',a:Math.sin(t*6)>0?1:.4});
+   const a=eo((t-.6)/.8); txt('Your body is',FW*.76,FH*.36,54,'#fff',{a}); txt('the controller',FW*.76,FH*.46,64,COL.sun,{a:eo((t-1)/.8),glow:20});
+   txt('Real-time motion tracking',FW*.76,FH*.6,30,COL.mint,{a:eo((t-1.8)/.8)}); txt('with just your camera',FW*.76,FH*.67,26,'#fffc',{a:eo((t-2.2)/.8)});
+ }],
+ [10.8,16.4,(t)=>{ // action words
+   const words=[['JUMP!',COL.sun],['SQUAT!',COL.mint],['DANCE!',COL.pop],['POSE!',COL.sky]], i=Math.min(3,Math.floor(t/1.4)), lt=t-i*1.4;
+   bg(['#ff9a3d','#2bb88f','#d43f7a','#2f7fd1'][i],['#c4441f','#137a5d','#7a1e4a','#163f86'][i],'#120b33'); bokeh(t,20,['#fff'],i+5);
+   g.save(); g.translate(FW/2,FH/2); g.rotate(t*.15); for(let k=0;k<16;k++){ g.rotate(Math.PI/8); g.fillStyle=k%2?'#ffffff10':'#ffffff06'; g.beginPath(); g.moveTo(0,0); g.lineTo(FW,-90); g.lineTo(FW,90); g.fill() } g.restore();
+   const sc=back(lt/.35); txt(words[i][0],FW*.68+8,FH*.5+10,lerp(40,150,sc),'#0005'); txt(words[i][0],FW*.68,FH*.5,lerp(40,150,sc),words[i][1],{stroke:14}); txt(words[i][0],FW*.68,FH*.5,lerp(40,150,sc),words[i][1],{});
+   let p=STAND, lift=0; const ph=(lt/1.4);
+   if(i===0){ const j=Math.abs(Math.sin(ph*Math.PI*2)); p=mixP(STAND,{...STAND,la:2.8,ra:2.8,lk:-.5,rk:-.5,lh:.3,rh:.3},j); lift=j*FH*.14; if(j>.9) for(let k=0;k<5;k++) star(FW*.3+Math.cos(k*1.3)*140,FH*.5+Math.sin(k*1.3)*140,14,COL.sun,t*3,.9) }
+   else if(i===1){ p=mixP(STAND,SQUAT,Math.abs(Math.sin(ph*Math.PI*1.5))) }
+   else if(i===2){ const d=Math.sin(ph*Math.PI*4); p={la:1.6+d*.8,le:1-d*.6,ra:1.6-d*.8,re:1+d*.6,lh:.25+d*.2,lk:-.2,rh:.25-d*.2,rk:-.2,lean:d*.12} }
+   else p=mixP(STAND,STARP,eo(ph*3));
+   figure(FW*.3,FH*.88,FH*.58,{...p,lift:lift*.8},COL.ink,{pony:1});
+ }],
+ [16.4,21.8,(t)=>{ // games carousel
+   bg('#5b2fa8','#2b1d6b','#0b0726'); bokeh(t,22,[COL.sun,COL.pop,COL.mint],8);
+   txt('15+ fun motion games',FW/2,FH*.16,56,COL.sun,{a:eo(t/.7),glow:16});
+   const G=[['🐰','Bunny Bounce','#ffd23f'],['🪢','Rope Jump','#ff9a3d'],['🥷','Ninja Spots','#b28cff'],['✊','Rock Paper Scissors','#59c3ff'],['🦸','Pose Party','#ff5d8f'],['🧑‍🏫','Follow the Coach','#3ce0b4'],['🫧','Bubble Pop','#7fd6ff'],['🪁','Kite Flyer','#ffb259']];
+   const off=t*.55; const items=G.map((it,k)=>{ const an=(k/G.length)*Math.PI*2+off; return {it,an,z:Math.cos(an)} }).sort((a,b)=>a.z-b.z);
+   for(const {it,an,z} of items){ const x=FW/2+Math.sin(an)*FW*.36, y=FH*.56, s=lerp(.55,1.15,(z+1)/2), w=230*s, h=280*s, a=lerp(.35,1,(z+1)/2)*eo((t-.3)/.8);
+     g.save(); g.globalAlpha=a; g.translate(x,y); g.fillStyle=it[2]; g.shadowColor='#0008'; g.shadowBlur=30*s; g.beginPath(); g.roundRect(-w/2,-h/2,w,h,28*s); g.fill(); g.shadowBlur=0;
+     g.fillStyle='#ffffff55'; g.beginPath(); g.roundRect(-w/2+10*s,-h/2+10*s,w-20*s,h*.6,22*s); g.fill(); emo(it[0],0,-h*.12,100*s); txt(it[1],0,h*.33,26*s,COL.ink,{}); g.restore() }
+ }],
+ [21.8,27,(t)=>{ // families & schools, coach split screen
+   const gr=g.createLinearGradient(0,0,FW,0); gr.addColorStop(0,'#2bb88f'); gr.addColorStop(.5,'#1f8fbf'); gr.addColorStop(1,'#5b2fa8'); g.fillStyle=gr; g.fillRect(0,0,FW,FH); bokeh(t,18,['#fff'],12);
+   const beat=Math.sin(t*Math.PI*1.6), k=(beat+1)/2, P=mixP(STAND,JACK_OUT,k);
+   g.fillStyle='#ffffff18'; g.beginPath(); g.roundRect(FW*.04,FH*.24,FW*.44,FH*.66,30); g.fill(); g.beginPath(); g.roundRect(FW*.52,FH*.24,FW*.44,FH*.66,30); g.fill();
+   txt('COACH',FW*.08,FH*.29,22,'#fff',{sp:6,al:'left'}); txt('YOU',FW*.56,FH*.29,22,'#fff',{sp:6,al:'left'});
+   figure(FW*.26,FH*.86,FH*.46,{...P,lift:k*20},COL.mint,{hair:'#1d1450'});
+   figure(FW*.68,FH*.86,FH*.46,{...mixP(STAND,JACK_OUT,cl(k*1.05)),lift:k*18},COL.sun,{hair:'#5a3a1a'});
+   figure(FW*.86,FH*.86,FH*.3,{...mixP(STAND,JACK_OUT,cl(k*.95)),lift:k*28},COL.pop,{pony:1});
+   txt('For kids, families & schools',FW/2,FH*.155,50,'#fff',{a:eo(t/.7),glow:12});
+   if(k>.95) for(let i=0;i<4;i++) star(FW*.74+Math.cos(i*1.6+t)*200,FH*.4+Math.sin(i*1.6+t)*80,12,COL.sun,t*4,.8);
+ }],
+ [27,30.6,(t)=>{ // safe & simple
+   bg('#2b1d6b','#1d1450','#07041a'); bokeh(t,16,[COL.mint,COL.sky],15);
+   const p=eo(t/.9), cx=FW*.27, cy=FH*.5, r=150*p;
+   g.save(); g.translate(cx,cy); g.fillStyle=COL.mint; g.shadowColor=COL.mint; g.shadowBlur=40; g.beginPath(); g.moveTo(0,-r); g.quadraticCurveTo(r*.9,-r*.8,r*.85,-r*.5); g.quadraticCurveTo(r*.8,r*.5,0,r); g.quadraticCurveTo(-r*.8,r*.5,-r*.85,-r*.5); g.quadraticCurveTo(-r*.9,-r*.8,0,-r); g.fill(); g.restore();
+   emo('🔒',cx,cy,110*p);
+   [['No app to download',.5],['No equipment needed',1],['Camera video stays on your device',1.5],['100% free for everyone',2]].forEach(([s,d],i)=>{ const a=eo((t-d)/.5), x=FW*.45+(1-a)*60;
+     txt('✓',x,FH*(.3+i*.13),44,COL.mint,{al:'left',a}); txt(s,x+52,FH*(.3+i*.13),34,'#fff',{al:'left',a}) });
+ }],
+ [30.6,35,(t)=>{ // end card
+   bg('#5b2fa8','#2b1d6b','#0b0726'); bokeh(t,30,[COL.pop,COL.sun,COL.mint,COL.sky],21);
+   for(let i=0;i<24;i++){ const fall=(t*120+hash(i)*FH)%(FH+100)-50; star(hash(i+3)*FW,fall,8+hash(i+7)*10,[COL.sun,COL.pop,COL.mint][i%3],t*2+i,.7) }
+   const s=back(t/.8); g.save(); g.translate(FW/2,FH*.38); g.scale(s,s); txt('Fit',-2,0,140,COL.sun,{glow:30,al:'right'}); txt('Masti',2,0,140,'#fff',{glow:20,al:'left'}); g.restore();
+   txt('Move. Play. Get fit!',FW/2,FH*.56,44,COL.mint,{a:eo((t-.5)/.6)});
+   const a=eo((t-1)/.6); g.save(); g.globalAlpha=a; g.fillStyle=COL.sun; g.beginPath(); g.roundRect(FW/2-300,FH*.66,600,72,36); g.fill(); g.restore();
+   txt('▶ Play free: keertijanm.github.io/fitmasti',FW/2,FH*.66+37,28,COL.ink,{a});
+   txt('Developed by Keerti Gupta · Sponsored by R.B. Gupta Public School',FW/2,FH*.88,22,'#fffc',{a:eo((t-1.5)/.6),w:700,font:'Nunito,sans-serif'});
+ }],
+];
+const grain=document.createElement('canvas'); grain.width=256; grain.height=256; { const gg=grain.getContext('2d'), d=gg.createImageData(256,256); for(let i=0;i<d.data.length;i+=4){ const v=hash(i)*255; d.data[i]=d.data[i+1]=d.data[i+2]=v; d.data[i+3]=22 } gg.putImageData(d,0,0) }
+function frame(T){
+  g.setTransform(cv.width/FW,0,0,cv.height/FH,0,0); g.globalAlpha=1; g.fillStyle='#000'; g.fillRect(0,0,FW,FH);
+  for(const [a,b,fn] of SC){ if(T<a-.01||T>b+.6) continue; const al=T<b?cl((T-a)/.5+(a===0?1:0)):cl(1-(T-b)/.6); if(al<=0) continue;
+    const z=1+(T-a)*.012; g.save(); g.globalAlpha=al; g.translate(FW/2,FH/2); g.scale(z,z); g.translate(-FW/2,-FH/2); fn(T-a); g.restore() }
+  // cinematic finish: light leak, vignette, grain, letterbox
+  g.save(); g.globalCompositeOperation='screen'; const lx=FW*(.5+.5*Math.sin(T*.3)); const lg=g.createRadialGradient(lx,0,0,lx,0,FW*.6); lg.addColorStop(0,'#ff9a3d33'); lg.addColorStop(1,'#ff9a3d00'); g.fillStyle=lg; g.fillRect(0,0,FW,FH); g.restore();
+  const vg=g.createRadialGradient(FW/2,FH/2,FH*.35,FW/2,FH/2,FW*.75); vg.addColorStop(0,'#0000'); vg.addColorStop(1,'#000a'); g.fillStyle=vg; g.fillRect(0,0,FW,FH);
+  g.save(); g.globalAlpha=.6; const gx=hash(Math.floor(T*24))*256, gy=hash(Math.floor(T*24)+.5)*256; g.translate(-gx,-gy); g.fillStyle=g.createPattern(grain,'repeat'); g.fillRect(0,0,FW+256,FH+256); g.restore();
+  const lb=FH*.06*cl(T/1.2)*cl((DUR-T)/1.2+.5); g.fillStyle='#000'; g.fillRect(0,0,FW,lb); g.fillRect(0,FH-lb,FW,lb);
+  if(T>=DUR-.4){ g.fillStyle=`rgba(0,0,0,${cl((T-(DUR-.4))/.4)})`; g.fillRect(0,0,FW,FH) }
+}
+
+/* ---- soundtrack: synthesized, same score for the page player and the MP4 ---- */
+function score(ac,dest,t0,from=0){
+  const nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate), nd=nb.getChannelData(0); for(let i=0;i<nd.length;i++) nd[i]=hash(i*.37)*2-1;
+  const m=ac.createGain(); m.gain.value=.55; m.connect(dest);
+  const at=t=>t0+t-from, ok=(t,len=0)=>t+len>=from;
+  const hz=n=>440*Math.pow(2,(n-69)/12);
+  const note=(n,t,len,type,vol,{a=.02,r=.3,lp=0}={})=>{ if(!ok(t,len)) return; const o=ac.createOscillator(), gg=ac.createGain(); o.type=type; o.frequency.value=hz(n); let d=gg;
+    if(lp){ const f=ac.createBiquadFilter(); f.type='lowpass'; f.frequency.value=lp; gg.connect(f); d=f } d.connect(m); o.connect(gg);
+    const s=Math.max(ac.currentTime,at(t)); gg.gain.setValueAtTime(0,s); gg.gain.linearRampToValueAtTime(vol,s+a); gg.gain.setValueAtTime(vol,Math.max(s+a,at(t+len))); gg.gain.linearRampToValueAtTime(0,Math.max(s+a,at(t+len))+r); o.start(s); o.stop(Math.max(s+a,at(t+len))+r+.05) };
+  const noise=(t,len,vol,f0,f1,type='bandpass')=>{ if(!ok(t,len)) return; const s=Math.max(ac.currentTime,at(t)); const n=ac.createBufferSource(); n.buffer=nb; const f=ac.createBiquadFilter(), gg=ac.createGain(); f.type=type; f.Q.value=1.2;
+    f.frequency.setValueAtTime(f0,s); f.frequency.exponentialRampToValueAtTime(f1,s+len); gg.gain.setValueAtTime(0,s); gg.gain.linearRampToValueAtTime(vol,s+len*.6); gg.gain.linearRampToValueAtTime(0,s+len); n.connect(f); f.connect(gg); gg.connect(m); n.start(s); n.stop(s+len+.05) };
+  const kick=t=>{ if(!ok(t)) return; const s=at(t); if(s<ac.currentTime) return; const o=ac.createOscillator(), gg=ac.createGain(); o.frequency.setValueAtTime(140,s); o.frequency.exponentialRampToValueAtTime(42,s+.14); gg.gain.setValueAtTime(.7,s); gg.gain.exponentialRampToValueAtTime(.001,s+.35); o.connect(gg); gg.connect(m); o.start(s); o.stop(s+.4) };
+  const hat=t=>{ if(!ok(t)) return; const s=at(t); if(s<ac.currentTime) return; const n=ac.createBufferSource(); n.buffer=nb; const f=ac.createBiquadFilter(), gg=ac.createGain(); f.type='highpass'; f.frequency.value=8000; gg.gain.setValueAtTime(.12,s); gg.gain.exponentialRampToValueAtTime(.001,s+.05); n.connect(f); f.connect(gg); gg.connect(m); n.start(s,hash(t)*1.5); n.stop(s+.08) };
+  // pads
+  const CH=[[53,57,60,64],[50,53,57,60],[46,50,53,57],[48,52,55,59]];
+  for(let i=0;i<8;i++){ const t=i*4.4, c=CH[i%4]; c.forEach(n=>{ note(n,t,4.2,'triangle',.05,{a:1.2,r:1.5,lp:1400}); note(n+12,t,4.2,'sine',.025,{a:1.5,r:1.5}) }); note(c[0]-24,t,4.2,'sine',.12,{a:.4,r:1}) }
+  // logo shimmer
+  [72,76,79,84,88].forEach((n,i)=>note(n,1.9+i*.07,1.6,'sine',.06,{a:.005,r:1.5}));
+  // beat from the action scenes
+  const bt=60/112; for(let t=10.8;t<30.4;t+=bt){ kick(t); hat(t+bt/2); if(t>16.4) hat(t+bt*.75) }
+  // pluck melody
+  const mel=[72,74,76,79,76,74,72,69]; let k=0; for(let t=10.8;t<30.4;t+=bt){ if(hash(k*3.1)<.55) note(mel[k%8]+(t>21.8?5:0),t,.18,'triangle',.06,{a:.005,r:.2,lp:3000}); k++ }
+  // whooshes on every cut
+  for(const t of [5.0,10.6,16.2,21.6,26.8,30.4]) noise(t-.3,.7,.25,400,5000);
+  // final swell
+  [53,57,60,65,69,72].forEach(n=>note(n,30.6,3.6,'sawtooth',.03,{a:.3,r:1,lp:1800}));
+  [84,88,91,96].forEach((n,i)=>note(n,31+i*.09,2,'sine',.05,{a:.005,r:1.6}));
+  return m;
+}
+
+/* ---- player ---- */
+let playing=false, startAt=0, pos=0, ac=null, mix=null, sound=true, rafId=0;
+const $=id=>document.getElementById(id);
+function now(){ return playing?(performance.now()-startAt)/1000:pos }
+function stopAudio(){ if(mix){ try{ mix.gain.setValueAtTime(0,ac.currentTime); mix.disconnect() }catch{} mix=null } }
+function startAudio(from){ stopAudio(); if(!sound) return; ac=ac||new (window.AudioContext||window.webkitAudioContext)(); ac.resume(); mix=score(ac,ac.destination,ac.currentTime+.05,from) }
+function tick(){ const T=now(); if(T>=DUR){ playing=false; pos=DUR; frame(DUR-.001); $('fplay').style.display='grid'; $('fplay').querySelector('b').textContent='Watch again'; $('fbar').style.width='100%'; return }
+  frame(T); $('fbar').style.width=(T/DUR*100)+'%'; rafId=requestAnimationFrame(tick) }
+function play(from=pos){ if(from>=DUR) from=0; pos=from; startAt=performance.now()-from*1000; playing=true; $('fplay').style.display='none'; $('fpause').textContent='⏸ Pause'; startAudio(from); cancelAnimationFrame(rafId); tick() }
+function pause(){ if(!playing) return; pos=now(); playing=false; cancelAnimationFrame(rafId); stopAudio(); $('fpause').textContent='▶ Play' }
+$('fplay').onclick=()=>play(pos>=DUR?0:pos);
+$('fpause').onclick=()=>playing?pause():play();
+$('freplay').onclick=()=>play(0);
+$('fsound').onclick=()=>{ sound=!sound; $('fsound').textContent=sound?'🔊 Sound on':'🔇 Sound off'; if(playing){ if(sound) startAudio(now()); else stopAudio() } };
+document.fonts?.ready.then(()=>frame(2.9)); frame(2.9);
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) pause() });
+
+/* ---- used only to export the MP4 ---- */
+window.__film={frame,DUR,async audioWav(){ const sr=44100, oc=new OfflineAudioContext(2,sr*DUR,sr); score(oc,oc.destination,0,0); const b=await oc.startRendering();
+  const n=b.length, buf=new ArrayBuffer(44+n*4), v=new DataView(buf), w=(o,s)=>{ for(let i=0;i<s.length;i++) v.setUint8(o+i,s.charCodeAt(i)) };
+  w(0,'RIFF'); v.setUint32(4,36+n*4,true); w(8,'WAVE'); w(12,'fmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,2,true); v.setUint32(24,sr,true); v.setUint32(28,sr*4,true); v.setUint16(32,4,true); v.setUint16(34,16,true); w(36,'data'); v.setUint32(40,n*4,true);
+  const L=b.getChannelData(0), R=b.getChannelData(1); for(let i=0;i<n;i++){ v.setInt16(44+i*4,cl(L[i],-1,1)*32767,true); v.setInt16(46+i*4,cl(R[i],-1,1)*32767,true) }
+  let s=''; const u=new Uint8Array(buf); for(let i=0;i<u.length;i+=32768) s+=String.fromCharCode.apply(null,u.subarray(i,i+32768)); return btoa(s) }};
+</script>
+</body>
+</html>
