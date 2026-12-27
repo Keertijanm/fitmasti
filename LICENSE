@@ -1,0 +1,27 @@
+Copyright (c) 2026 Keerti Gupta. All rights reserved.
+
+FitMasti (https://keertijanm.github.io/fitmasti/), including its source code,
+games, game designs, characters, artwork, animations, brand film, music, text
+and the FitMasti name and logo, is the property of Keerti Gupta.
+
+No permission is granted to copy, modify, merge, publish, distribute,
+sublicense, sell, or create derivative works from any part of this project,
+in whole or in part, without prior written permission from the copyright
+holder. Viewing the source on GitHub and playing the games on the website for
+personal, school or family use does not grant any such rights.
+
+For permission requests, contact Keerti Gupta via https://github.com/Keertijanm
+
+-------------------------------------------------------------------------------
+Third-party components (used under their own licenses, not covered above)
+-------------------------------------------------------------------------------
+
+- MediaPipe Tasks Vision and the Pose Landmarker model, by Google LLC.
+  Loaded from a CDN at runtime. Licensed under the Apache License 2.0:
+  https://www.apache.org/licenses/LICENSE-2.0
+  https://github.com/google-ai-edge/mediapipe
+
+- Baloo 2 and Nunito fonts, served by Google Fonts. Licensed under the
+  SIL Open Font License 1.1: https://openfontlicense.org
+
+- Emoji are rendered by the visitor's own device fonts.
