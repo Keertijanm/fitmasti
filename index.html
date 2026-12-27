@@ -117,11 +117,11 @@ summary{cursor:pointer;font-weight:800;min-height:28px}
 #cv{position:absolute;inset:0;width:100%;height:100%}
 #hud{position:absolute;left:0;right:0;top:0;padding:calc(10px + var(--safeT)) 12px 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:8px;pointer-events:none;z-index:2}
 #hud .hb{background:#1d1450bb;backdrop-filter:blur(6px);border-radius:20px;padding:6px 14px;justify-self:start;line-height:1}
-#hud .hb b{display:block;font:800 34px/1 "Baloo 2",sans-serif}
+#hud .hb b{display:block;font:800 calc(34px*var(--z,1))/1 "Baloo 2",sans-serif}
 #hud .hb span{font-size:13px;opacity:.75}
 #hud .right{grid-column:3;justify-self:end;display:flex;align-items:center;gap:10px;pointer-events:auto}
 #hud .right .hb{text-align:right}
-#hudInfo{position:absolute;left:12px;top:calc(82px + var(--safeT));background:#0007;backdrop-filter:blur(6px);border-radius:999px;padding:6px 14px;font:800 17px "Baloo 2",sans-serif;white-space:nowrap}
+#hudInfo{position:absolute;left:12px;top:calc(82px + var(--safeT));background:#0007;backdrop-filter:blur(6px);border-radius:999px;padding:6px 14px;font:800 calc(17px*min(var(--z,1),1.4)) "Baloo 2",sans-serif;white-space:nowrap}
 #hudInfo:empty{visibility:hidden}
 #install{display:none;margin:12px 0 0;width:100%;align-items:center;gap:12px;text-align:left;background:#fff;color:#2b1d6b;border-radius:22px;padding:12px 16px}
 #install img{width:44px;height:44px;border-radius:12px}
@@ -135,6 +135,9 @@ summary{cursor:pointer;font-weight:800;min-height:28px}
 .sndrow .tog{flex:1 1 150px;background:var(--mint);color:#2b1d6b;border-radius:16px;font-size:15px;min-height:44px;padding:8px 12px;text-transform:none;letter-spacing:0}
 .sndrow .tog.off{background:#ffffff1f;color:#fff}
 #play.split #hudInfo{visibility:hidden}
+/* player far away: bigger numbers, fewer small things */
+#play.far #hud .hb span,#play.far #bSnd{display:none}
+#pauseMsg{font-size:calc(16px*var(--z,1))}
 #play.fit #hud,#play.fit #big{display:none}
 /* game detail */
 #detail{overflow:auto;background:var(--bg);padding:calc(10px + var(--safeT)) 16px calc(100px + var(--safeB))}
@@ -161,17 +164,17 @@ summary{cursor:pointer;font-weight:800;min-height:28px}
 #fitUI{position:absolute;inset:0;display:none;pointer-events:none;z-index:3}
 #play.fit #fitUI{display:block}
 #fitUI .fh{position:absolute;left:0;right:0;top:0;padding:calc(12px + var(--safeT)) 12px 0;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
-#fitUI .fh h3{font-size:22px;line-height:1.1}
+#fitUI .fh h3{font-size:calc(22px + 6px*(var(--z,1) - 1));line-height:1.1}
 #fitX{width:52px;height:52px;padding:0;background:#0006;border:2px solid #fff6;color:#fff;font-size:22px;pointer-events:auto}
 #fitRing{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:800 17px Nunito,sans-serif;background:conic-gradient(var(--mint) var(--p,0%),#ffffff33 0);position:relative}
 #fitRing::before{content:"";position:absolute;inset:6px;border-radius:50%;background:#1d1450}
 #fitRing span{position:relative}
 #fitChips{position:absolute;left:12px;top:calc(84px + var(--safeT));display:grid;gap:8px}
-#fitChips div{display:flex;align-items:center;gap:8px;background:#1d1450cc;border-radius:999px;padding:5px 14px 5px 5px;font-size:16px}
+#fitChips div{display:flex;align-items:center;gap:8px;background:#1d1450cc;border-radius:999px;padding:5px 14px 5px 5px;font-size:calc(16px*var(--z,1))}
 #fitChips i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--sun);color:#2b1d6b;font-style:normal;font-size:15px}
 #fitChips .ok i{background:var(--mint)}
 #fitBox{position:absolute;left:0;right:0;bottom:0;background:#1d1450f2;padding:18px 16px calc(14px + var(--safeB));text-align:center;pointer-events:auto}
-#fitHint{font:800 clamp(20px,5.5vw,28px)/1.2 "Baloo 2",sans-serif;margin:0 0 8px}
+#fitHint{font:800 calc(clamp(20px,5.5vw,28px)*var(--z,1))/1.15 "Baloo 2",sans-serif;margin:0 0 8px}
 #fitNoCam{display:none;margin:6px auto 0}
 /* camera-only for now: no-camera options are hidden */
 #dNoCam,#pCam,#fitNoCam{display:none!important}
@@ -191,7 +194,7 @@ summary{cursor:pointer;font-weight:800;min-height:28px}
 .rb svg{width:24px;height:24px}
 #big{position:absolute;left:0;right:0;top:36%;text-align:center;pointer-events:none;padding:0 16px}
 #bigT{font:800 clamp(56px,18vw,120px)/1 "Baloo 2",sans-serif;text-shadow:0 6px 0 var(--pop),0 0 30px #0008}
-#bigS{font:800 20px/1.3 Nunito,sans-serif;margin-top:10px;text-shadow:0 2px 8px #000}
+#bigS{font:800 calc(20px*var(--z,1))/1.3 Nunito,sans-serif;margin-top:10px;text-shadow:0 2px 8px #000}
 .sheet{position:fixed;left:0;right:0;bottom:0;display:none;background:#1d1450f2;backdrop-filter:blur(12px);border-radius:28px 28px 0 0;padding:18px 16px calc(18px + var(--safeB));z-index:8}
 .sheet h3{font-size:30px;margin-bottom:12px;text-align:center}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
@@ -287,7 +290,7 @@ summary{cursor:pointer;font-weight:800;min-height:28px}
  <div id="fitUI">
   <div class="fh"><button id="fitX" aria-label="Close">✕</button><h3 id="fitTitle">Get your head and hips in view</h3><div id="fitRing"><span id="fitN">0/2</span></div></div>
   <div id="fitChips"></div>
-  <div id="fitBox"><p id="fitHint">We can't see you yet. Stand in front of the camera.</p><button id="fitNoCam">Play without camera</button><button class="link" id="fitSkip">Skip, play seated</button></div>
+  <div id="fitBox"><p id="fitHint">We can't see you yet. Stand in front of the camera.</p><button id="fitNoCam">Play without camera</button><button class="link" id="fitSkip">Small room? Play from here</button></div>
  </div>
 </section>
 
@@ -372,9 +375,10 @@ const M={
   jumpThr:.08, lms:null, hand:null, inView:false, upper:false, torso:.25, A:4/3,
   c:null, base:null, stand:null, air:false, airT:0, lastJump:-9e9, low:false,
   stepSide:0, steps:[], keys:new Set(), clapOpen:true,
+  near:false, src:'', srcN:0, neckAvg:null, bobM:null, bobUp:false, lowN:0, topC:null,   // for small rooms: see feed()
   tilt:0, neck:0, neckBase:null, calib:false, armsUp:false, armsDown:true, sw:.2,
   onJump:null, onStep:null, onClap:null,
-  reset(){ this.base=null; this.c=null; this.stand=null; this.air=false; this.steps=[]; this.stepSide=0 },
+  reset(){ this.base=null; this.c=null; this.stand=null; this.air=false; this.low=false; this.steps=[]; this.stepSide=0; this.src=''; this.neckAvg=this.bobM=this.topC=null },
   cadence(now){ this.steps=this.steps.filter(t=>now-t<5000); return this.steps.length<2?0:Math.round(this.steps.length*12) },
   jump(now){ if(now-this.lastJump<200) return; this.lastJump=now; this.onJump?.(now) },
   step(now){ this.steps.push(now); this.onStep?.(now) },
@@ -397,16 +401,26 @@ const M={
       if(v(15)&&v(16)){ const d=Math.hypot((lm[15].x-lm[16].x)*A,lm[15].y-lm[16].y)/sw;
         if(this.clapOpen&&d<.55){ this.clapOpen=false; this.clap(now) } else if(d>1) this.clapOpen=true }
     }
-    if(!this.inView) return;
-    this.torso+=((hy-sy)-this.torso)*.1; const T=Math.max(this.torso,.05);
-    const c=(sy+hy)/2;
+    // Small room: the legs, or even the hips, may be out of the picture. Then follow the hips and shoulders, or just the head and shoulders.
+    if(!this.inView&&!(this.near&&this.upper)){ this.low=false; return }
+    const hips=v(23)&&v(24), knee=v(25)&&v(26), src=this.inView||hips?'hips':'top';
+    if(src!==this.src){ if(this.src&&++this.srcN<8) return; this.src=src; this.srcN=0; this.c=this.base=this.bobM=null; this.air=this.low=false; this.torso=src==='hips'?hy-sy:this.sw*1.4 } else this.srcN=0;
+    this.torso+=((src==='hips'?hy-sy:this.sw*1.4)-this.torso)*.1; const T=Math.max(this.torso,.05);
+    let c=(sy+hy)/2;
+    if(src==='top'){ // move only when head and shoulders both do, so a nod or lifting the arms is not a jump
+      const nk=sy-lm[0].y; this.neckAvg=this.neckAvg==null?nk:this.neckAvg+(nk-this.neckAvg)*.02; const n=lm[0].y+this.neckAvg; c=this.topC=clamp(this.topC??sy,Math.min(sy,n),Math.max(sy,n)) }
     this.c=this.c==null?c:this.c+(c-this.c)*.6;
     if(this.base==null){ this.base=this.c; this.stand=this.c }
-    if(!this.air){ this.base+=(this.c-this.base)*(this.c>this.base?.3:.03); if(!this.low) this.stand+=(this.c-this.stand)*.03 }
+    if(!this.air){ this.base+=(this.c-this.base)*(this.c>this.base?.3:.03); 
+      // standing height: goes back up quickly and down slowly, so many squats in a row do not pull it down. Low for over 4 s means the player has moved, not squatted.
+      this.lowN=this.low?this.lowN+1:0; if(!this.low||this.lowN>120) this.stand+=(this.c-this.stand)*(this.c<this.stand?.1:this.low?.05:.008) }
     this.low=(this.c-this.stand)/T>.22;
-    const rise=(this.base-this.c)/T, knees=Math.abs(lm[25].y-lm[26].y)/T;
+    const rise=(this.base-this.c)/T, knees=knee?Math.abs(lm[25].y-lm[26].y)/T:0;
     if(!this.air&&rise>this.jumpThr&&knees<.25){ this.air=true; this.airT=now }
     else if(this.air){ if(rise<this.jumpThr*.4){ this.air=false; this.jump(now) } else if(now-this.airT>1000){ this.air=false; this.base=this.c } }
+    if(!knee){ // running on the spot with the knees out of view: count the bounce of the body
+      this.bobM=this.bobM==null?c:this.bobM+(c-this.bobM)*.12; const b=(this.bobM-c)/T;
+      if(!this.bobUp&&b>.025){ this.bobUp=true; this.step(now) } else if(b<-.015) this.bobUp=false; return }
     const d=(lm[25].y-lm[26].y)/T, side=d>.09?1:d<-.09?-1:0;
     if(side&&side!==this.stepSide){ this.stepSide=side; this.step(now) }
   },
@@ -420,7 +434,7 @@ const M={
     if(name==='one') return (up(w[0])&&low(w[1]))||(up(w[1])&&low(w[0]));
     if(name==='out') return w[0]&&w[1]&&Math.abs(w[0].y-sy)<sw*.7&&Math.abs(w[1].y-sy)<sw*.7&&Math.abs(w[0].x-w[1].x)*A>sw*2.2;
     if(name==='head') return w[0]&&w[1]&&w.every(p=>p.y<sy&&p.y>n.y-sw*.9&&Math.abs(p.x-n.x)*A<sw*1.1);
-    if(name==='star'){ if(!(v(27)&&v(28))) return false; return w[0]&&w[1]&&w.every(p=>p.y<sy)&&Math.abs(lm[27].x-lm[28].x)*A>sw*1.5 }
+    if(name==='star'){ const arms=w[0]&&w[1]&&w.every(p=>p.y<sy); if(!(v(27)&&v(28))) return !!(relaxed&&arms&&Math.abs(w[0].x-w[1].x)*A>sw*2); return arms&&Math.abs(lm[27].x-lm[28].x)*A>sw*1.5 }
     if(name==='down') return low(w[0])&&low(w[1])&&w[0]&&w[1];
     return false;
   }
@@ -472,15 +486,18 @@ async function startCamera(){
   if(camOn||camStarting) return; camStarting=true; camErr=''; const my=++camGen, hands=!!game?.hands;
   try{
     if(!navigator.mediaDevices?.getUserMedia) throw Object.assign(new Error('no camera'),{name:'NotFoundError'});
-    const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:960},height:{ideal:720}},audio:false});
+    const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:960},height:{ideal:720},resizeMode:{ideal:'none'}},audio:false});
     if(my!==camGen){ stream.getTracks().forEach(t=>t.stop()); return }   // round ended while we waited
     sessionStorage.setItem('moveArcade.camOk','1');
+    await widest(stream.getVideoTracks()[0]);
     video.srcObject=stream; await video.play(); await loadTracker(hands);
     if(my!==camGen){ stopCamera(); return }
     camOn=true; M.reset();
   }catch(err){ console.error(err); if(my===camGen){ stopCamera(); camErr=err.name==='NotAllowedError'?'blocked':'fail' } }
   finally{ if(my===camGen) camStarting=false }
 }
+// zoom the camera out as far as it goes, where the browser lets us
+async function widest(tr){ try{ const z=tr.getCapabilities?.().zoom; if(z&&tr.getSettings().zoom>z.min) await tr.applyConstraints({advanced:[{zoom:z.min}]}) }catch{} }
 function stopCamera(){ camGen++; camStarting=false; video.srcObject?.getTracks().forEach(t=>t.stop()); video.srcObject=null; camOn=false; M.lms=M.hand=null; M.inView=M.upper=false }
 // how bright the camera picture is (0-255), checked now and then during the body-fit check
 const lumC=document.createElement('canvas'); lumC.width=32; lumC.height=24; const lumG=lumC.getContext('2d',{willReadFrequently:true});
@@ -511,18 +528,61 @@ const cv=$('cv'), g=cv.getContext('2d');
 let W=0,H=0,U=0, shake=0;
 function fit(){ const r=Math.min(devicePixelRatio||1,2); W=cv.clientWidth; H=cv.clientHeight; U=Math.min(W,H); cv.width=W*r; cv.height=H*r; g.setTransform(r,0,0,r,0,0) }
 addEventListener('resize',()=>{ if(game) fit() });
-function cover(){ const s=Math.max(W/vw(),H/vh()); return {s,ox:(W-vw()*s)/2,oy:(H-vh()*s)/2} }
+/* Auto framing. The whole height of the camera picture is always kept on screen, and when the player is far away the picture zooms in on them.
+   F.k = screen pixels per camera pixel, F.x F.y = the camera point (0 to 1) in the middle of the frame. */
+const F={k:0,x:.5,y:.5,tk:0,tx:.5,ty:.5,box:null,seen:0,rect:''};
+const fitBot=()=>phase==='fit'?Math.min(H,$('fitBox').offsetTop||H)-8:H;   // the check screen has a panel at the bottom, so fit the player above it
+const frameRect=()=>game?.split&&phase!=='fit'?splitRects().me:[0,0,W,H];
+function place(w,h){ // where the camera picture goes inside a w by h frame
+  const fill=Math.max(w/vw(),h/vh()); if(game?.hands||!F.k) return {s:fill,ox:(w-vw()*fill)/2,oy:(h-vh()*fill)/2};
+  const s=F.k, a=vw()*s, b=vh()*s, mid=phase==='fit'?(H*.13+fitBot())/2:h/2; return {s,ox:clamp(w/2-F.x*a,Math.min(0,w-a),Math.max(0,w-a)),oy:clamp(mid-F.y*b,Math.min(0,h-b),Math.max(0,h-b))} }
+function frame(dt,now){
+  if(!camOn||game.hands) return;
+  const [,,w,h]=frameRect(), rect=w+'x'+h+'x'+vw()+'x'+vh(), split=!!game.split&&phase!=='fit', k0=h/vh(), fill=Math.max(w/vw(),k0);
+  // sideways games need a steady picture while playing, or your own steps would be hidden
+  const follow=split||phase==='fit'||phase==='count', snap=!F.k||F.rect!==rect; F.rect=rect;
+  const lm=M.lms, tall=phase==='fit'?fitBot()-H*.13:h*.76, lo=game.tag==='sit'?fill:phase==='fit'?k0*tall/h:Math.min(k0,split?w/vw():k0);
+  if(lm&&M.upper){ F.seen=now; const v=i=>(lm[i].visibility??1)>.5, sx=M.sw/M.A;
+    let x0=Math.min(lm[11].x,lm[12].x)-sx*.3, x1=Math.max(lm[11].x,lm[12].x)+sx*.3, y0=lm[0].y-M.sw*.85, y1=(lm[11].y+lm[12].y)/2+M.sw*.9;
+    for(let i=split?13:23;i<33;i++) if(v(i)){ if(split){ x0=Math.min(x0,lm[i].x-sx*.15); x1=Math.max(x1,lm[i].x+sx*.15); y0=Math.min(y0,lm[i].y-M.sw*.15) } y1=Math.max(y1,lm[i].y+M.sw*.15) }
+    const nb=[x0,x1,y0,y1].map(t=>clamp(t,0,1)), b=F.box, out=Math.min(1,dt*8), back=Math.min(1,dt*.25);
+    // the box grows quickly and shrinks slowly, so the picture does not pump with every move
+    if(!b||snap) F.box=nb; else nb.forEach((t,i)=>{ b[i]+=(t-b[i])*((i%2?t>b[i]:t<b[i])?out:back) });
+    const [a0,a1,b0,b1]=F.box, k=clamp(Math.min(tall/((b1-b0)*vh()),split?w*.9/((a1-a0)*vw()):9e9),lo,Math.max(lo,k0*2)), tx=(a0+a1)/2, ty=(b0+b1)/2;
+    const off=Math.abs(ty-F.ty)*vh()*F.tk>h*.07||(follow&&Math.abs(tx-F.tx)*vw()*F.tk>w*.1);
+    if(snap||Math.abs(k/F.tk-1)>.1||off){ F.tk=k; F.ty=ty; if(follow||snap) F.tx=tx }
+  } else if(snap||now-F.seen>2000){ F.tk=Math.max(lo,Math.min(k0,fill)); F.tx=F.ty=.5; F.box=null }
+  const e=snap?1:Math.min(1,dt*(F.tk<F.k?4:1.8)); F.k+=(F.tk-F.k)*e; F.x+=(F.tx-F.x)*e; F.y+=(F.ty-F.y)*e }
+const cover=()=>place(W,H);
+// left and right edge of the camera picture on screen: things to touch must stay inside it
+function area(){ if(!camOn) return [0,W]; const {s,ox}=cover(); return [Math.max(0,W-ox-vw()*s),Math.min(W,W-ox)] }
+const bdC=document.createElement('canvas'); bdC.width=24; bdC.height=24; const bdG=bdC.getContext('2d');
+function backdrop(x,y,w,h,{s,ox,oy}){ // soft, dark copy of the picture for any empty edges
+  if(ox<=1&&oy<=1&&ox+vw()*s>=w-1&&oy+vh()*s>=h-1) return;
+  bdG.drawImage(video,0,0,24,24); g.imageSmoothingQuality='high'; g.drawImage(bdC,x,y,w,h); g.fillStyle='#1d1450a0'; g.fillRect(x,y,w,h) }
+
+/* Far-away reading. FAR.z grows from 1 as the player looks smaller to the camera, and the words grow with it. Phones need more than big screens. */
+const FAR={z:1,raw:1};
+const isFar=()=>FAR.z>=1.25, TZ=()=>1+(FAR.z-1)*.6;
+const topY=y=>isFar()&&W<H?Math.max(y,160):y;   // keep big words below the score boxes
+let textZ=true;   // false while drawing something that has a fixed size, like a card
+function setFar(z){ if(z===FAR.z) return; FAR.z=z; document.documentElement.style.setProperty('--z',z); $('play').classList.toggle('far',isFar()) }
+function farStep(dt){
+  if(!camOn||game.hands||!M.lms||!M.upper) return;
+  const want=clamp(.17/M.sw,1,U<520?1.7:1.3); FAR.raw+=(want-FAR.raw)*Math.min(1,dt*.8);
+  if(Math.abs(FAR.raw-FAR.z)>.08) setFar(Math.round(FAR.raw*10)/10) }
 function map(x,y){ const {s,ox,oy}=cover(); return [W-(ox+x*vw()*s), oy+y*vh()*s] }
 function drawCamera(){
-  const {s,ox,oy}=cover(); g.save(); g.filter='saturate(1.15) contrast(1.05) brightness(1.04)'; g.translate(W,0); g.scale(-1,1); g.drawImage(video,ox,oy,vw()*s,vh()*s); g.restore();
+  const c=cover(), {s,ox,oy}=c; g.save(); g.translate(W,0); g.scale(-1,1); backdrop(0,0,W,H,c); g.restore(); g.save(); g.filter='saturate(1.15) contrast(1.05) brightness(1.04)'; g.translate(W,0); g.scale(-1,1); g.drawImage(video,ox,oy,vw()*s,vh()*s); g.restore();
   const vg=g.createRadialGradient(W/2,H/2,U*.45,W/2,H/2,Math.max(W,H)*.75); vg.addColorStop(0,'#0000'); vg.addColorStop(1,'#0005'); g.fillStyle=vg; g.fillRect(0,0,W,H);
 }
 function sky(a,b){ const gr=g.createLinearGradient(0,0,0,H); gr.addColorStop(0,a); gr.addColorStop(1,b); g.fillStyle=gr; g.fillRect(0,0,W,H) }
 function hills(off,y,col,amp,len){ g.fillStyle=col; g.beginPath(); g.moveTo(0,H); for(let x=0;x<=W+20;x+=20) g.lineTo(x,y+Math.sin((x+off)/len)*amp); g.lineTo(W,H); g.fill() }
 function blobs(cols){ cols.forEach((c,i)=>{ g.fillStyle=c; g.beginPath(); g.arc(W*((i*.37+.15)%1),H*((i*.29+.2)%1),U*(.12+i%3*.05),0,7); g.fill() }) }
 function star(x,y,r,col,rot=0){ g.fillStyle=col; g.beginPath(); for(let i=0;i<10;i++){ const a=i*Math.PI/5-Math.PI/2+rot, rr=i%2?r*.48:r; g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr) } g.closePath(); g.fill() }
-function text(t,x,y,size,col='#fff',outline='#2b1d6b'){ g.save(); g.font=`800 ${size}px "Baloo 2",sans-serif`;
-  if(L.on){ t=T(t); const room=Math.max(W*.3,(W>H*1.05&&game?.split?W/2:Math.min(W,2*Math.min(x,W-x)))*.94), tw=g.measureText(t).width+size*.16; if(tw>room){ size*=room/tw; g.font=`800 ${size}px "Baloo 2",sans-serif` } }
+function text(t,x,y,size,col='#fff',outline='#2b1d6b',maxW=1e9){ g.save(); g.font=`800 ${size}px "Baloo 2",sans-serif`;
+  const z=textZ?TZ():1; if(z>1){ size*=z; g.font=`800 ${size}px "Baloo 2",sans-serif` }
+  if(L.on||z>1){ t=T(t); const room=Math.min(maxW,Math.max(W*.3,(W>H*1.05&&game?.split?W/2:Math.min(W,2*Math.min(x,W-x)))*.94)), tw=g.measureText(t).width+size*.16; if(tw>room){ size*=room/tw; g.font=`800 ${size}px "Baloo 2",sans-serif` } }
   g.textAlign='center'; g.textBaseline='middle'; g.lineJoin='round'; g.lineWidth=size*.16; g.strokeStyle=outline; g.strokeText(t,x,y); g.fillStyle=col; g.fillText(t,x,y); g.restore() }
 function ring(x,y,r,p,col,bg='#ffffff55'){ g.save(); g.lineCap='round'; g.lineWidth=r*.18; g.strokeStyle=bg; g.beginPath(); g.arc(x,y,r,0,7); g.stroke(); g.strokeStyle=col; g.beginPath(); g.arc(x,y,r,-Math.PI/2,-Math.PI/2+p*Math.PI*2); g.stroke(); g.restore() }
 function emoji(e,x,y,size,rot=0){ g.save(); g.translate(x,y); g.rotate(rot); g.font=`${size}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; g.textAlign='center'; g.textBaseline='middle'; g.fillText(e,0,0); g.restore() }
@@ -800,8 +860,8 @@ def('rope',{name:'Rope Skip',em:'🪢',col:'#ff9a3d',blurb:'Skip the swinging ro
       else { s.trips++; s.combo=0; s.per=Math.min(1.5,s.per+.2); shake=.5; toon.trip=1; shout(pick(['Oops!','Trip!','Try again!']),'#ff5d8f') } } },
   world(){ sky('#ffcf7a','#ffeccc'); blobs(['#ffffff55','#ff9a3d22']); hills(0,H*.86,'#8be26b',12,100) },
   fx(s){ const [L,R,b]=ropeEnds(); drawRope(L,R,b.top-U*.06,b.bot+U*.015,s.th,'#ff5d8f',Math.max(4,U*.014));
-    if(s.start>0) text('Get ready…',W/2,H*.2,U*.08,'#fff');
-    else { const near=Math.cos(s.th)>.55&&Math.sin(s.th)<0; text(near?'JUMP!':s.combo>2?'🔥 '+s.combo:'Skip!',W/2,H*.2,near?U*.11:U*.07,near?'#ffd23f':'#fff') } },
+    if(s.start>0) text('Get ready…',W/2,topY(H*.2),U*.08,'#fff');
+    else { const near=Math.cos(s.th)>.55&&Math.sin(s.th)<0; text(near?'JUMP!':s.combo>2?'🔥 '+s.combo:'Skip!',W/2,topY(H*.2),near?U*.11:U*.07,near?'#ffd23f':'#fff') } },
   hud:s=>['⏱ '+fmt(s.t),'💥 '+s.trips],
   stars:s=>s.score>=45?3:s.score>=20?2:1, kcal:s=>Math.round(s.score*.12), reps:s=>({jumps:s.score}),
   stats:s=>[['Skips',s.score],['Best in a row',s.best],['Trips',s.trips]]
@@ -854,7 +914,7 @@ def('rocket',{name:'Rocket Squat',em:'🚀',col:'#b28cff',blurb:'Squat to fuel t
     const bx=x-rs*.85, bh=rs*1.5; g.fillStyle='#0006'; g.beginPath(); g.roundRect(bx-U*.02,base-bh/2,U*.04,bh,U*.02); g.fill();
     g.fillStyle='#ffd23f'; const fh=bh*(s.fly>0?1:s.fuel/6); g.beginPath(); g.roundRect(bx-U*.02,base+bh/2-fh,U*.04,fh,U*.02); g.fill();
     emoji(PLANETS[s.trips%PLANETS.length],W*.18,H*.24,U*.14,Math.sin(performance.now()/900)*.2);
-    text(s.down?'Now UP!':'Squat DOWN',W/2,H*.2,U*.09,s.down?'#3ce0b4':'#ffd23f');
+    text(s.down?'Now UP!':'Squat DOWN',W/2,topY(H*.2),U*.09,s.down?'#3ce0b4':'#ffd23f');
     text('Trips: '+s.trips,W*.18,H*.24+U*.12,U*.045) },
   hud:s=>['⏱ '+fmt(s.t),'🚀 '+s.trips],
   stars:s=>s.score>=24?3:s.score>=12?2:1, kcal:s=>Math.round(s.score*.4), reps:s=>({stretch:s.score}),
@@ -874,13 +934,13 @@ def('puddle',{name:'Puddle Hop',em:'🐸',col:'#8be26b',blurb:'Hop side to side!
       g.save(); if(on){ g.shadowColor='#ffd23f'; g.shadowBlur=30 } g.fillStyle=on?'#8be26b':'#5fae4f'; g.beginPath(); g.ellipse(x,y,r,r*.38,0,.3,Math.PI*2-.0); g.lineTo(x,y); g.fill(); g.restore();
       if(on) text('⬇',x,y-U*.16,U*.08,'#ffd23f') });
     const fx=pads[s.frogAt]; frog(fx+U*.12,y-U*.05,U*.09,Math.sin(s.fj*Math.PI));
-    const z=zone(); if(z!==s.target) text(z<s.target?'Go this way ➜':'⬅ Go this way',W/2,H*.2,U*.07,'#fff'); else text('JUMP!',W/2,H*.2,U*.11,'#ffd23f') },
+    const z=zone(); if(z!==s.target) text(z<s.target?'Go this way ➜':'⬅ Go this way',W/2,topY(H*.2),U*.07,'#fff'); else text('JUMP!',W/2,topY(H*.2),U*.11,'#ffd23f') },
   hud:s=>['⏱ '+fmt(s.t),''],
   stars:s=>s.score>=20?3:s.score>=10?2:1, kcal:s=>Math.round(s.score*.5), reps:s=>({jumps:s.score}),
   stats:s=>[['Hops',s.score],['Per minute',s.score],['Time','1:00']]
 });
-const padX=()=>[W*.2,W*.5,W*.8];
-const zone=()=>{ const x=body().cx; return x<W*.36?0:x>W*.64?2:1 };
+const padX=()=>{ const [a,b]=area(); return [.2,.5,.8].map(t=>a+(b-a)*t) };
+const zone=()=>{ const [a,b]=area(), x=(body().cx-a)/(b-a); return x<.36?0:x>.64?2:1 };
 addEventListener('keydown',e=>{ if(!game||camOn) return; if(e.code==='ArrowLeft') simX=Math.max(W*.15,(simX??W/2)-W*.3); if(e.code==='ArrowRight') simX=Math.min(W*.85,(simX??W/2)+W*.3) });
 
 /* Magic Gates: a glowing gate flies at you. Make its shape with your body! */
@@ -907,8 +967,8 @@ def('gates',{name:'Magic Gates',em:'🌀',col:'#ff7ac8',blurb:'Make the shape in
     const L=k==='star'?[[-.22,.4],[.22,.4]]:duck?[[-.18,.2],[.18,.2]]:[[-.07,.42],[.07,.42]];
     for(const [lx,ly] of L){ g.beginPath(); g.moveTo(0,hip+oy*.5); g.lineTo(lx*gw,hip+ly*gh*(duck?.6:1)+oy*.5); g.stroke() }
     g.restore();
-    text(em+' '+label,W/2,H*.16,U*.085,s.ok>.5?'#3ce0b4':'#fff');
-    ring(W/2,H*.16+U*.11,U*.035,1-z,'#ffd23f','#ffffff33') },
+    text(em+' '+label,W/2,topY(H*.16),U*.085,s.ok>.5?'#3ce0b4':'#fff');
+    ring(W/2,topY(H*.16)+U*.11,U*.035,1-z,'#ffd23f','#ffffff33') },
   hud:s=>['❤️'.repeat(Math.max(0,s.lives)),''],
   stars:s=>s.score>=15?3:s.score>=7?2:1, kcal:s=>Math.round(s.score*.6), reps:s=>({stretch:s.score}),
   stats:s=>[['Gates',s.score],['Time',fmt(s._dur||0)],['Speed',Math.round(s.speed*100)]]
@@ -918,7 +978,7 @@ def('gates',{name:'Magic Gates',em:'🌀',col:'#ff7ac8',blurb:'Make the shape in
 def('bubbles',{name:'Bubble Pop',em:'🫧',col:'#59c3ff',blurb:'Pop pop pop!',tag:'both',
   how:'Pop the bubbles with your hands!',
   init:()=>({score:0,got:0,items:[],spawn:0}),
-  update(s,dt){ s.spawn-=dt; if(s.spawn<=0){ s.spawn=rnd(.4,.75); const big=Math.random()<.15; s.items.push({x:rnd(U*.1,W-U*.1),y:H+U*.1,r:U*(big?.09:rnd(.045,.08)),big,ph:Math.random()*7,v:U*rnd(.12,.22)}) }
+  update(s,dt){ s.spawn-=dt; if(s.spawn<=0){ s.spawn=rnd(.4,.75); const big=Math.random()<.15; const [a0,a1]=area(); s.items.push({x:rnd(a0+U*.1,a1-U*.1),y:H+U*.1,r:U*(big?.09:rnd(.045,.08)),big,ph:Math.random()*7,v:U*rnd(.12,.22)}) }
     for(const b of s.items){ b.y-=b.v*dt; b.ph+=dt*2; b.x+=Math.sin(b.ph)*U*.05*dt;
       if(hitHand(b.x,b.y,b.r+U*.04)){ b.hit=true; s.got++; s.score+=b.big?3:1; burst(b.x,b.y,b.big?['#ff5d8f','#ffd23f','#3ce0b4','#59c3ff','#b28cff']:['#bff0ff','#fff'],b.big?22:10); if(b.big) shout('+3 Rainbow!','#ffd23f',b.x,b.y) } }
     s.items=s.items.filter(b=>!b.hit&&b.y>-b.r*2); if(s.got&&s.got%20===0&&s.lastShout!==s.got){ s.lastShout=s.got; shout(s.got+' bubbles!','#fff') } },
@@ -945,7 +1005,7 @@ function nSpawn(s){
   const B=nBody(), lv=nLevel(B), list=NLV[lv]; let type=list[Math.random()*list.length|0];
   if(type===s.lastType&&Math.random()<.6) type=list[Math.random()*list.length|0];
   if(!B) type='hand'; s.lastType=type;
-  const cl=(x,y)=>[Math.max(U*.09,Math.min(W-U*.09,x)),Math.max(H*.2,Math.min(H-U*.09,y))];
+  const [a0,a1]=area(), cl=(x,y)=>[Math.max(a0+U*.09,Math.min(a1-U*.09,x)),Math.max(H*.2,Math.min(H-U*.09,y))];
   let x=W/2,y=H/2;
   for(let tries=0;tries<8;tries++){
     if(!B){ x=rnd(U*.15,W-U*.15); y=rnd(H*.2,H*.8) }
@@ -1167,13 +1227,14 @@ const HEROES=[
   {k:'frog',name:'Froggo',say:'Frog squat! Get down low!',em:'🐸',P:{c:1,al:.6,ar:.6,ls:.8,shirt:'#5fd068',band:'#5fd068',badge:'',skin:'#ffcfa8'}}
 ];
 function poseCard(x,y,w,h,hero,left,total,ok,seated=false){ // a card showing the character doing the pose
+  textZ=false;
   g.save(); g.shadowColor='#0006'; g.shadowBlur=18; g.fillStyle='#fff'; g.beginPath(); g.roundRect(x,y,w,h,w*.12); g.fill(); g.restore();
   g.save(); g.beginPath(); g.roundRect(x,y,w,h,w*.12); g.clip(); const gr=g.createLinearGradient(0,y,0,y+h); gr.addColorStop(0,'#fff6d8'); gr.addColorStop(1,ok?'#c9f7e6':'#ffe0ec'); g.fillStyle=gr; g.fillRect(x,y,w,h);
   if(seated) coachFig(x+w/2,y+h*1.2,w*.78,hero.P,true); else coachFig(x+w/2,y+h*.92,Math.min(h*.48,w*.6),hero.P); g.restore();
   text(hero.name,x+w/2,y+h*.08+w*.02,w*.09,'#2b1d6b','#fff');
   if(total) ring(x+w*.86,y+w*.14,w*.07,clamp(left/total,0,1),ok?'#3ce0b4':'#ff5d8f','#0001');
-  if(ok){ g.save(); g.strokeStyle='#3ce0b4'; g.lineWidth=6; g.beginPath(); g.roundRect(x,y,w,h,w*.12); g.stroke(); g.restore() } }
-const cardRect=()=>{ const w=Math.min(U*.46,H*.24), h=w*1.3; return W>H?[W-w-14,76,w,h]:[W-w-12,80,w,h] };
+  if(ok){ g.save(); g.strokeStyle='#3ce0b4'; g.lineWidth=6; g.beginPath(); g.roundRect(x,y,w,h,w*.12); g.stroke(); g.restore() } textZ=true }
+const cardRect=()=>{ const w=Math.min(U*.46,H*.24)*Math.min(TZ(),1.35), h=w*1.3; return W>H?[W-w-14,76,w,h]:[W-w-12,80,w,h] };
 
 def('posep',{name:'Pose Party',em:'🦸',col:'#ff7ac8',blurb:'Copy the cartoon poses!',secs:60,jumpThr:.5,party:true,
   how:'A cartoon friend strikes a pose. Copy it before time runs out!',
@@ -1257,8 +1318,8 @@ def('says',{name:'Kiwi Says',em:'🗣️',col:'#ffd23f',blurb:'Only move when Ki
     if(SAYS[s.cur][0]==='up') Object.assign(P,{al:2.9,ar:2.9}); if(SAYS[s.cur][0]==='one') Object.assign(P,{al:2.95,ar:.25});
     poseCard(x,y,w,h,{name:'Coach Kiwi',P},s.gap>0?0:s.left,s.gap>0?0:s.lim,s.res==='good'||s.res==='still');
     const c=SAYS[s.cur][1], line=s.real?'Kiwi says: '+c+'!':c[0].toUpperCase()+c.slice(1)+'!';
-    const bx=U*.05, by=y+h+U*.05, bw=W-U*.1, bh=U*.16; g.fillStyle='#fff'; g.beginPath(); g.roundRect(bx,by,bw,bh,U*.05); g.fill();
-    text(s.gap>0&&s.res?({good:'✅ Well done!',still:'🤫 You stayed still!',trick:'🙈 Kiwi didn\'t say!',slow:'⏰ Too slow!'}[s.res]):'💬 '+line,W/2,by+bh/2,U*.055,'#2b1d6b','#fff') },
+    const bx=U*.05, by=y+h+U*.05, bw=W-U*.1, bh=U*.16*Math.min(TZ(),1.25); g.fillStyle='#fff'; g.beginPath(); g.roundRect(bx,by,bw,bh,U*.05); g.fill();
+    text(s.gap>0&&s.res?({good:'✅ Well done!',still:'🤫 You stayed still!',trick:'🙈 Kiwi didn\'t say!',slow:'⏰ Too slow!'}[s.res]):'💬 '+line,W/2,by+bh/2,U*.055,'#2b1d6b','#fff',bw*.92) },
   hud:s=>['❤️'.repeat(Math.max(0,s.lives)),''],
   stars:s=>s.score>=15?3:s.score>=7?2:1, kcal:s=>Math.round(s.score*.4), reps:s=>({stretch:s.score}),
   stats:s=>[['Right',s.score],['Time',fmt(s._dur||0)],['Hearts left',Math.max(0,s.lives)]]
@@ -1344,13 +1405,14 @@ function coachFig(x,y,s,P={},seated=false){
   if(rope!=null&&Math.sin(rope)<0) drawRope(wr[0],wr[1],shY-s*.48,y+s*.03,rope,'#ff5d8f',s*.03);
   J[0]=[shx,shY-s*.2]; return J;   // where the joints are, numbered like the body tracker
 }
-function splitRects(){ const land=W>H*1.05; return land?{land,coach:[0,0,W/2,H],me:[W/2,0,W/2,H]}:{land,coach:[0,0,W,H/2],me:[0,H/2,W,H/2]} }
+// far away on a phone held upright, the coach gets the bigger part
+function splitRects(){ const land=W>H*1.05, m=isFar()?Math.round(H*.58):H/2; return land?{land,coach:[0,0,W/2,H],me:[W/2,0,W/2,H]}:{land,coach:[0,0,W,m],me:[0,m,W,H-m]} }
 const BONES=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28]];
 function drawMe(r,seated,lights){   // lights: draws its own body lines (used by Dance Party)
   const [x,y,w,h]=r; g.save(); g.beginPath(); g.rect(x,y,w,h); g.clip();
   if(camOn&&video.readyState>=2){
-    const sc=Math.max(w/vw(),h/vh()), ox=x+(w-vw()*sc)/2, oy=y+(h-vh()*sc)/2;
-    g.save(); g.translate(2*x+w,0); g.scale(-1,1); if(!lights) g.filter='saturate(1.15) contrast(1.05) brightness(1.04)'; g.drawImage(video,ox,oy,vw()*sc,vh()*sc); g.restore();
+    const c=place(w,h), sc=c.s, ox=x+c.ox, oy=y+c.oy;
+    g.save(); g.translate(2*x+w,0); g.scale(-1,1); backdrop(x,y,w,h,c); if(!lights) g.filter='saturate(1.15) contrast(1.05) brightness(1.04)'; g.drawImage(video,ox,oy,vw()*sc,vh()*sc); g.restore();
     const lm=M.lms; if(lights) lights(lm&&(i=>(lm[i].visibility??1)>.5?[2*x+w-(ox+lm[i].x*vw()*sc), oy+lm[i].y*vh()*sc]:null));
     else if(lm){ const P=i=>[2*x+w-(ox+lm[i].x*vw()*sc), oy+lm[i].y*vh()*sc], vis=i=>(lm[i].visibility??1)>.5;
       g.strokeStyle='#ffffffcc'; g.lineWidth=Math.max(3,Math.min(w,h)*.012); g.lineCap='round';
@@ -1398,17 +1460,18 @@ function coachGame(k,o){
       g.save(); g.beginPath(); g.rect(x,y,w,h); g.clip();
       const gr=g.createLinearGradient(0,y,0,y+h); gr.addColorStop(0,'#ffe59a'); gr.addColorStop(1,'#ffb3c7'); g.fillStyle=gr; g.fillRect(x,y,w,h);
       g.fillStyle='#ffffff55'; g.beginPath(); g.arc(x+w*.82,y+h*.3,u0*.18,0,7); g.fill();
-      const topPad=R.land?u0*.2:u0*.36, botPad=u0*.2, figH=h-topPad-botPad, cs=Math.min(figH*(seated?.78:.62),w*.5);
+      const far=isFar(), topPad=R.land?u0*.2:u0*(far?.4:.36), botPad=u0*.2, figH=h-topPad-botPad, cs=Math.min(figH*(seated?.78:.62),w*.5);
       const fy=y+topPad+figH*(seated?1.05:.98), cx=x+w/2;
       if(!seated){ g.fillStyle='#ffffff66'; g.beginPath(); g.ellipse(cx,fy+cs*.02,cs*.45,cs*.06,0,0,7); g.fill() }
       const pose=s.rest>0?{al:.2+breathK()*1.4,ar:.2+breathK()*1.4,shrug:breathK()*.3}:mv.anim((s.ct/mv.per)%1);
       if(seated){ coachFig(cx,fy+cs*.3,cs,pose,true); g.fillStyle='#b9784f'; g.beginPath(); g.roundRect(x+w*.12,fy-cs*.08,w*.76,cs*.14,cs*.04); g.fill(); g.fillStyle='#8a5a3c'; g.fillRect(x+w*.12,fy+cs*.06,w*.76,h) }
       else coachFig(cx,fy,cs,pose);
-      text(mv.em+' '+mv.name,cx,y+(R.land?topPad*.62:topPad*.76),u0*.075,'#fff'); text('Move '+Math.min(s.i+1,s.list.length)+' of '+s.list.length,cx,y+(R.land?topPad*.62:topPad*.76)+u0*.065,u0*.035,'#2b1d6b','#fff');
-      const stepY=y+h-botPad*.5; mv.steps.forEach((t,i)=>{ t=T(t); const sx=x+w*(i+.5)/3; g.fillStyle='#2b1d6b'; g.beginPath(); g.arc(sx-u0*.13,stepY,u0*.028,0,7); g.fill();
+      text(mv.em+' '+mv.name,cx,y+(R.land?topPad*.62:topPad*.76),u0*.075,'#fff'); if(!far) text('Move '+Math.min(s.i+1,s.list.length)+' of '+s.list.length,cx,y+(R.land?topPad*.62:topPad*.76)+u0*.065,u0*.035,'#2b1d6b','#fff');
+      const stepY=y+h-botPad*.5; if(far){ const i=Math.floor((s.intro?s.mt/1.15:s.mt/2.5)%3); text((i+1)+'. '+mv.steps[i],cx,stepY,u0*.07,'#2b1d6b','#fff') } // far away: one big step at a time
+      else mv.steps.forEach((t,i)=>{ t=T(t); const sx=x+w*(i+.5)/3; g.fillStyle='#2b1d6b'; g.beginPath(); g.arc(sx-u0*.13,stepY,u0*.028,0,7); g.fill();
         text(String(i+1),sx-u0*.13,stepY+1,u0*.035,'#ffd23f','#2b1d6b'); g.save(); g.font=`800 ${u0*.036}px Nunito,sans-serif`; g.textAlign='left'; g.textBaseline='middle'; g.fillStyle='#2b1d6b';
         const words=t.split(' '), half=Math.ceil(words.length/2), mw=L.on?w/3-u0*.08:undefined; if(t.length>11){ g.fillText(words.slice(0,half).join(' '),sx-u0*.09,stepY-u0*.022,mw); g.fillText(words.slice(half).join(' '),sx-u0*.09,stepY+u0*.022,mw) } else g.fillText(t,sx-u0*.09,stepY,mw); g.restore() });
-      text('Coach Kiwi',x+u0*.13,y+h-botPad-u0*.03,u0*.032,'#2b1d6b','#fff');
+      if(!far) text('Coach Kiwi',x+u0*.13,y+h-botPad-u0*.03,u0*.032,'#2b1d6b','#fff');
       g.restore();
       // your side
       drawMe(R.me,seated);
@@ -1426,7 +1489,7 @@ function coachGame(k,o){
         const cxl=mx+m0*.2; text(cnt,cxl,my+mh-m0*(R.land?.24:.42),m0*.14,s.mreps>=mv.target?'#ffd23f':'#fff'); text('goal '+mv.target+(mv.type==='hold'?' s':''),cxl,my+mh-m0*(R.land?.13:.31),m0*.04,'#fff');
         ring(bx-m0*.08,by+m0*.025,m0*.045,1-s.mt/mv.secs,'#fff','#ffffff44') }
       if(phase==='play'||phase==='count'){ // divider
-        g.fillStyle='#fff'; if(R.land) g.fillRect(W/2-1.5,0,3,H); else g.fillRect(0,H/2-1.5,W,3) } },
+        g.fillStyle='#fff'; if(R.land) g.fillRect(W/2-1.5,0,3,H); else g.fillRect(0,R.me[1]-1.5,W,3) } },
     world(){}, fx(){},
     hud:s=>['Move '+Math.min(s.i+1,s.list.length)+' of '+s.list.length,''],
     done:s=>s.i>=s.list.length,
@@ -1529,7 +1592,7 @@ def('dance',{name:'Dance Party',em:'💃',col:'#c79bff',blurb:'Dance with Coach 
     const i=clamp(Math.floor(b/D_LEN),0,D_MOVES-1), mv=s.list[i], nx=s.list[i+1], at=b-i*D_LEN;
     // coach side
     g.save(); g.beginPath(); g.rect(x,y,w,h); g.clip();
-    const topPad=R.land?u0*.27:u0*.4, botPad=u0*.13, figH=h-topPad-botPad, cs=Math.min(figH*.68,w*.5), fy=y+topPad+figH*.99, cx=x+w/2, ty=y+(R.land?u0*.16:u0*.29);
+    const topPad=R.land?u0*.27:u0*(isFar()?.46:.4), botPad=u0*.13, figH=h-topPad-botPad, cs=Math.min(figH*.68,w*.5), fy=y+topPad+figH*.99, cx=x+w/2, ty=y+(R.land?u0*.16:u0*(isFar()?.34:.29));
     danceFloor(x,y,w,h,fy,b,hue);
     const P={...dPose(dKeyPose(s,n),dKeyPose(s,n+1),b-n),...D_LOOK};   // an invisible first pass finds the joints, so the glow can sit behind the coach
     g.globalAlpha=0; const joints=coachFig(cx,fy,cs,P); g.globalAlpha=1; neon(joints,cs*.075,hue,b,{core:false}); coachFig(cx,fy,cs,P);
@@ -1545,7 +1608,7 @@ def('dance',{name:'Dance Party',em:'💃',col:'#c79bff',blurb:'Dance with Coach 
     drawMe(R.me,false,P=>{ g.fillStyle='#12063a8c'; g.fillRect(mx,my,mw,mh); if(!P){ s.p=[]; s.trail.length=0; return }
       const k=1-Math.exp(-ddt*28); for(let j=0;j<33;j++){ const q=P(j), o=s.p[j]; s.p[j]=q?o?[o[0]+(q[0]-o[0])*k,o[1]+(q[1]-o[1])*k]:q:null }
       if(now-s.trailT>65){ s.trailT=now; s.trail.push([s.p.slice(),now]); if(s.trail.length>7) s.trail.shift() }
-      const lw=Math.max(3.5,M.sw*mh*.05)*(1+.5*s.flash);
+      const lw=Math.max(3.5,M.sw*vh()*place(mw,mh).s*.05)*(1+.5*s.flash);
       neon(s.p,lw,hue,b,{echo:s.lite?null:s.trail.map(([q,t])=>[q,clamp(1-(now-t)/520,0,1)])}) });
     if(phase!=='play'){} else if(b<0){ text('Get ready!',mid,my+mh*.4,m0*.1,'#ffd23f'); text(b<-4?'Watch Coach Kiwi, then copy!':String(clamp(n+9,5,8)),mid,my+mh*.56,b<-4?m0*.05:m0*.17,'#fff') }
     else { const bw=mw*.56, bx=mx+(mw-bw)/2, by=my+(R.land?m0*.2:m0*.06), bh=m0*.045;
@@ -1555,7 +1618,7 @@ def('dance',{name:'Dance Party',em:'💃',col:'#c79bff',blurb:'Dance with Coach 
       if(s.wordT>0) text(s.word,mid,my+mh*.86,m0*(s.word==='Perfect!'?.1:.075)*(1+s.wordT*.4),s.word==='Perfect!'?'#ffd23f':'#3ce0b4');
       if(s.streak>3) text('🔥 '+s.streak+' streak',mx+m0*.2,my+mh-m0*.06,m0*.055,'#fff');
       ring(bx-m0*.08,by+bh/2,m0*.04,1-clamp(b/end,0,1),'#fff','#ffffff44') }
-    g.fillStyle='#fff'; if(R.land) g.fillRect(W/2-1.5,0,3,H); else g.fillRect(0,H/2-1.5,W,3) },
+    g.fillStyle='#fff'; if(R.land) g.fillRect(W/2-1.5,0,3,H); else g.fillRect(0,R.me[1]-1.5,W,3) },
   world(){}, fx(){}, hud:()=>[],
   done:s=>s.b>=D_LEN*D_MOVES+4,
   stars:s=>{ const m=s.sum/(D_LEN*D_MOVES); return m>=.6?3:m>=.3?2:1 },
@@ -1571,7 +1634,7 @@ coachGame('coachDesk',{name:'Desk Stretch',em:'🪑',col:'#59c3ff',blurb:'Sit an
 
 
 /* ---------- game detail pages ---------- */
-const STAND1='Stand where the camera sees you from head to feet.';
+const STAND1='Stand where the camera sees you from head to feet. Small room? Head and shoulders is okay too!';
 const META={
   bunny:{area:'Legs and heart',len:'45 seconds',low:false,steps:[STAND1,'Jump! The bunny on your head bounces with you.','Jump again quickly to build a combo.']},
   race:{area:'Legs and heart',len:'3 short races',low:false,steps:[STAND1,'Run on the spot. Faster feet make you run faster.','Beat the turtle, the bunny and the cheetah to the flag.']},
@@ -1642,6 +1705,11 @@ function renderHome(){
 }
 
 /* ---------- play loop ---------- */
+// Small room: the head and shoulders are in view, but the feet stay out of the picture. Wait while the player is still walking back, then play with what we see.
+let smallT=0, smallSw=0;
+function smallRoom(dt,wait){ if(relaxed||!camOn||game.tag!=='move'||!M.upper||M.inView){ smallT=0; return false }
+  if(Math.abs(M.sw/smallSw-1)>.12||!smallT){ smallSw=M.sw; smallT=0 } smallT+=dt; if(smallT<wait) return false;
+  smallT=0; relaxed=true; say("Small room? No problem! Let's play right here.",{now:true}); return true }
 let greeted=false, lastNum=-1, hintT=0;
 let game=null, key='', state=null, phase='', phaseT=0, prev=0, raf=0, hudCache='', relaxed=false, fitOK=0, lostT=0, backT=0, pauseWhy='';
 function gcEvent(path,title){ try{ window.goatcounter?.count?.({path,title,event:true}) }catch{} }
@@ -1650,6 +1718,7 @@ function play(k){
   gcEvent('play-'+k,'Play: '+(GAMES[k]?.name||k));
   key=k; game=GAMES[k]; state=game.init(); if(game.secs) state.t=game.secs; if(game.lives) state.lives=game.lives;
   M.reset(); M.jumpThr=game.jumpThr; M.neckBase=null; SH.length=0; FX.length=0; simX=null;
+  M.near=game.tag==='move'; F.k=0; F.box=null; smallT=0; FAR.raw=1; setFar(1);
   Object.assign(toon,{hop:0,trip:0,phase:0,arms:'down',duck:0,tilt:0});
   M.onJump=n=>{ toon.hop=1; if(phase==='play'){ sfx('boing'); game.onJump?.(state,n) } };
   M.onStep=n=>{ if(phase==='play'){ sfx('tap'); game.onStep?.(state,n) } };
@@ -1658,14 +1727,14 @@ function play(k){
   relaxed=false; lostT=0; prev=performance.now(); cancelAnimationFrame(raf); raf=requestAnimationFrame(loop);
   if(useCam){ startCamera(); toFit() } else { stopCamera(); toCount() }
 }
-function toCount(){ phase='count'; phaseT=3.99; lastNum=-1; $('play').classList.remove('fit'); M.reset();
+function toCount(talk=true){ phase='count'; phaseT=3.99; lastNum=-1; $('play').classList.remove('fit'); M.reset(); if(!talk) return;
   if(!greeted){ greeted=true; say(`Hi ${me()?.name||'friend'}! Let's play ${game.name}. ${game.how}`,{now:true}) } else say(game.how,{now:true}) }
 function toFit(){ phase='fit'; fitOK=0; $('play').classList.add('fit'); fitSetup(); hintT=performance.now();
   if(!greeted){ greeted=true; say(`Hi ${me()?.name||'friend'}! Let's play ${game.name}. First, ${fitMsg.toLowerCase()}.`,{now:true}) } else say(fitMsg,{now:true}) }
 function big(t,s=''){ t=T(t); s=T(s); if($('bigT').textContent!==t) $('bigT').textContent=t; if($('bigS').textContent!==s) $('bigS').textContent=s }
 function loop(now){
   const dt=Math.min(.1,(now-prev)/1000); prev=now;
-  track(now);
+  track(now); frame(dt,now); farStep(dt);
   const sit=game.tag==='sit', ready=!camOn||(game.hands?phase!=='paused'||!!M.hand:relaxed||sit||game.tag==='both'?M.upper:M.inView);
   M.calib=phase==='count'&&sit;
   g.save(); if(shake>0){ shake=Math.max(0,shake-dt*3); g.translate((Math.random()-.5)*U*.03*shake,(Math.random()-.5)*U*.03*shake) }
@@ -1675,6 +1744,7 @@ function loop(now){
   else { game.world(state); const b=body(); toon.hop=Math.max(0,toon.hop-dt*3); toon.trip=Math.max(0,toon.trip-dt);
     if(sit) kid(b.cx,b.bot,b.s,{seated:true,arms:toon.arms,tilt:toon.tilt,col:me()?.color||'#ff5d8f'});
     else kid(b.cx,b.bot,b.s,{lift:Math.sin(toon.hop*Math.PI)*b.s*.35,phase:toon.phase,arms:toon.hop>0?'up':toon.arms,duck:toon.duck,col:me()?.color||'#ff5d8f'}) }
+  if(phase==='count'||phase==='play') smallRoom(dt,phase==='play'?2:4);
   if(phase==='count'){
     if(camStarting){ phaseT=3.99; big('','Turning on the camera…') }
     else if(!ready){ phaseT=3.99; big('',sit?'Sit so the camera sees your head and arms':'Step back so the camera sees you from head to feet'); if(!game.split) guide(sit) }
@@ -1724,11 +1794,11 @@ let fitMsg='';
 function fitSetup(){ const n=fitNeeds();
   fitMsg='Fit your '+n.map(x=>x[0].toLowerCase()).join(n.length>2?', ':' and ').replace(/, ([^,]*)$/,' and $1')+' in the lines'; if(game.hands) fitMsg='Hold up one hand to the camera'; $('fitTitle').textContent=T(fitMsg);
   $('fitChips').innerHTML=n.map(x=>`<div data-k="${x[0]}"><i>•••</i>${T(x[0])}</div>`).join('');
-  $('fitSkip').textContent=T(game.tag==='sit'||relaxed?'Skip this check':'Skip, play seated');
+  $('fitSkip').textContent=T(game.tag==='sit'||relaxed?'Skip this check':'Small room? Play from here');
   $('fitNoCam').style.display='none' }
 function seen(ids){ const lm=M.lms; return !!lm&&ids.every(i=>(lm[i].visibility??1)>.5&&lm[i].y>0&&lm[i].y<1&&lm[i].x>0&&lm[i].x<1) }
 function outline(sit,good){
-  const h=sit?H*.62:H*.74, top=H*.13, cx=W/2, u=Math.min(h/(sit?1.55:2.35),W*.42);
+  const top=H*.13, h=Math.min(sit?H*.62:H*.74,fitBot()-top), cx=W/2, u=Math.min(h/(sit?1.55:2.35),W*.42);
   g.save(); g.lineWidth=4; g.setLineDash([14,10]); g.strokeStyle=good?'#3ce0b4':'#ffffffee'; g.fillStyle=good?'#3ce0b422':'#ffffff00'; g.shadowColor='#0008'; g.shadowBlur=6;
   g.beginPath(); g.ellipse(cx,top+u*.32,u*.26,u*.32,0,0,7); g.fill(); g.stroke();
   const sy=top+u*.8, hipY=top+u*(sit?1.55:1.62);
@@ -1759,7 +1829,7 @@ function fitStep(dt,now){
   else hint='Great! Stay still…';
   if($('fitHint').textContent!==T(hint)){ $('fitHint').textContent=T(hint); if(now-hintT>2500){ hintT=now; say(hint) } }
   $('fitNoCam').style.display=camErr?'inline-block':'none';
-  if(got===n.length){ fitOK+=dt; if(fitOK>1) toCount() } else fitOK=0;
+  if(got===n.length){ fitOK+=dt; if(fitOK>1) toCount() } else { fitOK=0; if(smallRoom(dt,5)){ toCount(false); say(game.how,{queue:true}) } }
 }
 $('fitX').onclick=()=>endGame();
 $('fitSkip').onclick=()=>{ if(game.tag!=='sit') relaxed=true; toCount() };
@@ -1779,7 +1849,7 @@ function pause(why='manual'){ if(phase!=='play'&&phase!=='count'&&phase!=='rest'
   $('pauseM').style.display='grid' }
 function resume(){ sfx('click'); $('pauseM').style.display='none'; $('leaveSheet').style.display='none'; if(phase!=='paused') return; M.neckBase=null; lostT=0;
   if(useCam&&!camOn){ startCamera() } toCount() }
-function recalibrate(){ $('pauseM').style.display='none'; if(phase!=='paused') return; lostT=0; if(useCam) startCamera(); toFit() }
+function recalibrate(){ $('pauseM').style.display='none'; if(phase!=='paused') return; lostT=0; relaxed=false; if(useCam) startCamera(); toFit() }
 $('bPause').onclick=()=>pause(); $('pResume').onclick=resume; $('pRecal').onclick=recalibrate;
 $('pCam').onclick=()=>{ if(useCam){ useCam=false; stopCamera(); resume() } else { useCam=true; $('pauseM').style.display='none'; startCamera(); toFit() } };
 $('pQuit').onclick=()=>{ $('leaveSheet').style.display='block' };
