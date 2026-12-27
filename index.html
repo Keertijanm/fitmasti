@@ -267,6 +267,7 @@ summary{cursor:pointer;font-weight:800;min-height:28px}
    <p><b>Sponsored by</b> R.B. Gupta Public School, Mangalpur, Kanpur Dehat, Uttar Pradesh</p>
    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=R.B.+Gupta+Public+School%2C+Mangalpur%2C+Kanpur+Dehat%2C+Uttar+Pradesh" target="_blank" rel="noopener">📍 Find the school on Google Maps</a></p>
    <p class="note">Free to play. The camera only turns on inside a game, and nothing is recorded or sent.</p>
+   <p class="note" id="visits" style="display:none"></p>
    <p class="note"><b>© 2026–2027 Keerti Gupta. All rights reserved.</b> FitMasti, its games, artwork, music and code may not be copied, changed or shared without written permission.</p>
    <p class="note" style="font-size:12px;opacity:.7">Credits: body tracking by <a href="https://ai.google.dev/edge/mediapipe" target="_blank" rel="noopener">Google MediaPipe</a> (Apache License 2.0). Fonts Baloo 2 and Nunito via Google Fonts (SIL Open Font License).</p>
   </footer>
@@ -1462,8 +1463,10 @@ function renderHome(){
 /* ---------- play loop ---------- */
 let greeted=false, lastNum=-1, hintT=0;
 let game=null, key='', state=null, phase='', phaseT=0, prev=0, raf=0, hudCache='', relaxed=false, fitOK=0, lostT=0, backT=0, pauseWhy='';
+function gcEvent(path,title){ try{ window.goatcounter?.count?.({path,title,event:true}) }catch{} }
 function play(k){
   if(!me()) return openWho();
+  gcEvent('play-'+k,'Play: '+(GAMES[k]?.name||k));
   key=k; game=GAMES[k]; state=game.init(); if(game.secs) state.t=game.secs; if(game.lives) state.lives=game.lives;
   M.reset(); M.jumpThr=game.jumpThr; M.neckBase=null; SH.length=0; FX.length=0; simX=null;
   Object.assign(toon,{hop:0,trip:0,phase:0,arms:'down',duck:0,tilt:0});
@@ -1602,6 +1605,7 @@ $('leaveGo').onclick=()=>endGame();
 document.addEventListener('visibilitychange',()=>{ if(document.hidden&&game) pause() });
 function endGame(){ hush(); cancelAnimationFrame(raf); stopCamera(); game=null; phase=''; $('play').classList.remove('fit'); ['play','result','veil','pauseM','leaveSheet','detail'].forEach(i=>$(i).style.display='none'); $('home').style.display='block'; renderHome() }
 function finish(){
+  gcEvent('finish-'+key,'Finished: '+game.name);
   phase='done'; big(''); stopCamera();
   const score=Number(state.score)||0, best=bestOf(), isBest=best[key]==null||score>best[key], st=game.stars(state);
   if(isBest){ best[key]=score; store.set('best.'+cur,best) }
@@ -1637,8 +1641,10 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 installUI();
 
 $('home').style.display='block'; sndUI(); renderHome(); if(!me()) openWho();
+fetch('https://fitmasti.goatcounter.com/counter/TOTAL.json').then(r=>r.ok?r.json():null).then(d=>{ if(d?.count){ $('visits').textContent='👀 '+d.count+' visits so far. Thank you for playing!'; $('visits').style.display='block' } }).catch(()=>{});
 if(q.has('autoplay')) play(q.get('autoplay'));
 if(q.has('debug')) window.__dbg={GAMES,M,CHK,setLm(l){ dbgLm=l },S:()=>state,P:()=>phase,BGM,AU,showDetail,play,startRest,pause,endGame,setSnd,openWho,cam:v=>{useCam=v},inv:(sx,sy)=>{const {s,ox,oy}=cover();return [(W-sx-ox)/(vw()*s),(sy-oy)/(vh()*s)]}};
 </script>
+<script data-goatcounter="https://fitmasti.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
