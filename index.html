@@ -1641,7 +1641,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 installUI();
 
 $('home').style.display='block'; sndUI(); renderHome(); if(!me()) openWho();
-fetch('https://fitmasti.goatcounter.com/counter/TOTAL.json').then(r=>r.ok?r.json():null).then(d=>{ if(d?.count){ $('visits').textContent='👀 '+d.count+' visits so far. Thank you for playing!'; $('visits').style.display='block' } }).catch(()=>{});
+fetch('https://fitmasti.goatcounter.com/counter/'+encodeURIComponent('/fitmasti/')+'.json').then(r=>r.ok?r.json():null).then(d=>{ const n=parseInt(String(d?.count||'0').replace(/\D/g,''))||0; if(n>=10){ $('visits').textContent='👀 '+n.toLocaleString('en-IN')+' visits so far. Thank you for playing!'; $('visits').style.display='block' } }).catch(()=>{});
 if(q.has('autoplay')) play(q.get('autoplay'));
 if(q.has('debug')) window.__dbg={GAMES,M,CHK,setLm(l){ dbgLm=l },S:()=>state,P:()=>phase,BGM,AU,showDetail,play,startRest,pause,endGame,setSnd,openWho,cam:v=>{useCam=v},inv:(sx,sy)=>{const {s,ox,oy}=cover();return [(W-sx-ox)/(vw()*s),(sy-oy)/(vh()*s)]}};
 </script>
