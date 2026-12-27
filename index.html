@@ -606,7 +606,7 @@ function start(i){
   },50) }
 function stop(){ clearInterval(timer); timer=0; cur=-1; if(out&&ac){ out.gain.cancelScheduledValues(ac.currentTime); out.gain.setTargetAtTime(0,ac.currentTime,.08) } }
 // which tune fits the screen we are on right now (numbers match the music box page, minus 1)
-const TUNE={rope:2,race:2,bunny:2,rps:3,says:4,puddle:4,posep:5,coachPower:7,rocket:7,coachWarm:8,gates:8,coachDesk:10};
+const TUNE={ninja:7,rope:2,race:2,bunny:2,rps:3,says:4,puddle:4,posep:5,coachPower:7,rocket:7,coachWarm:8,gates:8,coachDesk:10};
 const vis=id=>{const e=document.getElementById(id); return !!e&&e.style.display!==''&&e.style.display!=='none'};
 function want(){
   if(!AU.music||document.hidden) return -1;
@@ -887,6 +887,92 @@ def('bubbles',{name:'Bubble Pop',em:'🫧',col:'#59c3ff',blurb:'Pop pop pop!',ta
   hud:s=>['⏱ '+fmt(s.t),''],
   stars:s=>s.score>=40?3:s.score>=20?2:1, kcal:s=>Math.round(s.got*.1+2), reps:s=>({hits:s.got}),
   stats:s=>[['Points',s.score],['Bubbles',s.got],['Per minute',Math.round(s.got/.75)]]
+});
+
+/* Ninja Spots: glowing spots pop up around you. Hit each with the body part it shows. Duck the log, dodge the wall.
+   The more of your body the camera sees, the more parts join in: hands and head, then elbows, knees, kicks and jumps. */
+const NSP={hand:{em:'✋',col:'#ffd23f',ids:[15,16,19,20],word:'Hand!'},head:{em:'🙂',col:'#59c3ff',ids:[0],word:'Head!'},
+  elbow:{em:'💪',col:'#b28cff',ids:[13,14],word:'Elbow!'},knee:{em:'🦵',col:'#3ce0b4',ids:[25,26],word:'Knee up!'},
+  foot:{em:'🦶',col:'#ff9a3d',ids:[27,28,31,32],word:'Kick!'},jump:{em:'⭐',col:'#ff5d8f',ids:[],word:'Jump!'}};
+const NLV=[['hand','head'],['hand','head','elbow'],['hand','head','elbow','knee'],['hand','head','elbow','knee','foot','jump']];
+const NLV_MSG=['','Elbows join in!','Knees join in!','Kicks join in!'];
+function nBody(){ if(!(camOn&&M.lms)) return null; const lm=M.lms, v=i=>(lm[i].visibility??1)>.5&&lm[i].y>0&&lm[i].y<1&&lm[i].x>0&&lm[i].x<1, P=i=>map(lm[i].x,lm[i].y);
+  if(!v(11)||!v(12)) return null; const a=P(11),b=P(12); return {v,P,sw:Math.max(U*.08,Math.hypot(a[0]-b[0],a[1]-b[1])),cx:(a[0]+b[0])/2,sy:(a[1]+b[1])/2} }
+const nLevel=B=>!B?0:B.v(27)&&B.v(28)?3:B.v(25)&&B.v(26)?2:B.v(13)&&B.v(14)?1:0;
+function nNear(B,ids,x,y,r){ if(!B) return hands().some(([hx,hy])=>Math.hypot(hx-x,hy-y)<r); return ids.some(i=>B.v(i)&&Math.hypot(B.P(i)[0]-x,B.P(i)[1]-y)<r) }
+function nSpawn(s){
+  const B=nBody(), lv=nLevel(B), list=NLV[lv]; let type=list[Math.random()*list.length|0];
+  if(type===s.lastType&&Math.random()<.6) type=list[Math.random()*list.length|0];
+  if(!B) type='hand'; s.lastType=type;
+  const cl=(x,y)=>[Math.max(U*.09,Math.min(W-U*.09,x)),Math.max(H*.2,Math.min(H-U*.09,y))];
+  let x=W/2,y=H/2;
+  for(let tries=0;tries<8;tries++){
+    if(!B){ x=rnd(U*.15,W-U*.15); y=rnd(H*.2,H*.8) }
+    else { const side=Math.random()<.5?11:12, S=B.P(side), dir=Math.sign(S[0]-B.cx)||1, sw=B.sw, h=B.v(0)?B.P(0):[B.cx,B.sy-sw*.7];
+      const hip=B.v(23)&&B.v(24)?[(B.P(23)[0]+B.P(24)[0])/2,(B.P(23)[1]+B.P(24)[1])/2]:[B.cx,B.sy+sw*1.4], hs=B.v(side+12)?B.P(side+12):[S[0],hip[1]];
+      if(type==='hand'){ x=S[0]+dir*rnd(.1,1.2)*sw; y=S[1]+rnd(-1.4,.5)*sw }
+      else if(type==='head'){ x=h[0]+(Math.random()<.5?-1:1)*rnd(.55,.9)*sw; y=h[1]+rnd(-.05,.35)*sw }
+      else if(type==='elbow'){ x=S[0]+dir*rnd(.45,.8)*sw; y=S[1]+rnd(-.5,.1)*sw }
+      else if(type==='knee'){ x=hs[0]; y=hip[1]+rnd(-.05,.2)*sw }
+      else if(type==='foot'){ const k=B.v(side+14)?B.P(side+14):[hs[0],hip[1]+sw]; x=hs[0]+dir*rnd(.7,1.1)*sw; y=k[1]+rnd(-.25,.2)*sw }
+      else { x=h[0]; y=h[1]-sw*.9 } }
+    [x,y]=cl(x,y);
+    if(type==='jump'||!nNear(B,NSP[type].ids,x,y,U*.12)) break }
+  const life=Math.max(1.7,3.4-s.combo*.07);
+  s.spot={type,x,y,t:life,life,r:U*(type==='knee'||type==='foot'?.09:.075),pop:0};
+  say(NSP[type].word);
+}
+def('ninja',{name:'Ninja Spots',em:'🥷',col:'#b28cff',blurb:'Hit the glowing spots!',tag:'both',secs:60,
+  how:'Hit each glowing spot with the body part it shows. Duck the log and dodge the wall!',
+  init:()=>({score:0,hits:0,combo:0,best:0,miss:0,spot:null,gap:1.2,obs:null,nextObs:12,baseY:0,lvl:0,lvlT:0,lastType:'',el:0,ducks:0}),
+  onJump(s){ if(s.spot?.type==='jump') s.jumpHit=true },
+  update(s,dt){ s.el+=dt; const B=nBody();
+    // level grows with how much of you the camera sees
+    const lv=nLevel(B); if(lv>s.lvl){ s.lvlT+=dt; if(s.lvlT>1.5){ s.lvl=lv; s.lvlT=0; shout(NLV_MSG[lv],'#3ce0b4') } } else s.lvlT=0;
+    const h=B&&B.v(0)?B.P(0):null;
+    if(h&&!s.obs){ s.baseY=s.baseY?s.baseY*.95+h[1]*.05:h[1] }
+    // obstacles: duck the log, dodge the wall
+    if(s.obs){ const o=s.obs; o.t+=dt;
+      if(o.t>=o.dur){ let ok=false;
+        if(h&&B){ ok=o.type==='duck'?h[1]>s.baseY+B.sw*.45:(o.gap==='L'?h[0]<W*.47:h[0]>W*.53) } else ok=true;
+        if(ok){ s.score+=25; s.ducks++; s.combo++; burst(W/2,H*.4,['#3ce0b4','#fff','#ffd23f'],20); shout(o.type==='duck'?'Great duck!':'Super dodge!','#3ce0b4') }
+        else { s.combo=0; shake=1; sfx('oops'); shout('Bonk!','#ff5d8f') }
+        s.obs=null; s.nextObs=rnd(10,14); s.gap=.8 } return }
+    s.nextObs-=dt;
+    if(s.nextObs<=0&&B&&h&&state.t>4){ s.spot=null; const duck=Math.random()<.5; s.obs={type:duck?'duck':'wall',t:0,dur:2.6,gap:Math.random()<.5?'L':'R'};
+      say(duck?'Duck!':(s.obs.gap==='L'?'Lean to the left!':'Lean to the right!'),{now:true}); sfx('whoosh'); return }
+    // spots
+    if(!s.spot){ s.gap-=dt; if(s.gap<=0) nSpawn(s); return }
+    const sp=s.spot; sp.t-=dt; sp.pop=Math.min(1,sp.pop+dt*6);
+    const hit=sp.type==='jump'?s.jumpHit:nNear(B,NSP[sp.type].ids,sp.x,sp.y,sp.r+U*.03); s.jumpHit=false;
+    if(hit){ s.hits++; s.combo++; s.best=Math.max(s.best,s.combo); const mult=Math.min(5,1+Math.floor(s.combo/4)); s.score+=10*mult;
+      burst(sp.x,sp.y,[NSP[sp.type].col,'#fff','#ffd23f'],14); (s.pops||(s.pops=[])).push({x:sp.x,y:sp.y,t:'+'+10*mult,life:1});
+      if(s.combo%8===0) shout('Combo x'+mult+'!','#ffd23f'); s.spot=null; s.gap=rnd(.15,.4) }
+    else if(sp.t<=0){ s.miss++; s.combo=0; s.spot=null; s.gap=.5 } },
+  world(){ sky('#3a1f7a','#7a4dd8'); blobs(['#ffffff18','#ffd23f18','#3ce0b418']) },
+  fx(s){ const B=nBody(), T=performance.now()/1000;
+    if(s.spot){ const sp=s.spot, c=NSP[sp.type].col, r=sp.r*(.6+.4*sp.pop)*(1+Math.sin(T*8)*.05);
+      const gr=g.createRadialGradient(sp.x,sp.y,r*.2,sp.x,sp.y,r*1.6); gr.addColorStop(0,c+'cc'); gr.addColorStop(.55,c+'55'); gr.addColorStop(1,c+'00');
+      g.fillStyle=gr; g.beginPath(); g.arc(sp.x,sp.y,r*1.6,0,7); g.fill();
+      g.fillStyle='#ffffffdd'; g.beginPath(); g.arc(sp.x,sp.y,r*.8,0,7); g.fill();
+      g.strokeStyle=c; g.lineWidth=U*.014; g.lineCap='round'; g.beginPath(); g.arc(sp.x,sp.y,r,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.max(0,sp.t/sp.life)); g.stroke();
+      emoji(NSP[sp.type].em,sp.x,sp.y,r*.95);
+      if(B) for(const i of NSP[sp.type].ids) if(B.v(i)){ const [x,y]=B.P(i); g.fillStyle=c; g.strokeStyle='#fff'; g.lineWidth=3; g.beginPath(); g.arc(x,y,U*.022,0,7); g.fill(); g.stroke() } }
+    if(s.obs){ const o=s.obs, p=Math.min(1,o.t/o.dur);
+      if(o.type==='duck'){ const ty=(s.baseY||H*.3)-U*.02, y=-U*.1+(ty+U*.1)*p, bh=U*.07;
+        g.save(); g.beginPath(); g.roundRect(U*.03,y-bh/2,W-U*.06,bh,bh/2); g.clip(); g.fillStyle='#ff5d8f'; g.fillRect(0,y-bh/2,W,bh); g.fillStyle='#ffd23f';
+        for(let x=-bh;x<W+bh;x+=bh*1.4){ g.beginPath(); g.moveTo(x,y+bh/2); g.lineTo(x+bh*.6,y+bh/2); g.lineTo(x+bh*1.2,y-bh/2); g.lineTo(x+bh*.6,y-bh/2); g.fill() } g.restore();
+        text('DUCK! ⬇',W/2,Math.max(H*.24,y-bh*1.2),U*.1,'#ffd23f') }
+      else { const L=o.gap==='L', x0=L?W*.5:0; g.save(); g.globalAlpha=.25+.55*p; g.fillStyle='#c0522b'; g.fillRect(x0,0,W*.5,H); g.strokeStyle='#7a2e15'; g.lineWidth=3;
+        const bh=U*.06; for(let y=0,row=0;y<H;y+=bh,row++) for(let x=x0-(row%2)*bh;x<x0+W*.5;x+=bh*2){ g.strokeRect(x,y,bh*2,bh) } g.restore();
+        text(L?'⬅ Lean left!':'Lean right! ➡',L?W*.25:W*.75,H*.3,U*.085,'#ffd23f') }
+      g.fillStyle='#ffffff44'; g.fillRect(0,H-U*.02,W*(1-p),U*.02) }
+    if(!camOn) for(const [x,y] of hands()){ g.fillStyle='#ffffff55'; g.beginPath(); g.arc(x,y,U*.035,0,7); g.fill() }
+    if(s.pops){ for(const p of s.pops){ p.life-=1/60; p.y-=U*.004; text(p.t,p.x,p.y-U*.08,U*.06,'#ffd23f') } s.pops=s.pops.filter(p=>p.life>0) }
+    if(s.combo>=4) text('x'+Math.min(5,1+Math.floor(s.combo/4))+' combo',W/2,H-U*.08,U*.06,'#ffd23f') },
+  hud:s=>['🥷 Level '+(s.lvl+1)+' of 4',''],
+  stars:s=>s.score>=350?3:s.score>=160?2:1, kcal:s=>Math.round(s.hits*.25+s.ducks*.5+3), reps:s=>({hits:s.hits}),
+  stats:s=>[['Points',s.score],['Spots hit',s.hits],['Best combo',s.best]]
 });
 
 /* Kite Flyer: raise and lower your hands to fly the kite through stars and past grumpy clouds. */
@@ -1255,6 +1341,7 @@ const META={
   rocket:{area:'Legs and bottom',len:'1 minute',low:true,steps:[STAND1,'Squat down low, then stand up tall.','Six squats fill the rocket. Blast off to a new planet!']},
   puddle:{area:'Legs and balance',len:'1 minute',low:false,steps:[STAND1,'Step sideways to the glowing lily pad.','Jump on it to make the frog hop.']},
   gates:{area:'Whole body',len:'Until 3 bonks',low:true,steps:[STAND1,'A magic gate flies at you with a shape inside.','Make that shape with your body before it reaches you.']},
+  ninja:{area:'Whole body',len:'1 minute',low:true,steps:['Stand where the camera sees you. Step back to unlock more moves!','Glowing spots pop up. Hit each one with the body part it shows: hand, head, elbow, knee or foot.','Duck under the log and lean away from the wall. Hit spots in a row for a big combo!']},
   bubbles:{area:'Arms and shoulders',len:'45 seconds',low:true,steps:['Stand or sit where the camera sees your head and arms.','Bubbles float up around you.','Touch them with your hands to pop them.']},
   kite:{area:'Arms and shoulders',len:'1 minute',low:true,steps:['Sit where the camera sees your head and arms.','Raise your hands to fly the kite up. Lower them to bring it down.','Catch stars and dodge the grumpy clouds.']},
   garden:{area:'Neck',len:'1 minute',low:true,steps:['Sit tall where the camera sees your face.','Tilt your head slowly left and right to move the watering can.','Water each sleepy flower until it blooms.']},
@@ -1494,7 +1581,7 @@ installUI();
 
 $('home').style.display='block'; sndUI(); renderHome(); if(!me()) openWho();
 if(q.has('autoplay')) play(q.get('autoplay'));
-if(q.has('debug')) window.__dbg={GAMES,M,CHK,setLm(l){ dbgLm=l },S:()=>state,P:()=>phase,BGM,AU,showDetail,play,startRest,pause,endGame,setSnd,openWho,cam:v=>{useCam=v}};
+if(q.has('debug')) window.__dbg={GAMES,M,CHK,setLm(l){ dbgLm=l },S:()=>state,P:()=>phase,BGM,AU,showDetail,play,startRest,pause,endGame,setSnd,openWho,cam:v=>{useCam=v},inv:(sx,sy)=>{const {s,ox,oy}=cover();return [(W-sx-ox)/(vw()*s),(sy-oy)/(vh()*s)]}};
 </script>
 </body>
 </html>
