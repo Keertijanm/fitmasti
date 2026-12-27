@@ -73,6 +73,11 @@ button.soft{background:#ffffff1f;color:#fff}
 .seo .hi{background:#ffffff14;border-radius:16px;padding:10px 14px;font-size:15px}
 .faq details{background:var(--bg2);border-radius:16px;padding:10px 14px;margin:0 0 8px}.faq summary{cursor:pointer;font-weight:800}.faq p{margin:8px 0 0;font-size:14px;opacity:.88}
 .aboutLink{color:#fff;text-decoration:none;background:#ffffff1f;border-radius:999px;padding:8px 14px;font-weight:800;white-space:nowrap}
+.lang{display:inline-flex;align-items:center;gap:4px;background:#ffffff1f;border-radius:999px;padding:0 4px 0 12px;white-space:nowrap}
+.langSel{font:800 16px Nunito,system-ui,sans-serif;color:#fff;background:none;border:0;min-height:44px;padding:4px 6px;border-radius:999px;cursor:pointer}
+.langSel option{color:#2b1d6b;background:#fff}.langSel:focus-visible{outline:3px solid #fff}
+.box .lang{margin-bottom:10px}
+@media(max-width:620px){.top{flex-wrap:wrap}.top .logo{flex:1 0 auto}.top .lang{order:3}}
 .brand .film{margin:12px 0 0}.brand .film a{color:#fff;font-weight:800}
 .foot{margin:26px 0 0;padding:18px;border-radius:24px;background:#1d1450;text-align:center}
 .foot p{margin:6px 0;font-size:15px}
@@ -214,7 +219,7 @@ summary{cursor:pointer;font-weight:800;min-height:28px}
 
 <section id="home" class="screen">
  <div class="wrap">
-  <div class="top"><div class="logo fun"><img src="icons/icon-192.png" alt="">FitMasti</div><a class="aboutLink" href="about.html">ℹ️ About</a><button id="meChip"><i id="meAv">?</i><span id="meName">Player</span></button></div>
+  <div class="top"><div class="logo fun"><img src="icons/icon-192.png" alt="">FitMasti</div><label class="lang">🌐<select class="langSel" aria-label="Language"><option value="en">English</option><option value="hinglish">Hinglish</option></select></label><a class="aboutLink" href="about.html">ℹ️ About</a><button id="meChip"><i id="meAv">?</i><span id="meName">Player</span></button></div>
   <button id="install"><img src="icons/icon-192.png" alt=""><span><b>Add FitMasti to your home screen</b><small>Open it like an app, any time!</small></span></button>
   <header class="brand">
    <div class="floaty" aria-hidden="true"><span>🤸</span><span>🐰</span><span>⭐</span><span>🪢</span><span>🦸</span></div>
@@ -328,6 +333,7 @@ summary{cursor:pointer;font-weight:800;min-height:28px}
 
 <section class="modal" id="who">
  <div class="box">
+  <label class="lang">🌐<select class="langSel" aria-label="Language"><option value="en">English</option><option value="hinglish">Hinglish</option></select></label>
   <h2>Who is playing?</h2>
   <div id="plist"></div>
   <form id="newForm" autocomplete="off"><input id="newName" maxlength="12" placeholder="Your name" aria-label="New player name" required><button type="submit">Add</button></form>
@@ -346,7 +352,10 @@ summary{cursor:pointer;font-weight:800;min-height:28px}
  </div>
 </section>
 
+<script src="hinglish.js"></script>
 <script type="module">
+// English is written in this file; hinglish.js swaps in the Hinglish line when that mode is on
+const L=window.FMLang||{on:false,T:s=>s,S:s=>s,apply(){},onChange(){}}, T=L.T;
 const q=new URLSearchParams(location.search);
 const MP=q.get('mp')||'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.3.0';
 const MODEL=q.get('model')||'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';
@@ -496,7 +505,9 @@ function sky(a,b){ const gr=g.createLinearGradient(0,0,0,H); gr.addColorStop(0,a
 function hills(off,y,col,amp,len){ g.fillStyle=col; g.beginPath(); g.moveTo(0,H); for(let x=0;x<=W+20;x+=20) g.lineTo(x,y+Math.sin((x+off)/len)*amp); g.lineTo(W,H); g.fill() }
 function blobs(cols){ cols.forEach((c,i)=>{ g.fillStyle=c; g.beginPath(); g.arc(W*((i*.37+.15)%1),H*((i*.29+.2)%1),U*(.12+i%3*.05),0,7); g.fill() }) }
 function star(x,y,r,col,rot=0){ g.fillStyle=col; g.beginPath(); for(let i=0;i<10;i++){ const a=i*Math.PI/5-Math.PI/2+rot, rr=i%2?r*.48:r; g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr) } g.closePath(); g.fill() }
-function text(t,x,y,size,col='#fff',outline='#2b1d6b'){ g.save(); g.font=`800 ${size}px "Baloo 2",sans-serif`; g.textAlign='center'; g.textBaseline='middle'; g.lineJoin='round'; g.lineWidth=size*.16; g.strokeStyle=outline; g.strokeText(t,x,y); g.fillStyle=col; g.fillText(t,x,y); g.restore() }
+function text(t,x,y,size,col='#fff',outline='#2b1d6b'){ g.save(); g.font=`800 ${size}px "Baloo 2",sans-serif`;
+  if(L.on){ t=T(t); const room=Math.max(W*.3,(W>H*1.05&&game?.split?W/2:Math.min(W,2*Math.min(x,W-x)))*.94), tw=g.measureText(t).width+size*.16; if(tw>room){ size*=room/tw; g.font=`800 ${size}px "Baloo 2",sans-serif` } }
+  g.textAlign='center'; g.textBaseline='middle'; g.lineJoin='round'; g.lineWidth=size*.16; g.strokeStyle=outline; g.strokeText(t,x,y); g.fillStyle=col; g.fillText(t,x,y); g.restore() }
 function ring(x,y,r,p,col,bg='#ffffff55'){ g.save(); g.lineCap='round'; g.lineWidth=r*.18; g.strokeStyle=bg; g.beginPath(); g.arc(x,y,r,0,7); g.stroke(); g.strokeStyle=col; g.beginPath(); g.arc(x,y,r,-Math.PI/2,-Math.PI/2+p*Math.PI*2); g.stroke(); g.restore() }
 function emoji(e,x,y,size,rot=0){ g.save(); g.translate(x,y); g.rotate(rot); g.font=`${size}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; g.textAlign='center'; g.textBaseline='middle'; g.fillText(e,0,0); g.restore() }
 function eyes(x,y,s,look=0,blink=false){ for(const sx of [-1,1]){ if(blink){ g.strokeStyle='#2b1d6b'; g.lineWidth=s*.25; g.beginPath(); g.arc(x+sx*s,y,s*.6,.3,Math.PI-.3); g.stroke(); continue } g.fillStyle='#fff'; g.beginPath(); g.arc(x+sx*s,y,s*.75,0,7); g.fill(); g.fillStyle='#2b1d6b'; g.beginPath(); g.arc(x+sx*s+look*s*.25,y+s*.1,s*.45,0,7); g.fill(); g.fillStyle='#fff'; g.beginPath(); g.arc(x+sx*s-s*.12,y-s*.12,s*.15,0,7); g.fill() } }
@@ -529,16 +540,21 @@ function pickVoice(){ try{ const vs=speechSynthesis.getVoices().filter(v=>/^en/i
   VOICE=pref.map(p=>vs.find(v=>v.name.includes(p))).find(Boolean)||vs[0]||null }catch{} }
 if(window.speechSynthesis){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice }
 // now: interrupt what is being said. queue: wait in line. otherwise: skip if already talking.
+// Hinglish: a Hindi voice reads the line in Hindi script. With no Hindi voice, an Indian English (or any) voice reads it in Roman letters.
+function hindiVoice(){ let vs=[]; try{ vs=speechSynthesis.getVoices() }catch{} const hi=vs.filter(v=>/^hi([-_]|$)/i.test(v.lang));
+  if(hi.length||!vs.length) return {v:['Swara','Google','Lekha','Kalpana','Female'].map(p=>hi.find(v=>v.name.includes(p))).find(Boolean)||hi[0]||null,script:true};
+  return {v:vs.find(v=>/^en[-_]IN/i.test(v.lang))||VOICE,script:false} }
 function say(t,{now=false,queue=false}={}){ if(!AU.voice||!window.speechSynthesis) return;
-  t=String(t).replace(/[^\p{L}\p{N}\s.,!?'’-]/gu,'').replace(/\s+/g,' ').trim(); if(!t) return;
+  const hv=L.on?hindiVoice():null; if(hv) t=L.S(t,hv.script);
+  t=String(t).replace(hv?/[^\p{L}\p{M}\p{N}\s.,!?'’।-]/gu:/[^\p{L}\p{N}\s.,!?'’-]/gu,'').replace(/\s+/g,' ').trim(); if(!t) return;
   const ss=speechSynthesis; if(now) ss.cancel(); else if(!queue&&(ss.speaking||ss.pending)) return;
-  if(!VOICE) pickVoice(); const u=new SpeechSynthesisUtterance(t); if(VOICE){ u.voice=VOICE; u.lang=VOICE.lang } else u.lang='en-US';
-  u.pitch=1.5; u.rate=1.05; ss.speak(u) }
+  if(!VOICE) pickVoice(); const u=new SpeechSynthesisUtterance(t); if(hv){ if(hv.v) u.voice=hv.v; u.lang=hv.v?.lang||'hi-IN' } else if(VOICE){ u.voice=VOICE; u.lang=VOICE.lang } else u.lang='en-US';
+  u.pitch=hv?1.35:1.5; u.rate=hv?1:1.05; ss.speak(u) }
 function hush(){ try{ speechSynthesis.cancel() }catch{} }
 function setSnd(k,v){ AU[k]=v; store.set(k,v); if(k==='voice'&&!v) hush(); if(k==='music'&&!v) BGM.stop(); sndUI(); BGM.tick() }
 function sndUI(){
-  const on=AU.sfx||AU.voice||AU.music; $('bSnd').innerHTML=on?'🔊':'🔇'; $('bSnd').setAttribute('aria-label',on?'Turn sound off':'Turn sound on');
-  document.querySelectorAll('[data-snd]').forEach(b=>{ const k=b.dataset.snd, v=AU[k]; b.classList.toggle('off',!v); b.textContent=(k==='sfx'?(v?'🔊 Sounds: on':'🔇 Sounds: off'):k==='music'?(v?'🎵 Music: on':'🎵 Music: off'):(v?'🗣️ Coach voice: on':'🤐 Coach voice: off')) }) }
+  const on=AU.sfx||AU.voice||AU.music; $('bSnd').innerHTML=on?'🔊':'🔇'; $('bSnd').setAttribute('aria-label',T(on?'Turn sound off':'Turn sound on'));
+  document.querySelectorAll('[data-snd]').forEach(b=>{ const k=b.dataset.snd, v=AU[k]; b.classList.toggle('off',!v); b.textContent=T(k==='sfx'?(v?'🔊 Sounds: on':'🔇 Sounds: off'):k==='music'?(v?'🎵 Music: on':'🎵 Music: off'):(v?'🗣️ Coach voice: on':'🤐 Coach voice: off')) }) }
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-snd]'); if(b){ unlockAudio(); setSnd(b.dataset.snd,!AU[b.dataset.snd]); if(b.dataset.snd==='voice'&&AU.voice) say('Hi! I am Coach Kiwi!',{now:true}); else sfx('click') } });
 
 /* ---------- background music: 12 original jazzy loops, kept very quiet ---------- */
@@ -1092,7 +1108,7 @@ const initial=p=>`<i style="background:${p?.color||'#ffd23f'}">${(p?.name||'?')[
 function openWho(){
   $('plist').innerHTML=players.map(p=>`<button data-id="${p.id}">${initial(p)}<span></span></button>`).join('');
   $('plist').querySelectorAll('button').forEach((b,i)=>{ const p=players[i]; b.querySelector('span').textContent=p.name; b.onclick=()=>{ cur=p.id; savePlayers(); closeWho(); renderHome() } });
-  $('whoDel').style.display=me()?'':'none'; $('whoClose').style.display=me()?'':'none'; $('whoDel').textContent='Remove '+(me()?.name||'player'); delete $('whoDel').dataset.sure;
+  $('whoDel').style.display=me()?'':'none'; $('whoClose').style.display=me()?'':'none'; $('whoDel').textContent=T(me()?'Remove '+me().name:'Remove player'); delete $('whoDel').dataset.sure;
   $('who').style.display='grid';
 }
 const closeWho=()=>{ $('who').style.display='none' };
@@ -1100,7 +1116,7 @@ $('newForm').onsubmit=e=>{ e.preventDefault(); const n=$('newName').value.trim()
   players.push({id:'p'+Date.now().toString(36),name:n,color:COLORS[players.length%COLORS.length],created:new Date().toISOString()}); cur=players.at(-1).id; savePlayers(); $('newName').value=''; closeWho(); renderHome() };
 $('whoClose').onclick=closeWho; $('meChip').onclick=openWho;
 $('whoDel').onclick=()=>{ const b=$('whoDel'), p=me(); if(!p) return;
-  if(!b.dataset.sure){ b.dataset.sure=1; b.textContent='Tap again to remove '+p.name; return }
+  if(!b.dataset.sure){ b.dataset.sure=1; b.textContent=T('Tap again to remove '+p.name); return }
   players=players.filter(x=>x.id!==p.id); try{ localStorage.removeItem('moveArcade.best.'+p.id); localStorage.removeItem('moveArcade.log.'+p.id) }catch{} cur=players[0]?.id||null; savePlayers(); renderHome(); if(cur) closeWho(); else openWho() };
 
 
@@ -1340,40 +1356,40 @@ function coachGame(k,o){
       if(s.sync<.3) s.low+=dt; else s.low=0; if(s.low>4&&!s.nudged){ s.nudged=true; say('Copy Coach Kiwi! You can do it!') }
       if(s.mt>=mv.secs){ s.done.push([mv.name,s.mreps,mv.target]); const r=splitRects().me; shout(s.mreps>=mv.target?'Well done!':'Good work!','#ffd23f',r[0]+r[2]/2,r[1]+r[3]*.35); burst(r[0]+r[2]/2,r[1]+r[3]*.4);
         s.i++; s.mt=0; s.ct=0; s.intro=true; if(s.i<s.list.length){ s.rest=10; s.restN=11; say('Great job! Rest time. Breathe in, and breathe out.',{queue:true}) } } },
-    draw(s){ const L=splitRects(), mv=s.list[Math.min(s.i,s.list.length-1)], [x,y,w,h]=L.coach, u0=Math.min(w,h), seated=this.tag==='sit';
+    draw(s){ const R=splitRects(), mv=s.list[Math.min(s.i,s.list.length-1)], [x,y,w,h]=R.coach, u0=Math.min(w,h), seated=this.tag==='sit';
       // coach side
       g.save(); g.beginPath(); g.rect(x,y,w,h); g.clip();
       const gr=g.createLinearGradient(0,y,0,y+h); gr.addColorStop(0,'#ffe59a'); gr.addColorStop(1,'#ffb3c7'); g.fillStyle=gr; g.fillRect(x,y,w,h);
       g.fillStyle='#ffffff55'; g.beginPath(); g.arc(x+w*.82,y+h*.3,u0*.18,0,7); g.fill();
-      const topPad=L.land?u0*.2:u0*.36, botPad=u0*.2, figH=h-topPad-botPad, cs=Math.min(figH*(seated?.78:.62),w*.5);
+      const topPad=R.land?u0*.2:u0*.36, botPad=u0*.2, figH=h-topPad-botPad, cs=Math.min(figH*(seated?.78:.62),w*.5);
       const fy=y+topPad+figH*(seated?1.05:.98), cx=x+w/2;
       if(!seated){ g.fillStyle='#ffffff66'; g.beginPath(); g.ellipse(cx,fy+cs*.02,cs*.45,cs*.06,0,0,7); g.fill() }
       const pose=s.rest>0?{al:.2+breathK()*1.4,ar:.2+breathK()*1.4,shrug:breathK()*.3}:mv.anim((s.ct/mv.per)%1);
       if(seated){ coachFig(cx,fy+cs*.3,cs,pose,true); g.fillStyle='#b9784f'; g.beginPath(); g.roundRect(x+w*.12,fy-cs*.08,w*.76,cs*.14,cs*.04); g.fill(); g.fillStyle='#8a5a3c'; g.fillRect(x+w*.12,fy+cs*.06,w*.76,h) }
       else coachFig(cx,fy,cs,pose);
-      text(mv.em+' '+mv.name,cx,y+(L.land?topPad*.62:topPad*.76),u0*.075,'#fff'); text('Move '+Math.min(s.i+1,s.list.length)+' of '+s.list.length,cx,y+(L.land?topPad*.62:topPad*.76)+u0*.065,u0*.035,'#2b1d6b','#fff');
-      const stepY=y+h-botPad*.5; mv.steps.forEach((t,i)=>{ const sx=x+w*(i+.5)/3; g.fillStyle='#2b1d6b'; g.beginPath(); g.arc(sx-u0*.13,stepY,u0*.028,0,7); g.fill();
+      text(mv.em+' '+mv.name,cx,y+(R.land?topPad*.62:topPad*.76),u0*.075,'#fff'); text('Move '+Math.min(s.i+1,s.list.length)+' of '+s.list.length,cx,y+(R.land?topPad*.62:topPad*.76)+u0*.065,u0*.035,'#2b1d6b','#fff');
+      const stepY=y+h-botPad*.5; mv.steps.forEach((t,i)=>{ t=T(t); const sx=x+w*(i+.5)/3; g.fillStyle='#2b1d6b'; g.beginPath(); g.arc(sx-u0*.13,stepY,u0*.028,0,7); g.fill();
         text(String(i+1),sx-u0*.13,stepY+1,u0*.035,'#ffd23f','#2b1d6b'); g.save(); g.font=`800 ${u0*.036}px Nunito,sans-serif`; g.textAlign='left'; g.textBaseline='middle'; g.fillStyle='#2b1d6b';
-        const words=t.split(' '), half=Math.ceil(words.length/2); if(t.length>11){ g.fillText(words.slice(0,half).join(' '),sx-u0*.09,stepY-u0*.022); g.fillText(words.slice(half).join(' '),sx-u0*.09,stepY+u0*.022) } else g.fillText(t,sx-u0*.09,stepY); g.restore() });
+        const words=t.split(' '), half=Math.ceil(words.length/2), mw=L.on?w/3-u0*.08:undefined; if(t.length>11){ g.fillText(words.slice(0,half).join(' '),sx-u0*.09,stepY-u0*.022,mw); g.fillText(words.slice(half).join(' '),sx-u0*.09,stepY+u0*.022,mw) } else g.fillText(t,sx-u0*.09,stepY,mw); g.restore() });
       text('Coach Kiwi',x+u0*.13,y+h-botPad-u0*.03,u0*.032,'#2b1d6b','#fff');
       g.restore();
       // your side
-      drawMe(L.me,seated);
-      const [mx,my,mw,mh]=L.me, m0=Math.min(mw,mh);
+      drawMe(R.me,seated);
+      const [mx,my,mw,mh]=R.me, m0=Math.min(mw,mh);
       if(s.rest>0&&phase==='play'){ g.fillStyle='#1d1450d0'; g.fillRect(mx,my,mw,mh); drawBreath(mx+mw/2,my+mh*.52,m0*.2,s.rest,mv.em+' '+mv.name) }
       else if(s.intro&&phase==='play'){ g.fillStyle='#2b1d6bcc'; g.fillRect(mx,my,mw,mh);
         text(s.i===0?'First up':'Next up',mx+mw/2,my+mh*.3,m0*.06,'#fff'); text(mv.em+' '+mv.name,mx+mw/2,my+mh*.43,m0*.1,'#ffd23f');
         text('Watch Coach Kiwi, then copy!',mx+mw/2,my+mh*.56,m0*.045,'#fff'); text(String(Math.max(1,Math.ceil(3-s.mt))),mx+mw/2,my+mh*.72,m0*.12,'#3ce0b4') }
       else if(phase==='play'){
-        const bw=mw*.56, bx=mx+(mw-bw)/2, by=my+(L.land?m0*.2:m0*.06);
+        const bw=mw*.56, bx=mx+(mw-bw)/2, by=my+(R.land?m0*.2:m0*.06);
         g.fillStyle='#0008'; g.beginPath(); g.roundRect(bx,by,bw,m0*.05,m0*.025); g.fill();
         g.fillStyle=s.sync>.66?'#3ce0b4':s.sync>.4?'#ffd23f':'#ff5d8f'; g.beginPath(); g.roundRect(bx,by,Math.max(m0*.05,bw*s.sync),m0*.05,m0*.025); g.fill();
         text(s.sync>.66?'In sync! 🎉':s.sync>.4?'Almost!':'Copy the coach',mx+mw/2,by+m0*.1,m0*.045,'#fff');
         const cnt=mv.type==='hold'?Math.floor(s.held)+' s':String(s.mreps);
-        const cxl=mx+m0*.2; text(cnt,cxl,my+mh-m0*(L.land?.24:.42),m0*.14,s.mreps>=mv.target?'#ffd23f':'#fff'); text('goal '+mv.target+(mv.type==='hold'?' s':''),cxl,my+mh-m0*(L.land?.13:.31),m0*.04,'#fff');
+        const cxl=mx+m0*.2; text(cnt,cxl,my+mh-m0*(R.land?.24:.42),m0*.14,s.mreps>=mv.target?'#ffd23f':'#fff'); text('goal '+mv.target+(mv.type==='hold'?' s':''),cxl,my+mh-m0*(R.land?.13:.31),m0*.04,'#fff');
         ring(bx-m0*.08,by+m0*.025,m0*.045,1-s.mt/mv.secs,'#fff','#ffffff44') }
       if(phase==='play'||phase==='count'){ // divider
-        g.fillStyle='#fff'; if(L.land) g.fillRect(W/2-1.5,0,3,H); else g.fillRect(0,H/2-1.5,W,3) } },
+        g.fillStyle='#fff'; if(R.land) g.fillRect(W/2-1.5,0,3,H); else g.fillRect(0,H/2-1.5,W,3) } },
     world(){}, fx(){},
     hud:s=>['Move '+Math.min(s.i+1,s.list.length)+' of '+s.list.length,''],
     done:s=>s.i>=s.list.length,
@@ -1417,13 +1433,13 @@ function showDetail(k){
   const G=GAMES[k], m=META[k]||{area:'Whole body',len:'1 minute',low:true,steps:[G.how]}; dKey=k;
   const dots=Array.from({length:9},(_,i)=>`<i class="dot" style="left:${(i*37)%95}%;top:${(i*53+11)%90}%;width:${8+(i%3)*6}px;height:${8+(i%3)*6}px"></i>`).join('');
   $('dHero').style.background=`radial-gradient(70% 70% at 50% 45%,#fff6,transparent 70%),${G.col}`;
-  $('dHero').innerHTML=dots+(G.coach?'<span class="tag">Follow the coach</span>':G.tag==='sit'?'<span class="tag">Sit &amp; play</span>':'<span class="tag">Get up &amp; play</span>')+`<span class="big">${G.em}</span>`;
-  $('dName').textContent=G.name; $('dGoal').textContent=G.how;
+  $('dHero').innerHTML=dots+(G.coach?`<span class="tag">${T('Follow the coach')}</span>`:G.tag==='sit'?`<span class="tag">${T('Sit & play').replace('&','&amp;')}</span>`:`<span class="tag">${T('Get up & play').replace('&','&amp;')}</span>`)+`<span class="big">${G.em}</span>`;
+  $('dName').textContent=T(G.name); $('dGoal').textContent=T(G.how);
   const chips=['💪 Works your '+m.area.toLowerCase(),'⏱ '+m.len];
   if(G.tag==='sit') chips.push('🪑 Play sitting down'); else if(G.tag==='both') chips.push('🪑 Seated version');
   if(m.low) chips.push('🌱 Easy on your body');
-  $('dChips').innerHTML=chips.map(c=>`<span>${c}</span>`).join('');
-  $('dSteps').innerHTML=m.steps.map((t,i)=>`<li><b>${i+1}</b><span>${t}</span></li>`).join('');
+  $('dChips').innerHTML=chips.map(c=>`<span>${T(c)}</span>`).join('');
+  $('dSteps').innerHTML=m.steps.map((t,i)=>`<li><b>${i+1}</b><span>${T(t)}</span></li>`).join('');
   $('home').style.display='none'; $('detail').style.display='block'; $('detail').scrollTop=0;
 }
 $('dBack').onclick=()=>{ $('detail').style.display='none'; $('home').style.display='block' };
@@ -1435,11 +1451,11 @@ $('camBack').onclick=()=>{ $('camAsk').style.display='none' };
 
 /* ---------- home ---------- */
 const dayKey=d=>{ const x=new Date(d); return x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate() };
-function tileHTML(k,G,best){ const b=best[k]; return `<button class="tile" data-g="${k}" style="background:${G.col}"><span class="em">${G.em}</span>${b!=null?`<span class="best">Best ${b}</span>`:''}<h4>${G.name}</h4><small>${G.blurb}</small></button>` }
+function tileHTML(k,G,best){ const b=best[k]; return `<button class="tile" data-g="${k}" style="background:${G.col}"><span class="em">${G.em}</span>${b!=null?`<span class="best">${T('Best '+b)}</span>`:''}<h4>${T(G.name)}</h4><small>${T(G.blurb)}</small></button>` }
 function renderHome(){
   const p=me(), best=bestOf(), all=Object.entries(GAMES);
-  $('meName').textContent=p?p.name:'Add player'; $('meAv').outerHTML=initial(p).replace('<i','<i id="meAv"');
-  $('hello').textContent=p?`Hi ${p.name}! Ready to move?`:'Hi! Ready to move?';
+  $('meName').textContent=p?p.name:T('Add player'); $('meAv').outerHTML=initial(p).replace('<i','<i id="meAv"');
+  $('hello').textContent=T(p?`Hi ${p.name}! Ready to move?`:'Hi! Ready to move?');
   $('tCoach').innerHTML=all.filter(([,G])=>G.coach).map(([k,G])=>tileHTML(k,G,best)).join('');
   $('tParty').innerHTML=all.filter(([,G])=>G.party).map(([k,G])=>tileHTML(k,G,best)).join('');
   $('tMove').innerHTML=all.filter(([,G])=>!G.coach&&!G.party&&G.tag!=='sit').map(([k,G])=>tileHTML(k,G,best)).join('');
@@ -1447,17 +1463,17 @@ function renderHome(){
   document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>showDetail(b.dataset.g));
   const log=p?logOf():[], today=dayKey(new Date()), mins=log.filter(e=>dayKey(e.date)===today).reduce((a,e)=>a+(e.secs||0),0)/60;
   const days=new Set(log.map(e=>dayKey(e.date))); let streak=0; for(let d=new Date();days.has(dayKey(d));d.setDate(d.getDate()-1)) streak++;
-  $('heroSub').textContent=streak>1?`🔥 ${streak} days in a row! Keep it going.`:'Pick a game. Your camera sees you move!';
+  $('heroSub').textContent=T(streak>1?`🔥 ${streak} days in a row! Keep it going.`:'Pick a game. Your camera sees you move!');
   const rc=$('goalRing').getContext('2d'), goal=15, pr=clamp(mins/goal,0,1); rc.clearRect(0,0,184,184); rc.lineCap='round'; rc.lineWidth=18;
   rc.strokeStyle='#ffffff44'; rc.beginPath(); rc.arc(92,92,74,0,7); rc.stroke(); rc.strokeStyle='#fff'; rc.beginPath(); rc.arc(92,92,74,-Math.PI/2,-Math.PI/2+pr*Math.PI*2); rc.stroke();
-  rc.fillStyle='#fff'; rc.textAlign='center'; rc.font='800 46px "Baloo 2",sans-serif'; rc.fillText(Math.floor(mins),92,96); rc.font='800 20px Nunito,sans-serif'; rc.fillText('of '+goal+' min',92,124);
+  rc.fillStyle='#fff'; rc.textAlign='center'; rc.font='800 46px "Baloo 2",sans-serif'; rc.fillText(Math.floor(mins),92,96); rc.font='800 20px Nunito,sans-serif'; rc.fillText(T('of '+goal+' min'),92,124);
   const tot=k=>log.reduce((a,e)=>a+(e.reps?.[k]||0),0);
-  $('weekTitle').textContent=p?p.name+"'s week":'My week';
-  $('stats').innerHTML=[['Games',log.length],['Minutes',Math.round(log.reduce((a,e)=>a+(e.secs||0),0)/60)],['Jumps',tot('jumps')],['Moves',tot('steps')+tot('hits')+tot('stretch')]].map(([l,v])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
+  $('weekTitle').textContent=T(p?p.name+"'s week":'My week');
+  $('stats').innerHTML=[['Games',log.length],['Minutes',Math.round(log.reduce((a,e)=>a+(e.secs||0),0)/60)],['Jumps',tot('jumps')],['Moves',tot('steps')+tot('hits')+tot('stretch')]].map(([l,v])=>`<div><b>${v}</b><span>${T(l)}</span></div>`).join('');
   const week=[...Array(7)].map((_,i)=>{ const d=new Date(); d.setDate(d.getDate()-6+i); const k=dayKey(d); return {l:d.toLocaleDateString(undefined,{weekday:'narrow'}),m:Math.round(log.filter(e=>dayKey(e.date)===k).reduce((a,e)=>a+(e.secs||0),0)/60)} });
   const top=Math.max(1,...week.map(w=>w.m));
   $('week').innerHTML=week.map(w=>`<div><span>${w.m||''}</span><i style="height:${w.m/top*70}%"></i><span>${w.l}</span></div>`).join('');
-  $('hist').innerHTML=log.length?log.slice(-12).reverse().map(e=>{ const G=GAMES[e.game]; return `<div><span>${G?G.em+' '+G.name:'Game'}</span><span>${Number(e.score)||0} · ${new Date(e.date).toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span></div>` }).join(''):'<div>No games yet. Pick one above!</div>';
+  $('hist').innerHTML=log.length?log.slice(-12).reverse().map(e=>{ const G=GAMES[e.game]; return `<div><span>${G?G.em+' '+T(G.name):T('Game')}</span><span>${Number(e.score)||0} · ${new Date(e.date).toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span></div>` }).join(''):`<div>${T('No games yet. Pick one above!')}</div>`;
 }
 
 /* ---------- play loop ---------- */
@@ -1480,8 +1496,8 @@ function play(k){
 function toCount(){ phase='count'; phaseT=3.99; lastNum=-1; $('play').classList.remove('fit'); M.reset();
   if(!greeted){ greeted=true; say(`Hi ${me()?.name||'friend'}! Let's play ${game.name}. ${game.how}`,{now:true}) } else say(game.how,{now:true}) }
 function toFit(){ phase='fit'; fitOK=0; $('play').classList.add('fit'); fitSetup(); hintT=performance.now();
-  if(!greeted){ greeted=true; say(`Hi ${me()?.name||'friend'}! Let's play ${game.name}. First, ${$('fitTitle').textContent.toLowerCase()}.`,{now:true}) } else say($('fitTitle').textContent,{now:true}) }
-function big(t,s=''){ if($('bigT').textContent!==t) $('bigT').textContent=t; if($('bigS').textContent!==s) $('bigS').textContent=s }
+  if(!greeted){ greeted=true; say(`Hi ${me()?.name||'friend'}! Let's play ${game.name}. First, ${fitMsg.toLowerCase()}.`,{now:true}) } else say(fitMsg,{now:true}) }
+function big(t,s=''){ t=T(t); s=T(s); if($('bigT').textContent!==t) $('bigT').textContent=t; if($('bigS').textContent!==s) $('bigS').textContent=s }
 function loop(now){
   const dt=Math.min(.1,(now-prev)/1000); prev=now;
   track(now);
@@ -1515,7 +1531,7 @@ function loop(now){
   game.fx(state); drawJuice(dt);
   if(phase==='rest'){ g.fillStyle='#1d1450b0'; g.fillRect(0,0,W,H); drawBreath(W/2,H*.5,U*.22,restT,'',8) }
   g.restore();
-  const info=game.hud(state).filter(x=>x&&!String(x).startsWith('⏱')).join('  ·  '), tm=fmt(state.t!=null?state.t:(state._dur||0)), sc=String(state.score??0), hk=info+'|'+tm+'|'+sc;
+  const info=game.hud(state).filter(x=>x&&!String(x).startsWith('⏱')).map(x=>T(x)).join('  ·  '), tm=fmt(state.t!=null?state.t:(state._dur||0)), sc=String(state.score??0), hk=info+'|'+tm+'|'+sc;
   if(hk!==hudCache){ hudCache=hk; $('hudInfo').textContent=info; $('hTime').textContent=tm; $('score').textContent=sc }
   raf=requestAnimationFrame(loop);
 }
@@ -1539,10 +1555,11 @@ function startRest(sec,msg){ phase='rest'; restT=sec; restLast=Math.ceil(sec); b
 /* ---------- body-fit check before each round ---------- */
 function fitNeeds(){ const sit=game.tag==='sit', both=game.tag==='both';
   return relaxed||sit?[['Head',[0]],['Shoulders',[11,12]]]:both?[['Head',[0]],['Hips',[23,24]]]:[['Head',[0]],['Hips',[23,24]],['Feet',[25,26,27]]] }
+let fitMsg='';
 function fitSetup(){ const n=fitNeeds();
-  $('fitTitle').textContent='Fit your '+n.map(x=>x[0].toLowerCase()).join(n.length>2?', ':' and ').replace(/, ([^,]*)$/,' and $1')+' in the lines';
-  $('fitChips').innerHTML=n.map(x=>`<div data-k="${x[0]}"><i>•••</i>${x[0]}</div>`).join('');
-  $('fitSkip').textContent=game.tag==='sit'||relaxed?'Skip this check':'Skip, play seated';
+  fitMsg='Fit your '+n.map(x=>x[0].toLowerCase()).join(n.length>2?', ':' and ').replace(/, ([^,]*)$/,' and $1')+' in the lines'; $('fitTitle').textContent=T(fitMsg);
+  $('fitChips').innerHTML=n.map(x=>`<div data-k="${x[0]}"><i>•••</i>${T(x[0])}</div>`).join('');
+  $('fitSkip').textContent=T(game.tag==='sit'||relaxed?'Skip this check':'Skip, play seated');
   $('fitNoCam').style.display='none' }
 function seen(ids){ const lm=M.lms; return !!lm&&ids.every(i=>(lm[i].visibility??1)>.5&&lm[i].y>0&&lm[i].y<1&&lm[i].x>0&&lm[i].x<1) }
 function outline(sit,good){
@@ -1574,7 +1591,7 @@ function fitStep(dt,now){
   else if(!ok[0]) hint='Move so we can see your whole head.';
   else if(got<n.length) hint=n.length>2&&ok[1]?'Step back a bit more so we can see your feet.':n[1][0]==='Shoulders'?'Sit back so we can see your shoulders.':'Step back so we can see your hips.';
   else hint='Great! Stay still…';
-  if($('fitHint').textContent!==hint){ $('fitHint').textContent=hint; if(now-hintT>2500){ hintT=now; say(hint) } }
+  if($('fitHint').textContent!==T(hint)){ $('fitHint').textContent=T(hint); if(now-hintT>2500){ hintT=now; say(hint) } }
   $('fitNoCam').style.display=camErr?'inline-block':'none';
   if(got===n.length){ fitOK+=dt; if(fitOK>1) toCount() } else fitOK=0;
 }
@@ -1591,8 +1608,8 @@ function guide(sit){
   g.restore();
 }
 function pause(why='manual'){ if(phase!=='play'&&phase!=='count'&&phase!=='rest') return; sfx('click'); if(why==='lost') say("Oops! I can't see you. Step back in!",{now:true}); else hush(); phase='paused'; pauseWhy=why; backT=0; if(why!=='lost') stopCamera();
-  $('pauseMsg').textContent=why==='lost'?'Oops, we can\'t see you! Step back in and the game goes on.':'Take a little break. Tap Resume when you\'re ready.';
-  $('pRecal').style.display=useCam?'block':'none'; $('pCam').textContent=useCam?'Play without camera':'Use the camera';
+  $('pauseMsg').textContent=T(why==='lost'?'Oops, we can\'t see you! Step back in and the game goes on.':'Take a little break. Tap Resume when you\'re ready.');
+  $('pRecal').style.display=useCam?'block':'none'; $('pCam').textContent=T(useCam?'Play without camera':'Use the camera');
   $('pauseM').style.display='grid' }
 function resume(){ sfx('click'); $('pauseM').style.display='none'; $('leaveSheet').style.display='none'; if(phase!=='paused') return; M.neckBase=null; lostT=0;
   if(useCam&&!camOn){ startCamera() } toCount() }
@@ -1611,11 +1628,11 @@ function finish(){
   if(isBest){ best[key]=score; store.set('best.'+cur,best) }
   const log=logOf(); log.push({game:key,score,secs:Math.round(state._dur||0),kcal:game.kcal(state),reps:game.reps(state),stars:st,date:new Date().toISOString()}); store.set('log.'+cur,log.slice(-1000));
   $('resStars').textContent='⭐'.repeat(st)+'☆'.repeat(3-st);
-  $('resTitle').textContent=['','Good try!','Great job!','Super star!'][st];
-  $('resNote').textContent=(isBest?'New best, '+me().name+'! ':'Your best: '+best[key]+'. ')+'About '+game.kcal(state)+' calories.';
-  $('resStats').innerHTML=game.stats(state).map(([l,v])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
+  const title=['','Good try!','Great job!','Super star!'][st]; $('resTitle').textContent=T(title);
+  $('resNote').textContent=T((isBest?'New best, '+me().name+'! ':'Your best: '+best[key]+'. ')+'About '+game.kcal(state)+' calories.');
+  $('resStats').innerHTML=game.stats(state).map(([l,v])=>`<div><b>${T(String(v))}</b><span>${T(l)}</span></div>`).join('');
   $('result').style.display='grid';
-  sfx('win'); say(`${$('resTitle').textContent} You got ${score} points! ${isBest?'That is your best ever!':''}`,{now:true});
+  sfx('win'); say(`${title} You got ${score} points! ${isBest?'That is your best ever!':''}`,{now:true});
 }
 $('again').onclick=()=>{ unlockAudio(); play(key) };
 $('bSnd').onclick=()=>{ unlockAudio(); const on=!(AU.sfx||AU.voice||AU.music); setSnd('sfx',on); setSnd('voice',on); setSnd('music',on); if(on) sfx('click') }; $('toHome').onclick=endGame;
@@ -1633,17 +1650,18 @@ $('install').onclick=async()=>{
   const share='<span class="shareic">⬆️</span>';
   $('installSteps').innerHTML=(isIOS()
     ?[`Tap the Share button ${share} at the bottom (or top) of Safari.`,'Scroll down and tap <b>Add to Home Screen</b>.','Tap <b>Add</b>. Now find FitMasti on your home screen!']
-    :['Tap the browser menu <b>⋮</b> at the top right.','Tap <b>Install app</b> or <b>Add to Home screen</b>.','Tap <b>Install</b> or <b>Add</b>. Now find FitMasti on your home screen!']).map(t=>`<li>${t}</li>`).join('');
+    :['Tap the browser menu <b>⋮</b> at the top right.','Tap <b>Install app</b> or <b>Add to Home screen</b>.','Tap <b>Install</b> or <b>Add</b>. Now find FitMasti on your home screen!']).map(t=>`<li>${T(t)}</li>`).join('');
   $('installM').style.display='grid' };
 $('goPlay').onclick=()=>{ unlockAudio(); say('Welcome to FitMasti! Pick a game and let\'s move!'); $('games').scrollIntoView({behavior:'smooth',block:'start'}) };
 $('installOk').onclick=()=>{ $('installM').style.display='none' };
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')) navigator.serviceWorker.register('sw.js').catch(()=>{});
 installUI();
 
-$('home').style.display='block'; sndUI(); renderHome(); if(!me()) openWho();
-fetch('https://fitmasti.goatcounter.com/counter/'+encodeURIComponent('/fitmasti/')+'.json').then(r=>r.ok?r.json():null).then(d=>{ const n=parseInt(String(d?.count||'0').replace(/\D/g,''))||0; if(n>=10){ $('visits').textContent='👀 '+n.toLocaleString('en-IN')+' visits so far. Thank you for playing!'; $('visits').style.display='block' } }).catch(()=>{});
+$('home').style.display='block'; L.apply(); sndUI(); renderHome(); if(!me()) openWho();
+L.onChange(()=>{ sndUI(); renderHome(); if($('who').style.display==='grid') openWho(); unlockAudio(); say('Hi! I am Coach Kiwi!',{now:true}) });
+fetch('https://fitmasti.goatcounter.com/counter/'+encodeURIComponent('/fitmasti/')+'.json').then(r=>r.ok?r.json():null).then(d=>{ const n=parseInt(String(d?.count||'0').replace(/\D/g,''))||0; if(n>=10){ const show=()=>{ $('visits').textContent=T('👀 '+n.toLocaleString('en-IN')+' visits so far. Thank you for playing!') }; show(); L.onChange(show); $('visits').style.display='block' } }).catch(()=>{});
 if(q.has('autoplay')) play(q.get('autoplay'));
-if(q.has('debug')) window.__dbg={GAMES,M,CHK,setLm(l){ dbgLm=l },S:()=>state,P:()=>phase,BGM,AU,showDetail,play,startRest,pause,endGame,setSnd,openWho,cam:v=>{useCam=v},inv:(sx,sy)=>{const {s,ox,oy}=cover();return [(W-sx-ox)/(vw()*s),(sy-oy)/(vh()*s)]}};
+if(q.has('debug')) window.__dbg={GAMES,M,CHK,setLm(l){ dbgLm=l },S:()=>state,P:()=>phase,L,say,text,BGM,AU,showDetail,play,startRest,pause,endGame,setSnd,openWho,cam:v=>{useCam=v},inv:(sx,sy)=>{const {s,ox,oy}=cover();return [(W-sx-ox)/(vw()*s),(sy-oy)/(vh()*s)]}};
 </script>
 <script data-goatcounter="https://fitmasti.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

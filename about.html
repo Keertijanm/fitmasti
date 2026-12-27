@@ -46,6 +46,10 @@ a{color:var(--sun)}
 .logo img{width:36px;height:36px;border-radius:10px}
 .btn{display:inline-flex;align-items:center;gap:8px;background:var(--sun);color:#2b1d6b;border:0;border-radius:999px;padding:12px 22px;font:800 17px Nunito,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 #c9a100}
 .btn.soft{background:#ffffff1f;color:#fff;box-shadow:none}
+.lang{margin-left:auto;display:inline-flex;align-items:center;gap:4px;background:#ffffff1f;border-radius:999px;padding:0 4px 0 12px;white-space:nowrap}
+.langSel{font:800 16px Nunito,system-ui,sans-serif;color:#fff;background:none;border:0;min-height:44px;padding:4px 6px;border-radius:999px;cursor:pointer}
+.langSel option{color:#2b1d6b;background:#fff}.langSel:focus-visible{outline:3px solid #fff}
+@media(max-width:560px){.top{flex-wrap:wrap}.lang{order:3;margin:0}}
 .hero{text-align:center;margin:18px 0 14px}
 .hero h1{font-size:clamp(30px,7vw,52px);color:var(--sun);text-shadow:3px 3px 0 var(--pop)}
 .hero p{max-width:640px;margin:8px auto 0;font-size:17px;opacity:.92}
@@ -83,7 +87,7 @@ footer{text-align:center;font-size:14px;opacity:.8;padding:10px 0 30px}
 </head>
 <body>
 <div class="wrap">
- <div class="top"><a class="logo" href="./"><img src="icons/icon-192.png" alt="">FitMasti</a><a class="btn" href="./">▶ Play now</a></div>
+ <div class="top"><a class="logo" href="./"><img src="icons/icon-192.png" alt="">FitMasti</a><label class="lang">🌐<select class="langSel" aria-label="Language"><option value="en">English</option><option value="hinglish">Hinglish</option></select></label><a class="btn" href="./">▶ Play now</a></div>
 
  <header class="hero">
   <h1>About FitMasti</h1>
@@ -175,7 +179,9 @@ footer{text-align:center;font-size:14px;opacity:.8;padding:10px 0 30px}
  <footer><b>© 2026–2027 Keerti Gupta. All rights reserved.</b> · Developed by <a href="https://github.com/Keertijanm/" target="_blank" rel="noopener">Keerti Gupta</a><br><span style="font-size:12px;opacity:.75">Credits: body tracking by <a href="https://ai.google.dev/edge/mediapipe" target="_blank" rel="noopener">Google MediaPipe</a> (Apache License 2.0). Fonts Baloo 2 and Nunito via Google Fonts (SIL Open Font License). The brand film and its music are original works.</span></footer>
 </div>
 
+<script src="hinglish.js"></script>
 <script>
+const L=window.FMLang||{on:false,T:s=>s,apply(){},onChange(){}}, T=L.T; L.apply();
 /* ===== FitMasti brand film: drawn live on a canvas, 35 seconds, original art ===== */
 const FW=1280, FH=720, DUR=35;
 const cv=document.getElementById('fc'), g=cv.getContext('2d');
@@ -185,7 +191,7 @@ const win=(t,a,b,f=.6)=>cl(Math.min((t-a)/f,(b-t)/f)); // fade in/out window
 function hash(n){ n=Math.sin(n*127.1+311.7)*43758.5453; return n-Math.floor(n) }
 const COL={sun:'#ffd23f',pop:'#ff5d8f',mint:'#3ce0b4',sky:'#59c3ff',vio:'#b28cff',ink:'#2b1d6b'};
 function txt(s,x,y,size,col='#fff',{al='center',sp=0,font='"Baloo 2",Nunito,sans-serif',w=800,a=1,glow=0,stroke=0}={}){
-  g.save(); g.globalAlpha*=a; g.font=`${w} ${size}px ${font}`; g.textAlign=al; g.textBaseline='middle'; try{g.letterSpacing=sp+'px'}catch{}
+  s=T(s); g.save(); g.globalAlpha*=a; g.font=`${w} ${size}px ${font}`; g.textAlign=al; g.textBaseline='middle'; try{g.letterSpacing=sp+'px'}catch{}
   if(glow){ g.shadowColor=col; g.shadowBlur=glow } if(stroke){ g.lineWidth=stroke; g.strokeStyle='#1d1450'; g.lineJoin='round'; g.strokeText(s,x,y) } g.fillStyle=col; g.fillText(s,x,y); g.restore() }
 function emo(e,x,y,s,a=1,r=0){ g.save(); g.globalAlpha*=a; g.translate(x,y); g.rotate(r); g.font=`${s}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; g.textAlign='center'; g.textBaseline='middle'; g.fillText(e,0,0); g.restore() }
 function bg(c1,c2,c3){ const gr=g.createRadialGradient(FW*.5,FH*.45,50,FW*.5,FH*.5,FW*.8); gr.addColorStop(0,c1); gr.addColorStop(.6,c2); gr.addColorStop(1,c3); g.fillStyle=gr; g.fillRect(0,0,FW,FH) }
@@ -381,14 +387,15 @@ function stopAudio(){ if(src){ try{ src.stop() }catch{} src.disconnect(); src=nu
 function startAudio(from){ stopAudio(); if(!sound) return; ac=ac||new (window.AudioContext||window.webkitAudioContext)(); ac.resume();
   loadAudio().then(b=>{ if(!b||!playing||!sound||src) return; const t=(performance.now()-startAt)/1000; if(t>=DUR) return;
     src=ac.createBufferSource(); src.buffer=b; src.connect(ac.destination); acStart=ac.currentTime+.03; acFrom=t+.03; src.start(acStart,acFrom) }) }
-function tick(){ const T=now(); if(T>=DUR-.02){ playing=false; pos=DUR; stopAudio(); frame(DUR-.001); $('fplay').style.display='grid'; $('fplay').querySelector('b').textContent='Watch again'; $('fbar').style.width='100%'; return }
+function tick(){ const T=now(); if(T>=DUR-.02){ playing=false; pos=DUR; stopAudio(); frame(DUR-.001); $('fplay').style.display='grid'; $('fplay').querySelector('b').textContent=L.T('Watch again'); $('fbar').style.width='100%'; return }
   frame(T); $('fbar').style.width=(T/DUR*100)+'%'; rafId=requestAnimationFrame(tick) }
-function play(from=pos){ if(from>=DUR) from=0; pos=from; startAt=performance.now()-from*1000; playing=true; $('fplay').style.display='none'; $('fpause').textContent='⏸ Pause'; startAudio(from); cancelAnimationFrame(rafId); tick() }
-function pause(){ if(!playing) return; pos=now(); startAt=performance.now()-pos*1000; playing=false; cancelAnimationFrame(rafId); stopAudio(); $('fpause').textContent='▶ Play' }
+function play(from=pos){ if(from>=DUR) from=0; pos=from; startAt=performance.now()-from*1000; playing=true; $('fplay').style.display='none'; $('fpause').textContent=T('⏸ Pause'); startAudio(from); cancelAnimationFrame(rafId); tick() }
+function pause(){ if(!playing) return; pos=now(); startAt=performance.now()-pos*1000; playing=false; cancelAnimationFrame(rafId); stopAudio(); $('fpause').textContent=T('▶ Play') }
 $('fplay').onclick=()=>play(pos>=DUR?0:pos);
 $('fpause').onclick=()=>playing?pause():play();
 $('freplay').onclick=()=>play(0);
-$('fsound').onclick=()=>{ const t=now(); sound=!sound; $('fsound').textContent=sound?'🔊 Sound on':'🔇 Sound off'; if(playing){ startAt=performance.now()-t*1000; if(sound) startAudio(t); else stopAudio() } };
+$('fsound').onclick=()=>{ const t=now(); sound=!sound; $('fsound').textContent=T(sound?'🔊 Sound on':'🔇 Sound off'); if(playing){ startAt=performance.now()-t*1000; if(sound) startAudio(t); else stopAudio() } };
+L.onChange(()=>{ $('fpause').textContent=T(playing||!pos||pos>=DUR?'⏸ Pause':'▶ Play'); $('fsound').textContent=T(sound?'🔊 Sound on':'🔇 Sound off'); $('fplay').querySelector('b').textContent=T(pos>=DUR?'Watch again':'Watch the FitMasti film (35 sec)'); if(!playing) frame(pos>=DUR?DUR-.001:pos||2.9) });
 document.fonts?.ready.then(()=>frame(2.9)); frame(2.9); ['pointerdown','touchstart'].forEach(e=>addEventListener(e,()=>loadAudio(),{once:true,passive:true}));
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) pause() });
 
@@ -404,13 +411,13 @@ window.__film={frame,DUR,async audioWav(){ const sr=44100, oc=new OfflineAudioCo
 (()=>{ const GC='https://fitmasti.goatcounter.com/counter/', MIN=10;
  const G=[['bunny','Bunny Bounce','🐰'],['rope','Rope Skip','🪢'],['race','Turbo Feet','🏁'],['rocket','Rocket Squat','🚀'],['puddle','Puddle Hop','🐸'],['gates','Magic Gates','🌀'],['bubbles','Bubble Pop','🫧'],['ninja','Ninja Spots','🥷'],['wash','Window Wash','🧽'],['kite','Kite Flyer','🪁'],['garden','Tilt Garden','🌷'],['posep','Pose Party','🦸'],['rps','Rock Paper Scissors','✊'],['says','Kiwi Says','🗣️'],['coachWarm','Warm-up with Coach','🧢'],['coachPower','Power Moves','💪'],['coachDesk','Desk Stretch','🪑']];
  const num=p=>fetch(GC+encodeURIComponent(p)+'.json').then(r=>r.ok?r.json():null).then(d=>parseInt(String(d?.count||'0').replace(/\D/g,''))||0).catch(()=>0);
- const show=n=>n>=MIN?n.toLocaleString('en-IN')+'+':'Coming soon';
- Promise.all([num('/fitmasti/'),num('/fitmasti/about.html'),...G.map(g=>num('play-'+g[0])),...G.map(g=>num('finish-'+g[0]))]).then(v=>{
+ const show=n=>n>=MIN?n.toLocaleString('en-IN')+'+':T('Coming soon');
+ Promise.all([num('/fitmasti/'),num('/fitmasti/about.html'),...G.map(g=>num('play-'+g[0])),...G.map(g=>num('finish-'+g[0]))]).then(v=>{ const draw=()=>{
   const visits=v[0]+v[1], plays=v.slice(2,2+G.length), done=v.slice(2+G.length), P=plays.reduce((a,b)=>a+b,0), D=done.reduce((a,b)=>a+b,0);
   document.getElementById('stVisits').textContent=show(visits); document.getElementById('stPlays').textContent=show(P); document.getElementById('stDone').textContent=show(D);
   const top=G.map((g,i)=>[g,plays[i]]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,5), el=document.getElementById('stTop');
-  if(P<MIN||!top.length){ el.innerHTML='<p class="muted">FitMasti has just launched! The top games will show here once more kids have played. 🎉</p>'; return }
-  el.innerHTML=top.map(([g,n],i)=>`<div class="trow"><span class="em">${g[2]}</span><span class="nm">${i+1}. ${g[1]}</span><span>${n.toLocaleString('en-IN')} plays</span><span></span><span class="bar2"><i style="width:${Math.round(n/top[0][1]*100)}%"></i></span></div>`).join('') });
+  if(P<MIN||!top.length){ el.innerHTML=`<p class="muted">${T('FitMasti has just launched! The top games will show here once more kids have played. 🎉')}</p>`; return }
+  el.innerHTML=top.map(([g,n],i)=>`<div class="trow"><span class="em">${g[2]}</span><span class="nm">${i+1}. ${T(g[1])}</span><span>${T(n.toLocaleString('en-IN')+' plays')}</span><span></span><span class="bar2"><i style="width:${Math.round(n/top[0][1]*100)}%"></i></span></div>`).join('') }; draw(); L.onChange(draw) });
 })();
 </script>
 <script data-goatcounter="https://fitmasti.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
