@@ -161,7 +161,7 @@ footer{text-align:center;font-size:14px;opacity:.8;padding:10px 0 30px}
     <h3>Keerti Gupta</h3>
     <div class="role">Software Engineer · Creator of FitMasti</div>
     <p>Keerti is a software engineer with hands-on experience building full-stack web apps, leading QA automation and working on AI/ML-powered systems. Keerti built FitMasti to help children and families stay fit and happy by moving and playing, with nothing more than a camera.</p>
-    <a class="btn" href="https://github.com/Keertijanm/" target="_blank" rel="noopener">😺 Visit Keerti on GitHub</a>
+    <a class="btn" href="https://github.com/Keertijanm/" target="_blank" rel="noopener">Visit Keerti on GitHub</a>
    </div>
   </div>
  </section>
@@ -370,20 +370,26 @@ function score(ac,dest,t0,from=0){
 }
 
 /* ---- player ---- */
-let playing=false, startAt=0, pos=0, ac=null, mix=null, sound=true, rafId=0;
+let playing=false, startAt=0, pos=0, sound=true, rafId=0;
 const $=id=>document.getElementById(id);
-function now(){ return playing?(performance.now()-startAt)/1000:pos }
-function stopAudio(){ if(mix){ try{ mix.gain.setValueAtTime(0,ac.currentTime); mix.disconnect() }catch{} mix=null } }
-function startAudio(from){ stopAudio(); if(!sound) return; ac=ac||new (window.AudioContext||window.webkitAudioContext)(); ac.resume(); mix=score(ac,ac.destination,ac.currentTime+.05,from) }
-function tick(){ const T=now(); if(T>=DUR){ playing=false; pos=DUR; frame(DUR-.001); $('fplay').style.display='grid'; $('fplay').querySelector('b').textContent='Watch again'; $('fbar').style.width='100%'; return }
+// the soundtrack is the same pre-recorded audio as the MP4, decoded once and played as one smooth buffer; the picture follows the audio clock
+let ac=null, buf=null, src=null, acStart=0, acFrom=0, loading=null;
+function loadAudio(){ if(loading) return loading; ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  loading=fetch('fitmasti-intro.m4a').then(r=>r.arrayBuffer()).then(d=>new Promise((ok,no)=>ac.decodeAudioData(d,ok,no))).then(b=>{ buf=b; return b }).catch(()=>null); return loading }
+function now(){ if(!playing) return pos; if(src) return acFrom+(ac.currentTime-acStart); return (performance.now()-startAt)/1000 }
+function stopAudio(){ if(src){ try{ src.stop() }catch{} src.disconnect(); src=null } }
+function startAudio(from){ stopAudio(); if(!sound) return; ac=ac||new (window.AudioContext||window.webkitAudioContext)(); ac.resume();
+  loadAudio().then(b=>{ if(!b||!playing||!sound||src) return; const t=(performance.now()-startAt)/1000; if(t>=DUR) return;
+    src=ac.createBufferSource(); src.buffer=b; src.connect(ac.destination); acStart=ac.currentTime+.03; acFrom=t+.03; src.start(acStart,acFrom) }) }
+function tick(){ const T=now(); if(T>=DUR-.02){ playing=false; pos=DUR; stopAudio(); frame(DUR-.001); $('fplay').style.display='grid'; $('fplay').querySelector('b').textContent='Watch again'; $('fbar').style.width='100%'; return }
   frame(T); $('fbar').style.width=(T/DUR*100)+'%'; rafId=requestAnimationFrame(tick) }
 function play(from=pos){ if(from>=DUR) from=0; pos=from; startAt=performance.now()-from*1000; playing=true; $('fplay').style.display='none'; $('fpause').textContent='⏸ Pause'; startAudio(from); cancelAnimationFrame(rafId); tick() }
-function pause(){ if(!playing) return; pos=now(); playing=false; cancelAnimationFrame(rafId); stopAudio(); $('fpause').textContent='▶ Play' }
+function pause(){ if(!playing) return; pos=now(); startAt=performance.now()-pos*1000; playing=false; cancelAnimationFrame(rafId); stopAudio(); $('fpause').textContent='▶ Play' }
 $('fplay').onclick=()=>play(pos>=DUR?0:pos);
 $('fpause').onclick=()=>playing?pause():play();
 $('freplay').onclick=()=>play(0);
-$('fsound').onclick=()=>{ sound=!sound; $('fsound').textContent=sound?'🔊 Sound on':'🔇 Sound off'; if(playing){ if(sound) startAudio(now()); else stopAudio() } };
-document.fonts?.ready.then(()=>frame(2.9)); frame(2.9);
+$('fsound').onclick=()=>{ const t=now(); sound=!sound; $('fsound').textContent=sound?'🔊 Sound on':'🔇 Sound off'; if(playing){ startAt=performance.now()-t*1000; if(sound) startAudio(t); else stopAudio() } };
+document.fonts?.ready.then(()=>frame(2.9)); frame(2.9); ['pointerdown','touchstart'].forEach(e=>addEventListener(e,()=>loadAudio(),{once:true,passive:true}));
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) pause() });
 
 /* ---- used only to export the MP4 ---- */
