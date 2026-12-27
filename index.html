@@ -609,7 +609,7 @@ function start(i){
   },50) }
 function stop(){ clearInterval(timer); timer=0; cur=-1; if(out&&ac){ out.gain.cancelScheduledValues(ac.currentTime); out.gain.setTargetAtTime(0,ac.currentTime,.08) } }
 // which tune fits the screen we are on right now (numbers match the music box page, minus 1)
-const TUNE={ninja:7,rope:2,race:2,bunny:2,rps:3,says:4,puddle:4,posep:5,coachPower:7,rocket:7,coachWarm:8,gates:8,coachDesk:10};
+const TUNE={wash:11,ninja:7,rope:2,race:2,bunny:2,rps:3,says:4,puddle:4,posep:5,coachPower:7,rocket:7,coachWarm:8,gates:8,coachDesk:10};
 const vis=id=>{const e=document.getElementById(id); return !!e&&e.style.display!==''&&e.style.display!=='none'};
 function want(){
   if(!AU.music||document.hidden) return -1;
@@ -976,6 +976,57 @@ def('ninja',{name:'Ninja Spots',em:'🥷',col:'#b28cff',blurb:'Hit the glowing s
   hud:s=>['🥷 Level '+(s.lvl+1)+' of 4',''],
   stars:s=>s.score>=350?3:s.score>=160?2:1, kcal:s=>Math.round(s.hits*.25+s.ducks*.5+3), reps:s=>({hits:s.hits}),
   stats:s=>[['Points',s.score],['Spots hit',s.hits],['Best combo',s.best]]
+});
+
+/* Window Wash: a messy window covers you. Your hands are sponges: wipe it spotless to see yourself.
+   The goo drips down, so clean from the top. Missed spots glow so you can find them. */
+const WASH=[{name:'Muddy',col:['#7a4a24','#8b5a2b','#6b3f1f'],say:'Oh no, a muddy window!'},{name:'Frosty',col:['#dff4ff','#c4e8ff','#ffffff'],say:'Brrr, a frosty window!'},
+  {name:'Slimy',col:['#7ed957','#5cc43c','#9be36d'],say:'Eww, green slime!'},{name:'Painty',col:['#ff5d8f','#ffd23f','#59c3ff','#b28cff'],say:'Who splashed paint here?'}];
+const WC=12, WR=16;
+function washRect(){ const w=Math.min(W*.86,H*.6), h=Math.min(H*.64,w*1.35); return [(W-w)/2,H*.27,w,h] }
+function washNew(s){ s.win++; s.kind=WASH[(s.win-1)%WASH.length]; s.dirt=new Uint8Array(WC*WR).fill(1); s.tint=Array.from({length:WC*WR},()=>Math.random()); s.left=WC*WR; s.hint=0; s.wt=0; s.missSaid=0; say(s.kind.say+' Wipe it clean!') }
+def('wash',{name:'Window Wash',em:'🧽',col:'#59c3ff',blurb:'Wipe the window clean!',tag:'both',secs:60,
+  how:'Your hands are sponges! Wipe the messy window until it is spotless. Start at the top, the goo drips down!',
+  init(){ const s={score:0,win:0,wiped:0,clean:0,bub:[],drip:0}; washNew(s); return s },
+  update(s,dt){ s.wt+=dt; const [x,y,w,h]=washRect(), cw=w/WC, ch=h/WR, r=U*.075;
+    let got=0;
+    for(const [hx,hy] of hands()){ if(hx<x-r||hx>x+w+r||hy<y-r||hy>y+h+r) continue;
+      for(let j=0;j<WR;j++) for(let i=0;i<WC;i++){ const k=j*WC+i; if(!s.dirt[k]) continue; const cx=x+(i+.5)*cw, cy=y+(j+.5)*ch;
+        if(Math.hypot(cx-hx,cy-hy)<r+cw*.35){ s.dirt[k]=0; got++; if(Math.random()<.35) s.bub.push({x:cx,y:cy,r:U*rnd(.01,.025),v:U*rnd(.05,.15),life:1}) } } }
+    if(got){ s.left-=got; s.wiped+=got; s.score+=got; if(Math.random()<.5) sfx('tap') }
+    // goo drips into clean cells below
+    s.drip-=dt; if(s.drip<=0&&s.wt>3){ s.drip=.45; for(let j=WR-2;j>=0;j--) for(let i=0;i<WC;i++){ const k=j*WC+i; if(s.dirt[k]&&!s.dirt[k+WC]&&Math.random()<.06){ s.dirt[k+WC]=1; s.left++ } } }
+    // point out missed spots
+    const frac=s.left/(WC*WR);
+    if(frac<.08&&s.left>0){ s.hint+=dt; if(s.hint>1.2&&performance.now()-s.missSaid>5000){ s.missSaid=performance.now(); let ax=0,ay=0; for(let k=0;k<s.dirt.length;k++) if(s.dirt[k]){ ax+=k%WC; ay+=Math.floor(k/WC) } ax/=s.left; ay/=s.left;
+        const where=ay<WR*.33?'at the top':ay>WR*.66?'at the bottom':ax<WC*.4?'on the left':ax>WC*.6?'on the right':'in the middle'; say('You missed a spot '+where+'!',{now:true}); shout('Missed a spot!','#fff',W/2,H*.62) } } else s.hint=0;
+    if(s.left<=0){ s.clean++; const bonus=50+Math.max(0,Math.round(30-s.wt))*2; s.score+=bonus; burst(x+w/2,y+h/2,['#fff','#bff0ff','#59c3ff','#ffd23f'],30); shout('Sparkly clean! +'+bonus,'#3ce0b4',W/2,H*.55); sfx('win'); washNew(s) }
+    for(const b of s.bub){ b.y-=b.v*dt; b.life-=dt*.8 } s.bub=s.bub.filter(b=>b.life>0) },
+  world(){ sky('#7ad1ff','#c9f1ff'); blobs(['#ffffff55','#ffffff33']) },
+  fx(s){ const [x,y,w,h]=washRect(), cw=w/WC, ch=h/WR, T=performance.now()/1000;
+    // dim everything outside the window
+    g.fillStyle='#1d1450cc'; g.beginPath(); g.rect(0,0,W,H); g.roundRect(x,y,w,h,U*.03); g.fill('evenodd');
+    g.save(); g.beginPath(); g.roundRect(x,y,w,h,U*.03); g.clip();
+    const C=s.kind.col;
+    for(let j=0;j<WR;j++) for(let i=0;i<WC;i++){ const k=j*WC+i; if(!s.dirt[k]) continue; const t=s.tint[k], cx=x+(i+.5)*cw, cy=y+(j+.5)*ch;
+      g.fillStyle=C[Math.floor(t*C.length)%C.length]; g.globalAlpha=s.kind.name==='Frosty'?.9:.96; g.beginPath(); g.arc(cx+(t-.5)*cw*.3,cy+(t-.5)*ch*.3,Math.max(cw,ch)*(.68+t*.12),0,7); g.fill();
+      if(j<WR-1&&!s.dirt[k+WC]&&t>.6){ g.beginPath(); g.ellipse(cx,cy+ch*.55,cw*.14,ch*.35,0,0,7); g.fill() } }
+    g.globalAlpha=1;
+    if(s.kind.name==='Frosty'){ g.strokeStyle='#ffffffaa'; g.lineWidth=1.5; for(let k=0;k<s.dirt.length;k+=3) if(s.dirt[k]){ const cx=x+(k%WC+.5)*cw, cy=y+(Math.floor(k/WC)+.5)*ch; for(let a=0;a<3;a++){ const an=a*Math.PI/3+s.tint[k]; g.beginPath(); g.moveTo(cx-Math.cos(an)*cw*.3,cy-Math.sin(an)*cw*.3); g.lineTo(cx+Math.cos(an)*cw*.3,cy+Math.sin(an)*cw*.3); g.stroke() } } }
+    // glowing hints on missed spots
+    if(s.hint>1.2){ g.strokeStyle='#ffd23f'; g.lineWidth=4; for(let k=0;k<s.dirt.length;k++) if(s.dirt[k]){ const cx=x+(k%WC+.5)*cw, cy=y+(Math.floor(k/WC)+.5)*ch; g.globalAlpha=.6+.4*Math.sin(T*8); g.beginPath(); g.arc(cx,cy,cw*(1+.2*Math.sin(T*8)),0,7); g.stroke() } g.globalAlpha=1 }
+    // shine streak
+    const sx=x+((T*.25)%1.6-.3)*w; g.fillStyle='#ffffff22'; g.beginPath(); g.moveTo(sx,y); g.lineTo(sx+w*.12,y); g.lineTo(sx-w*.15,y+h); g.lineTo(sx-w*.27,y+h); g.fill();
+    g.restore();
+    g.strokeStyle='#fff'; g.lineWidth=U*.018; g.beginPath(); g.roundRect(x,y,w,h,U*.03); g.stroke();
+    for(const b of s.bub){ g.globalAlpha=b.life; g.strokeStyle='#ffffffdd'; g.lineWidth=2; g.beginPath(); g.arc(b.x,b.y,b.r,0,7); g.stroke() } g.globalAlpha=1;
+    // progress bar
+    const p=1-s.left/(WC*WR), bw=w*.8, bh=U*.06, bx=W/2-bw/2, by=y-bh-U*.025; g.fillStyle='#0008'; g.beginPath(); g.roundRect(bx,by,bw,bh,bh/2); g.fill(); g.fillStyle='#3ce0b4'; g.beginPath(); g.roundRect(bx,by,Math.max(bh,bw*p),bh,bh/2); g.fill();
+    text('✨ '+Math.round(p*100)+'% clean',W/2,by+bh/2,U*.04,'#fff');
+    for(const [hx,hy] of hands()) emoji('🧽',hx,hy,U*.09,Math.sin(T*10)*.2) },
+  hud:s=>['🪟 Window '+s.win,''],
+  stars:s=>s.clean>=3?3:s.clean>=1?2:1, kcal:s=>Math.round(s.wiped*.02+3), reps:s=>({windows:s.clean}),
+  stats:s=>[['Points',s.score],['Windows cleaned',s.clean],['Spots wiped',s.wiped]]
 });
 
 /* Kite Flyer: raise and lower your hands to fly the kite through stars and past grumpy clouds. */
@@ -1345,6 +1396,7 @@ const META={
   puddle:{area:'Legs and balance',len:'1 minute',low:false,steps:[STAND1,'Step sideways to the glowing lily pad.','Jump on it to make the frog hop.']},
   gates:{area:'Whole body',len:'Until 3 bonks',low:true,steps:[STAND1,'A magic gate flies at you with a shape inside.','Make that shape with your body before it reaches you.']},
   ninja:{area:'Whole body',len:'1 minute',low:true,steps:['Stand where the camera sees you. Step back to unlock more moves!','Glowing spots pop up. Hit each one with the body part it shows: hand, head, elbow, knee or foot.','Duck under the log and lean away from the wall. Hit spots in a row for a big combo!']},
+  wash:{area:'Arms and shoulders',len:'1 minute',low:true,steps:['Stand or sit where the camera sees your head and arms.','A messy window covers you. Your hands are sponges: wipe, wipe, wipe!','Clean from the top because the goo drips down. Make it spotless for bonus points!']},
   bubbles:{area:'Arms and shoulders',len:'45 seconds',low:true,steps:['Stand or sit where the camera sees your head and arms.','Bubbles float up around you.','Touch them with your hands to pop them.']},
   kite:{area:'Arms and shoulders',len:'1 minute',low:true,steps:['Sit where the camera sees your head and arms.','Raise your hands to fly the kite up. Lower them to bring it down.','Catch stars and dodge the grumpy clouds.']},
   garden:{area:'Neck',len:'1 minute',low:true,steps:['Sit tall where the camera sees your face.','Tilt your head slowly left and right to move the watering can.','Water each sleepy flower until it blooms.']},
