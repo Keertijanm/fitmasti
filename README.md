@@ -8,4 +8,4 @@ Developed by Keerti. Sponsored by R.B. Gupta Public School, Mangalpur, Kanpur De
 
 ## License
 
-Copyright (c) 2026 Keerti Gupta. All rights reserved. See [LICENSE](LICENSE). Third-party parts (Google MediaPipe, Apache 2.0; Google Fonts, SIL OFL) are listed there.
+Copyright (c) 2026-2027 Keerti Gupta. All rights reserved. See [LICENSE](LICENSE). Third-party parts (Google MediaPipe, Apache 2.0; Google Fonts, SIL OFL) are listed there.
