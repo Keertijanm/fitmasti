@@ -29,6 +29,13 @@
 {"@type":"AboutPage","name":"About FitMasti","url":"https://keertijanm.github.io/fitmasti/about.html","inLanguage":"en-IN",
  "about":{"@type":"WebApplication","name":"FitMasti","alternateName":["Fit Masti","FitMasti Motion Game"],"url":"https://keertijanm.github.io/fitmasti/","applicationCategory":"HealthApplication","operatingSystem":"Any web browser with a camera","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}},
 {"@type":"VideoObject","name":"FitMasti – Move. Play. Get fit! (brand film)","description":"A short film introducing FitMasti, the free real-time motion game where your body is the controller.","thumbnailUrl":"https://keertijanm.github.io/fitmasti/og-image.png","contentUrl":"https://keertijanm.github.io/fitmasti/fitmasti-intro.mp4","uploadDate":"2026-12-27","duration":"PT35S"},
+{"@type":"VideoObject","name":"How to play FitMasti (new user guide)","description":"From opening the website to your first game. Your body is the controller.","thumbnailUrl":"https://keertijanm.github.io/fitmasti/videos/new-user.jpg","contentUrl":"https://keertijanm.github.io/fitmasti/videos/new-user.mp4","uploadDate":"2026-12-28","duration":"PT1M10S"},
+{"@type":"VideoObject","name":"How to play Dance Party","description":"Dance and your body lights up. Your body is the controller.","thumbnailUrl":"https://keertijanm.github.io/fitmasti/videos/dance.jpg","contentUrl":"https://keertijanm.github.io/fitmasti/videos/dance.mp4","uploadDate":"2026-12-28","duration":"PT54S"},
+{"@type":"VideoObject","name":"How to play Pose Party","description":"Copy the pose, win points. Your body is the controller.","thumbnailUrl":"https://keertijanm.github.io/fitmasti/videos/pose-party.jpg","contentUrl":"https://keertijanm.github.io/fitmasti/videos/pose-party.mp4","uploadDate":"2026-12-28","duration":"PT42S"},
+{"@type":"VideoObject","name":"How to play Rope Skip","description":"Jump and the rope goes under you. Your body is the controller.","thumbnailUrl":"https://keertijanm.github.io/fitmasti/videos/rope-skip.jpg","contentUrl":"https://keertijanm.github.io/fitmasti/videos/rope-skip.mp4","uploadDate":"2026-12-28","duration":"PT41S"},
+{"@type":"VideoObject","name":"How to play Rock Paper Scissors","description":"Play sitting down with real hand signs. Your body is the controller.","thumbnailUrl":"https://keertijanm.github.io/fitmasti/videos/rock-paper-scissors.jpg","contentUrl":"https://keertijanm.github.io/fitmasti/videos/rock-paper-scissors.mp4","uploadDate":"2026-12-28","duration":"PT39S"},
+{"@type":"VideoObject","name":"How to play Desk Stretch","description":"For grown-ups: a 2 minute break at your desk. Your body is the controller.","thumbnailUrl":"https://keertijanm.github.io/fitmasti/videos/desk-stretch.jpg","contentUrl":"https://keertijanm.github.io/fitmasti/videos/desk-stretch.mp4","uploadDate":"2026-12-28","duration":"PT51S"},
+{"@type":"VideoObject","name":"How to play Power Moves","description":"For grown-ups: a workout with no equipment. Your body is the controller.","thumbnailUrl":"https://keertijanm.github.io/fitmasti/videos/power-moves.jpg","contentUrl":"https://keertijanm.github.io/fitmasti/videos/power-moves.mp4","uploadDate":"2026-12-28","duration":"PT53S"},
 {"@type":"Person","name":"Keerti Gupta","alternateName":"Keerti","url":"https://github.com/Keertijanm","sameAs":["https://github.com/Keertijanm"],"jobTitle":"Software Engineer","image":"https://github.com/Keertijanm.png"}
 ]}
 </script>
@@ -70,6 +77,8 @@ section>h2{font-size:clamp(24px,5vw,34px);color:var(--sun);margin-bottom:10px}
 .steps div{background:var(--bg2);border-radius:20px;padding:14px 14px 14px 60px;position:relative}
 .steps div::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--mint);color:#2b1d6b;display:grid;place-items:center;font:800 18px "Baloo 2"}
 .steps h3{font-size:18px;margin-bottom:2px}.steps p{margin:0;font-size:14.5px;opacity:.86}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:14px}.vid{background:var(--bg2);border-radius:20px;padding:10px 10px 14px}.vid.big{grid-column:1/-1}
+.vid video{display:block;width:100%;aspect-ratio:16/9;border-radius:14px;background:#1d1450}.vid h3{font-size:20px;margin:10px 6px 2px}.vid p{margin:0 6px;font-size:14.5px;opacity:.86}.vid.big h3{font-size:24px;color:var(--mint)}
 .dev{display:grid;grid-template-columns:180px 1fr;gap:22px;align-items:center;background:linear-gradient(135deg,#3a2a8a,#5b2fa8 60%,#ff5d8f88);border-radius:28px;padding:22px}
 .dev img{width:180px;height:180px;border-radius:50%;object-fit:cover;border:5px solid var(--sun);box-shadow:0 8px 24px #0006;background:#1d1450}
 .dev h3{font-size:30px}.dev .role{color:var(--mint);margin:2px 0 8px}
@@ -105,6 +114,20 @@ footer{text-align:center;font-size:14px;opacity:.8;padding:10px 0 30px}
   <button class="btn soft" id="fsound">🔊 Sound on</button>
   <a class="btn soft" href="fitmasti-intro.mp4" download>⬇ Download MP4</a>
  </div>
+
+ <section id="howto">
+  <h2>How to play: watch and learn</h2>
+  <p>No buttons, no remote. You move, and the game moves! Watch a short video, then try it yourself.</p>
+  <div class="vids">
+   <div class="vid big"><video controls playsinline preload="none" poster="videos/new-user.jpg" src="videos/new-user.mp4" aria-label="New here? Start with this one"></video><h3>New here? Start with this one</h3><p>From opening the website to your first game</p></div>
+   <div class="vid"><video controls playsinline preload="none" poster="videos/dance.jpg" src="videos/dance.mp4" aria-label="Dance Party"></video><h3>💃 Dance Party</h3><p>Dance and your body lights up</p></div>
+   <div class="vid"><video controls playsinline preload="none" poster="videos/pose-party.jpg" src="videos/pose-party.mp4" aria-label="Pose Party"></video><h3>🦸 Pose Party</h3><p>Copy the pose, win points</p></div>
+   <div class="vid"><video controls playsinline preload="none" poster="videos/rope-skip.jpg" src="videos/rope-skip.mp4" aria-label="Rope Skip"></video><h3>🪢 Rope Skip</h3><p>Jump and the rope goes under you</p></div>
+   <div class="vid"><video controls playsinline preload="none" poster="videos/rock-paper-scissors.jpg" src="videos/rock-paper-scissors.mp4" aria-label="Rock Paper Scissors"></video><h3>✊ Rock Paper Scissors</h3><p>Play sitting down with real hand signs</p></div>
+   <div class="vid"><video controls playsinline preload="none" poster="videos/desk-stretch.jpg" src="videos/desk-stretch.mp4" aria-label="Desk Stretch"></video><h3>🪑 Desk Stretch</h3><p>For grown-ups: a 2 minute break at your desk</p></div>
+   <div class="vid"><video controls playsinline preload="none" poster="videos/power-moves.jpg" src="videos/power-moves.mp4" aria-label="Power Moves"></video><h3>💪 Power Moves</h3><p>For grown-ups: a workout with no equipment</p></div>
+  </div>
+ </section>
 
  <section>
   <h2>What is FitMasti?</h2>
@@ -389,7 +412,7 @@ function startAudio(from){ stopAudio(); if(!sound) return; ac=ac||new (window.Au
     src=ac.createBufferSource(); src.buffer=b; src.connect(ac.destination); acStart=ac.currentTime+.03; acFrom=t+.03; src.start(acStart,acFrom) }) }
 function tick(){ const T=now(); if(T>=DUR-.02){ playing=false; pos=DUR; stopAudio(); frame(DUR-.001); $('fplay').style.display='grid'; $('fplay').querySelector('b').textContent=L.T('Watch again'); $('fbar').style.width='100%'; return }
   frame(T); $('fbar').style.width=(T/DUR*100)+'%'; rafId=requestAnimationFrame(tick) }
-function play(from=pos){ if(from>=DUR) from=0; pos=from; startAt=performance.now()-from*1000; playing=true; $('fplay').style.display='none'; $('fpause').textContent=T('⏸ Pause'); startAudio(from); cancelAnimationFrame(rafId); tick() }
+function play(from=pos){ vids.forEach(v=>v.pause()); if(from>=DUR) from=0; pos=from; startAt=performance.now()-from*1000; playing=true; $('fplay').style.display='none'; $('fpause').textContent=T('⏸ Pause'); startAudio(from); cancelAnimationFrame(rafId); tick() }
 function pause(){ if(!playing) return; pos=now(); startAt=performance.now()-pos*1000; playing=false; cancelAnimationFrame(rafId); stopAudio(); $('fpause').textContent=T('▶ Play') }
 $('fplay').onclick=()=>play(pos>=DUR?0:pos);
 $('fpause').onclick=()=>playing?pause():play();
@@ -398,6 +421,8 @@ $('fsound').onclick=()=>{ const t=now(); sound=!sound; $('fsound').textContent=T
 L.onChange(()=>{ $('fpause').textContent=T(playing||!pos||pos>=DUR?'⏸ Pause':'▶ Play'); $('fsound').textContent=T(sound?'🔊 Sound on':'🔇 Sound off'); $('fplay').querySelector('b').textContent=T(pos>=DUR?'Watch again':'Watch the FitMasti film (35 sec)'); if(!playing) frame(pos>=DUR?DUR-.001:pos||2.9) });
 document.fonts?.ready.then(()=>frame(2.9)); frame(2.9); ['pointerdown','touchstart'].forEach(e=>addEventListener(e,()=>loadAudio(),{once:true,passive:true}));
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) pause() });
+// only one thing plays at a time: the film or one how-to-play video
+const vids=[...document.querySelectorAll('.vid video')]; vids.forEach(v=>v.addEventListener('play',()=>{ pause(); vids.forEach(o=>{ if(o!==v) o.pause() }) }));
 
 /* ---- used only to export the MP4 ---- */
 window.__film={frame,DUR,async audioWav(){ const sr=44100, oc=new OfflineAudioContext(2,sr*DUR,sr); score(oc,oc.destination,0,0); const b=await oc.startRendering();
