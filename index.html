@@ -164,6 +164,8 @@ summary{cursor:pointer;font-weight:800;min-height:28px}
 .dfoot .wrap{max-width:560px;margin:0 auto;display:grid;gap:6px}
 #dPlay{width:100%;font-size:20px;min-height:58px;border-radius:18px;letter-spacing:1px}
 .link{background:none;color:#fff;text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:4px;min-height:40px;padding:6px}
+#dWatch{margin:2px 0 14px;background:var(--mint);font-size:16px;min-height:48px;padding:8px 18px}
+#vidM .vbox{width:100%;max-width:min(960px,calc((100vh - 190px)*16/9));display:grid;gap:12px}#vidM h2{font-size:clamp(22px,5vw,32px);color:var(--sun)}#vidEl{display:block;width:100%;aspect-ratio:16/9;border-radius:20px;background:#000}
 /* body fit check */
 #fitUI{position:absolute;inset:0;display:none;pointer-events:none;z-index:3}
 #play.fit #fitUI{display:block}
@@ -314,13 +316,17 @@ summary{cursor:pointer;font-weight:800;min-height:28px}
  <div class="wrap">
   <button class="back" id="dBack" aria-label="Back">←</button>
   <div class="dhero" id="dHero"></div>
-  <h2 id="dName"></h2><p id="dGoal"></p>
+  <h2 id="dName"></h2><p id="dGoal"></p><button id="dWatch"></button>
   <div class="chips" id="dChips"></div>
   <div class="sndrow" style="margin-top:12px"><button class="tog" data-snd="sfx"></button><button class="tog" data-snd="voice"></button><button class="tog" data-snd="music"></button></div>
   <div id="dSpeed"><h3>Speed</h3><div class="speeds" role="group" aria-label="Speed"></div></div>
   <h3>How to play</h3><ol class="steps" id="dSteps"></ol>
  </div>
  <div class="dfoot"><div class="wrap"><button id="dPlay">▶ PLAY</button><button class="link" id="dNoCam">No camera? Play with taps</button></div></div>
+</section>
+
+<section class="modal" id="vidM" role="dialog" aria-modal="true" aria-labelledby="vidT">
+ <div class="vbox"><h2 id="vidT"></h2><video id="vidEl" controls playsinline preload="none"></video><div class="row"><button id="vidPlay">▶ PLAY</button><button id="vidX" class="soft">Close</button></div></div>
 </section>
 
 <section class="modal" id="installM">
@@ -762,6 +768,7 @@ const TUNE={wash:11,ninja:7,rope:2,race:2,bunny:2,rps:3,says:4,puddle:4,posep:5,
 const vis=id=>{const e=document.getElementById(id); return !!e&&e.style.display!==''&&e.style.display!=='none'};
 function want(){
   if(!AU.music||document.hidden) return -1;
+  if(vis('vidM')) return -1;   // the how-to-play video has its own sound
   if(vis('result')) return 9;
   if(vis('who')||vis('installM')) return 11;
   if(vis('play')){
@@ -1717,6 +1724,8 @@ const META={
   coachPower:{area:'Whole body',len:'About 3 min',low:false,steps:[STAND1,'Coach Kiwi shows each move on one side of the screen.','Copy the coach. Big moves, more stars!']},
   coachDesk:{area:'Neck, shoulders and arms',len:'About 2 min',low:true,steps:['Sit tall where the camera sees your head and shoulders.','Coach Kiwi shows each stretch.','Copy slowly and stay in sync.']}
 };
+// how-to-play videos. A game without its own video shows the new-user one.
+const VIDS={dance:'dance',posep:'pose-party',rope:'rope-skip',rps:'rock-paper-scissors',coachDesk:'desk-stretch',coachPower:'power-moves'};
 let dKey='';
 function showDetail(k){
   if(!me()) return openWho();
@@ -1730,11 +1739,16 @@ function showDetail(k){
   if(m.low) chips.push('🌱 Easy on your body');
   $('dChips').innerHTML=chips.map(c=>`<span>${T(c)}</span>`).join('');
   $('dSteps').innerHTML=m.steps.map((t,i)=>`<li><b>${i+1}</b><span>${T(t)}</span></li>`).join('');
+  $('dWatch').textContent=T(VIDS[k]?'🎬 Watch how to play':'🎬 New here? Watch how it works');
   speedUI(); $('home').style.display='none'; $('detail').style.display='block'; $('detail').scrollTop=0;
 }
 function speedUI(){ $('dSpeed').style.display=GAMES[dKey].speed?'':'none'; const now=speedOf(dKey)[0], box=$('dSpeed').querySelector('.speeds');
   box.innerHTML=SPEEDS.map(([k,n,e])=>`<button data-v="${k}" aria-pressed="${k===now}"><span>${e}</span>${T(n)}</button>`).join('');
   box.querySelectorAll('button').forEach(b=>b.onclick=()=>{ unlockAudio(); sfx('click'); store.set('speed',{...store.get('speed',{}),[dKey]:b.dataset.v}); speedUI(); box.querySelector('[aria-pressed=true]').focus() }) }
+function openVid(){ const k=VIDS[dKey], v=$('vidEl'); hush(); BGM.stop(); $('vidT').textContent=T(k?GAMES[dKey].name:'How to play FitMasti'); v.poster=`videos/${k||'new-user'}.jpg`; v.src=`videos/${k||'new-user'}.mp4`; $('vidM').style.display='grid'; v.play().catch(()=>{}); $('vidX').focus({preventScroll:true}) }
+function closeVid(){ const v=$('vidEl'); v.pause(); v.removeAttribute('src'); v.load(); $('vidM').style.display='none'; $('dWatch').focus({preventScroll:true}) }
+$('dWatch').onclick=openVid; $('vidX').onclick=closeVid; $('vidPlay').onclick=()=>{ closeVid(); $('dPlay').click() };
+$('vidM').onclick=e=>{ if(e.target===$('vidM')) closeVid() }; addEventListener('keydown',e=>{ if(e.code==='Escape'&&$('vidM').style.display==='grid') closeVid() });
 $('dBack').onclick=()=>{ $('detail').style.display='none'; $('home').style.display='block'; renderHome() };
 async function camKnown(){ if(sessionStorage.getItem('moveArcade.camOk')) return true; try{ return (await navigator.permissions.query({name:'camera'})).state==='granted' }catch{ return false } }
 $('dPlay').onclick=async()=>{ unlockAudio(); if(!navigator.mediaDevices?.getUserMedia){ useCam=false; return play(dKey) } if(await camKnown()){ useCam=true; play(dKey) } else $('camAsk').style.display='grid' };

@@ -150,6 +150,8 @@ const W={
 'MOVE · PLAY · GET FIT':'KOODO · KHELO · FIT RAHO','Your body is':'Tumhari body hi','the controller':'controller hai','Real-time motion tracking':'Real-time motion tracking','with just your camera':'bas ek camera chahiye','Dance':'Naacho','Pose':'Pose',
 '15+ fun motion games':'15+ mazedaar motion games','Follow the Coach':'Coach ke saath karo','Coach':'Coach','For kids, families & schools':'Bachche, family aur school, sabke liye','No app to download':'Koi app download nahi','No equipment needed':'Koi saamaan nahi chahiye','Camera video stays on your device':'Camera ka video device par hi rehta hai','100% free for everyone':'Sabke liye 100% free',
 'Move. Play. Get fit':'Koodo. Khelo. Fit raho','Play free: keertijanm.github.io/fitmasti':'Free khelo: keertijanm.github.io/fitmasti',
+/* how-to-play videos */
+'Watch how to play':'Video mein dekho kaise khelna hai','New here? Watch how it works':'Naye ho? Dekho yeh kaise chalta hai','How to play FitMasti':'FitMasti kaise khelna hai',
 'Coming soon':'Jald aa raha hai','Watch again':'Phir se dekho','Watch the FitMasti film (35 sec)':'FitMasti film dekho (35 sec)','Pause':'Pause','Play':'Chalao','Sound on':'Awaaz on','Sound off':'Awaaz off',
 'FitMasti has just launched! The top games will show here once more kids have played':'FitMasti abhi abhi launch hua hai! Thode aur bachche khel lein, phir top games yahan dikhenge',
 /* labels for screen readers and boxes */
@@ -235,6 +237,11 @@ const H={
 'Who is playing?':'Kaun khel raha hai?','Add':'Add karo','Saved only on this phone or computer.':'Sirf isi phone ya computer mein save hota hai.','Remove this player':'Is player ko hatao','Close':'Band karo',
 'Play again':'Phir se khelo','More games':'Aur games',
 /* about.html */
+'How to play: watch and learn':'Kaise khelna hai: dekho aur seekho','No buttons, no remote. You move, and the game moves! Watch a short video, then try it yourself.':'Na button, na remote. Tum hilo, toh game hile! Chhota sa video dekho, phir khud khelo.',
+'New here? Start with this one':'Naye ho? Yahan se shuru karo','From opening the website to your first game':'Website kholne se lekar pehle game tak',
+'💃 Dance Party':'💃 Dance Party','🦸 Pose Party':'🦸 Pose Party','🪢 Rope Skip':'🪢 Rope Skip','✊ Rock Paper Scissors':'✊ Stone Paper Scissors','🪑 Desk Stretch':'🪑 Desk Stretch','💪 Power Moves':'💪 Power Moves',
+'Dance and your body lights up':'Dance karo, body light se chamkegi','Copy the pose, win points':'Pose copy karo, points jeeto','Jump and the rope goes under you':'Koodo, aur rassi neeche se nikal jaayegi','Play sitting down with real hand signs':'Baithe baithe asli haath ke signs se khelo',
+'For grown-ups: a 2 minute break at your desk':'Badon ke liye: desk par 2 minute ka break','For grown-ups: a workout with no equipment':'Badon ke liye: bina saamaan ka workout',
 '▶ Play now':'▶ Abhi khelo','About FitMasti':'FitMasti ke baare mein',
 'FitMasti is a free <b>motion game</b> for kids and families. Your camera tracks your body in real time, so you play by jumping, squatting, dancing and posing. <b>Your body is the controller!</b>':'FitMasti bachon aur family ke liye ek free <b>motion game</b> hai. Camera aapke moves real time mein dekhta hai, toh kood kar, naach kar aur pose bana kar khelo. <b>Aapki body hi controller hai!</b>',
 'Watch the FitMasti film (35 sec)':'FitMasti film dekho (35 sec)','⏸ Pause':'⏸ Pause','↺ Replay':'↺ Phir se','🔊 Sound on':'🔊 Awaaz on','⬇ Download MP4':'⬇ MP4 download karo',
