@@ -273,6 +273,8 @@ html:not([data-mode=adult]) #coachSw{display:none}
 [data-mode=adult] .tile h4{font-size:17px;margin:2px 0}[data-mode=adult] .tile small{font-weight:600;line-height:1.35;opacity:.75}
 [data-mode=adult] .rout{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:none}[data-mode=adult] .rout:hover{border-color:var(--teal)}
 [data-mode=adult] .rout .min{border-radius:14px;background:var(--teal);color:#fff;font-family:Manrope,sans-serif}[data-mode=adult] .rout .min small{font-family:Manrope,sans-serif}[data-mode=adult] .rout h4{font-size:17px}[data-mode=adult] .rout>small{font-weight:600;opacity:.75}[data-mode=adult] .rout .chain{font-size:16px}
+[data-mode=adult] .tile.main{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;padding:10px 14px 10px 10px;min-height:0}[data-mode=adult] .main canvas{width:124px;height:124px;flex:none;border-radius:14px;background:linear-gradient(#eef5f1,#b9d8cf)}.main .txt{display:flex;flex-direction:column;gap:3px;min-width:0}[data-mode=adult] .main h4{font-size:20px}[data-mode=adult] .tile.main .bt{margin:0}.main .go{margin-top:5px;font-size:13.5px;font-weight:800;color:var(--teal)}[data-mode=adult] .tile.main .best{top:10px;right:10px}
+[data-mode=adult] #tCoach .tile:not(.main){grid-column:1/-1;min-height:112px}@media(min-width:700px){[data-mode=adult] #tCoach .tile.main,[data-mode=adult] #tCoach .tile:not(.main){grid-column:auto}[data-mode=adult] .tile.main{flex-direction:column;align-items:stretch}[data-mode=adult] .main canvas{width:100%;height:auto;aspect-ratio:1}}
 [data-mode=adult] .tile .bt{margin-top:12px;font-size:12.5px;font-weight:700;color:#0f6d67}
 [data-mode=adult] .stats b{font-family:Manrope,sans-serif}
 [data-mode=adult] .week i{border-radius:5px 5px 2px 2px}
@@ -337,8 +339,8 @@ html:not([data-mode=adult]) #coachSw{display:none}
   </div>
   <div class="sec" id="games"><h3>Play a routine</h3><span>a few games in a row, the coach leads the way</span></div>
   <div class="routs" id="routs"></div>
-  <p class="note" style="margin-top:22px">Tap a game to see how to play.</p>
-  <div class="sec"><h3>Follow the coach</h3><span>copy the moves, side by side</span></div>
+  <p class="note" id="tapNote" style="margin-top:22px">Tap a game to see how to play.</p>
+  <div class="sec" id="coachSec"><h3>Follow the coach</h3><span>copy the moves, side by side</span></div>
   <div class="tiles" id="tCoach"></div>
   <div class="sec"><h3>Party games</h3><span>quick, silly and super fun</span></div>
   <div class="tiles" id="tParty"></div>
@@ -1642,6 +1644,8 @@ function drawMe(r,seated,lights){   // lights: draws its own body lines (used by
   }
   g.restore();
 }
+// which of the three steps under the coach is happening now
+function stepNow(mv,u){ if(mv.type==='rep') return u<.2?0:u<.58?1:2; if(mv.type==='alt'){ const v=(u*2)%1; return v<.22?1:v<.55?2:v<.8?0:1 } return -1 }
 function coachGame(k,o){
   def(k,Object.assign({secs:0,split:true,coach:true,jumpThr:.5,
     init(){ return {score:0,i:0,mt:0,ct:0,intro:true,ps:null,side:0,held:0,mreps:0,sync:.5,syncSum:0,syncN:0,done:[],list:(RT?.step.moves||o.moves).map(m=>{ const v=MOVES[m]; return SPD===1?v:{...v,per:v.per/SPD,sp:SPD,target:v.type==='hold'?v.target:Math.round(v.target*SPD)} })} },
@@ -1675,16 +1679,19 @@ function coachGame(k,o){
       g.save(); g.beginPath(); g.rect(x,y,w,h); g.clip();
       const gr=g.createLinearGradient(0,y,0,y+h); gr.addColorStop(0,MD.tint('#ffe59a')); gr.addColorStop(1,MD.tint('#ffb3c7')); g.fillStyle=gr; g.fillRect(x,y,w,h);
       g.fillStyle='#ffffff55'; g.beginPath(); g.arc(x+w*.82,y+h*.3,u0*.18,0,7); g.fill();
-      const far=isFar(), topPad=R.land?u0*.2:u0*(far?.4:.36), botPad=u0*.2, figH=h-topPad-botPad, cs=Math.min(figH*(seated?.78:.62),w*.5);
-      const fy=y+topPad+figH*(seated?1.05:.98), cx=x+w/2;
+      const far=isFar(), topPad=R.land?u0*.2:u0*(far?.4:.36), botPad=u0*.2, figH=h-topPad-botPad; let cs=Math.min(figH*(seated?.78:.62),w*.5);
+      let ty=y+(R.land?topPad*.62:topPad*.76), my2=ty+u0*.065, fy=y+topPad+figH*(seated?1.05:.98); const cx=x+w/2, big=MD.adult&&window.FMTrainer;
+      if(big){ // Grown-up mode: as big as the space between the title and the steps allows
+        if(!R.land&&!far) ty=y+Math.max(u0*.235,72+u0*.05); const top=ty+u0*.05, low=y+h-u0*(far?.17:.185); my2=y+h-botPad-u0*.03;
+        cs=seated?Math.min((low-u0*.02-top)/1.04,w*.62):Math.min((low-top)/1.74,w*.6); fy=seated?low+cs*.06:low-cs*.03 }
       if(!seated){ g.fillStyle='#ffffff66'; g.beginPath(); g.ellipse(cx,fy+cs*.02,cs*.45,cs*.06,0,0,7); g.fill() }
-      const pose=s.rest>0?{al:.2+breathK()*1.4,ar:.2+breathK()*1.4,shrug:breathK()*.3,id:'rest'}:MD.adult&&window.FMTrainer?.MOVES[mv.id]?{id:mv.id,...FMTrainer.MOVES[mv.id]((s.ct/mv.per)%1)}:mv.anim((s.ct/mv.per)%1);
-      if(seated){ coachFig(cx,fy+cs*.3,cs,pose,true); g.fillStyle='#b9784f'; g.beginPath(); g.roundRect(x+w*.12,fy-cs*.08,w*.76,cs*.14,cs*.04); g.fill(); g.fillStyle='#8a5a3c'; g.fillRect(x+w*.12,fy+cs*.06,w*.76,h) }
+      const pose=s.rest>(big?4:0)?{al:.2+breathK()*1.4,ar:.2+breathK()*1.4,shrug:breathK()*.3,id:'rest'}:MD.adult&&window.FMTrainer?.MOVES[mv.id]?{id:mv.id+(s.rest>0?'-pre':''),...FMTrainer.MOVES[mv.id](((s.rest>0?(4-s.rest)*.6:s.ct)/mv.per)%1)}:mv.anim((s.ct/mv.per)%1);
+      if(seated){ coachFig(cx,fy+cs*.3,cs,pose,true); g.fillStyle=big?'#c9a27e':'#b9784f'; g.beginPath(); g.roundRect(x+w*.12,fy-cs*.08,w*.76,cs*.14,cs*.04); g.fill(); g.fillStyle=big?'#ead9c6':'#8a5a3c'; g.fillRect(x+w*.12,fy+cs*.06,w*.76,h) }
       else coachFig(cx,fy,cs,pose);
-      text(mv.em+' '+mv.name,cx,y+(R.land?topPad*.62:topPad*.76),u0*.075,'#fff'); if(!far) text('Move '+Math.min(s.i+1,s.list.length)+' of '+s.list.length,cx,y+(R.land?topPad*.62:topPad*.76)+u0*.065,u0*.035,'#2b1d6b','#fff');
-      const stepY=y+h-botPad*.5; if(far){ const i=Math.floor((s.intro?s.mt/1.15:s.mt/2.5)%3); text((i+1)+'. '+mv.steps[i],cx,stepY,u0*.07,'#2b1d6b','#fff') } // far away: one big step at a time
-      else mv.steps.forEach((t,i)=>{ t=T(t); const sx=x+w*(i+.5)/3; g.fillStyle='#2b1d6b'; g.beginPath(); g.arc(sx-u0*.13,stepY,u0*.028,0,7); g.fill();
-        text(String(i+1),sx-u0*.13,stepY+1,u0*.035,'#ffd23f','#2b1d6b'); g.save(); g.font=`800 ${u0*.036}px Nunito,sans-serif`; g.textAlign='left'; g.textBaseline='middle'; g.fillStyle='#2b1d6b';
+      text(mv.em+' '+mv.name,cx,ty,u0*.075,'#fff'); if(!far) text('Move '+Math.min(s.i+1,s.list.length)+' of '+s.list.length,big?x+w-u0*.11:cx,my2,u0*.035,'#2b1d6b','#fff');
+      const stepY=y+h-botPad*.5, now3=big&&s.rest<=0?stepNow(mv,(s.ct/mv.per)%1):-1; if(far){ const i=Math.floor((s.intro?s.mt/1.15:s.mt/2.5)%3); text((i+1)+'. '+mv.steps[i],cx,stepY,u0*.07,'#2b1d6b','#fff') } // far away: one big step at a time
+      else mv.steps.forEach((t,i)=>{ t=T(t); t=t[0].toUpperCase()+t.slice(1); const sx=x+w*(i+.5)/3; g.fillStyle=i===now3?'#d64d47':'#2b1d6b'; g.beginPath(); g.arc(sx-u0*.13,stepY,u0*(i===now3?.034:.028),0,7); g.fill();
+        text(String(i+1),sx-u0*.13,stepY+1,u0*.035,i===now3?'#ffffff':'#ffd23f',i===now3?'#d64d47':'#2b1d6b'); g.save(); g.font=`800 ${u0*.036}px Nunito,sans-serif`; g.textAlign='left'; g.textBaseline='middle'; g.fillStyle='#2b1d6b';
         const words=t.split(' '), half=Math.ceil(words.length/2), mw=L.on?w/3-u0*.08:undefined; if(t.length>11){ g.fillText(words.slice(0,half).join(' '),sx-u0*.09,stepY-u0*.022,mw); g.fillText(words.slice(half).join(' '),sx-u0*.09,stepY+u0*.022,mw) } else g.fillText(t,sx-u0*.09,stepY,mw); g.restore() });
       if(!far) text('Coach Kiwi',x+u0*.13,y+h-botPad-u0*.03,u0*.032,'#2b1d6b','#fff');
       g.restore();
@@ -1887,7 +1894,7 @@ function showDetail(k){
   if(G.tag==='sit') chips.push('🪑 Play sitting down'); else if(G.tag==='both') chips.push('🪑 Seated version');
   if(m.low) chips.push('🌱 Easy on your body');
   $('dChips').innerHTML=chips.map(c=>`<span>${T(c)}</span>`).join('');
-  $('dSteps').innerHTML=m.steps.map((t,i)=>`<li><b>${i+1}</b><span>${T(t)}</span></li>`).join('');
+  $('dSteps').innerHTML=m.steps.map((t,i)=>`<li><b>${i+1}</b><span>${T(t)}${MD.adult&&G.moves&&i===1?`<br><small>${moveNames(G.moves)}</small>`:''}</span></li>`).join('');
   $('dWatch').textContent=T(VIDS[k]?'🎬 Watch how to play':'🎬 New here? Watch how it works');
   speedUI(); $('dHow').style.display=''; $('dPlan').style.display='none'; $('home').style.display='none'; $('detail').style.display='block'; $('detail').scrollTop=0;
 }
@@ -1907,21 +1914,25 @@ $('camBack').onclick=()=>{ $('camAsk').style.display='none' };
 
 /* ---------- routines: a few games in a row, with a short rest in between ---------- */
 // g: the game. secs: a shorter round. moves: only these moves of a coach game. name: shown in place of the game's name.
+// adult: the steps in Grown-up mode. There the three coach workouts are the main thing, always with all their moves.
 const ROUTINES={
-  desk:{mins:2,em:'🪑',col:'#59c3ff',name:'Chair Stretch',blurb:'Neck, shoulders and arms, sitting down',sit:true,steps:[{g:'coachDesk',moves:['tilt','shrug','side']},{g:'kite',secs:30}]},
-  express:{mins:5,em:'⚡',col:'#ff9a3d',name:'Zoom Zoom',blurb:'Squats, skips and quick feet',steps:[{g:'coachWarm',name:'Warm-up',moves:['march','side']},{g:'rocket',secs:45},{g:'rope',secs:35},{g:'coachPower',name:'Jumping jacks',em:'⭐',moves:['jacks']},{g:'ninja',secs:40},{g:'coachWarm',name:'Cool-down',em:'😌',moves:['reach','side']}]},
-  full:{mins:10,em:'🏆',col:'#3ce0b4',name:'Big Adventure',blurb:'Warm-up, jumps, dance and a cool-down',steps:[{g:'coachWarm',name:'Warm-up',moves:['march','reach','side','squat']},{g:'rocket',secs:60},{g:'bunny',secs:40},{g:'posep',secs:40},{g:'dance'},{g:'rope',secs:45},{g:'coachPower',moves:['jacks','star','squat']},{g:'coachWarm',name:'Cool-down',em:'😌',moves:['reach','plane','side']}]}
+  desk:{mins:2,em:'🪑',col:'#59c3ff',name:'Chair Stretch',blurb:'Neck, shoulders and arms, sitting down',sit:true,steps:[{g:'coachDesk',moves:['tilt','shrug','side']},{g:'kite',secs:30}],adult:[{g:'coachDesk'}]},
+  express:{mins:5,em:'⚡',col:'#ff9a3d',name:'Zoom Zoom',blurb:'Squats, skips and quick feet',steps:[{g:'coachWarm',name:'Warm-up',moves:['march','side']},{g:'rocket',secs:45},{g:'rope',secs:35},{g:'coachPower',name:'Jumping jacks',em:'⭐',moves:['jacks']},{g:'ninja',secs:40},{g:'coachWarm',name:'Cool-down',em:'😌',moves:['reach','side']}],adult:[{g:'coachWarm'},{g:'coachPower'}]},
+  full:{mins:10,em:'🏆',col:'#3ce0b4',name:'Big Adventure',blurb:'Warm-up, jumps, dance and a cool-down',steps:[{g:'coachWarm',name:'Warm-up',moves:['march','reach','side','squat']},{g:'rocket',secs:60},{g:'bunny',secs:40},{g:'posep',secs:40},{g:'dance'},{g:'rope',secs:45},{g:'coachPower',moves:['jacks','star','squat']},{g:'coachWarm',name:'Cool-down',em:'😌',moves:['reach','plane','side']}],adult:[{g:'coachWarm'},{g:'coachPower'},{g:'rocket',secs:45},{g:'dance'},{g:'coachDesk'}]}
 };
+const routine=id=>{ const r=ROUTINES[id]; return MD.adult&&r.adult?{...r,steps:r.adult}:r };
 let RT=null;   // the routine being played: {id,r,i,step,secs,reps}
 const stepName=st=>(st.em||GAMES[st.g].em)+' '+T(st.name||GAMES[st.g].name);
-const stepSecs=st=>st.secs||(st.moves?st.moves.reduce((a,m)=>a+MOVES[m].secs+3.5,0)+(st.moves.length-1)*5:75);
-function startRoutine(id){ const r=ROUTINES[id]; if(!me()) return openWho(); gcEvent('routine-'+id,'Routine: '+r.name); RT={id,r,i:0,step:r.steps[0],secs:0,reps:0}; play(RT.step.g,RT.step) }
+const stepMoves=st=>st.moves||GAMES[st.g].moves;
+const stepSecs=st=>{ const m=stepMoves(st); return st.secs||(m?m.reduce((a,k)=>a+MOVES[k].secs+3.5,0)+(m.length-1)*5:75) };
+const moveNames=ms=>[...new Set(ms)].map(m=>T(MOVES[m].name)).join(' · ');
+function startRoutine(id){ const r=routine(id); if(!me()) return openWho(); gcEvent('routine-'+id,'Routine: '+r.name); RT={id,r,i:0,step:r.steps[0],secs:0,reps:0}; play(RT.step.g,RT.step) }
 function nextStep(){ RT.i++; RT.step=RT.r.steps[RT.i]; const was=relaxed; play(RT.step.g,RT.step); relaxed=was }
-function showRoutine(id){ if(!me()) return openWho(); const r=ROUTINES[id]; dKey='routine:'+id;
+function showRoutine(id){ if(!me()) return openWho(); const r=routine(id); dKey='routine:'+id;
   $('dHero').style.setProperty('--c',r.col); $('dHero').innerHTML=`<span class="tag">${T('Routine')}</span><span class="big">${r.em}</span>`;
   $('dName').textContent=T(r.name); $('dGoal').textContent=T(r.blurb); $('dWatch').textContent=T('🎬 New here? Watch how it works');
   $('dChips').innerHTML=['⏱ About '+r.mins+' min',r.sit?'🪑 Play sitting down':'🧍 Play standing up','😌 Short rests in between'].map(c=>`<span>${T(c)}</span>`).join('');
-  $('dSteps').innerHTML=r.steps.map((st,i)=>`<li><b>${i+1}</b><span>${stepName(st)} <span class="note">· ${fmt(Math.round(stepSecs(st)/5)*5)}</span></span></li>`).join('');
+  $('dSteps').innerHTML=r.steps.map((st,i)=>`<li><b>${i+1}</b><span>${stepName(st)} <span class="note">· ${fmt(Math.round(stepSecs(st)/5)*5)}</span>${MD.adult&&stepMoves(st)?`<br><small>${moveNames(stepMoves(st))}</small>`:''}</span></li>`).join('');
   $('dSpeed').style.display='none'; $('dHow').style.display='none'; $('dPlan').style.display=''; $('home').style.display='none'; $('detail').style.display='block'; $('detail').scrollTop=0 }
 function routineDone(log){ const r=RT.r, id=RT.id; gcEvent('routine-done-'+id,'Finished routine: '+r.name); RT.over=true; stopCamera();
   if(MD.adult) $('resStars').innerHTML=dayRing(minsOf(todayOf(log))); else $('resStars').textContent='🏅';
@@ -1933,6 +1944,14 @@ const go=k=>k.startsWith('routine:')?startRoutine(k.slice(8)):play(k);
 /* ---------- home ---------- */
 const dayKey=d=>{ const x=new Date(d); return x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate() };
 function tileHTML(k,G,best){ const b=best[bestKey(k)]; return `<button class="tile" data-g="${k}" style="--c:${G.col}"><span class="em">${G.em}</span>${b!=null?`<span class="best">${T('Best '+b)}</span>`:''}${MD.adult?`<span class="bt">${T(MD.tag(k)).replace('&','&amp;')}</span>`:''}<h4>${T(G.name)}</h4><small>${T(G.blurb)}</small></button>` }
+// Grown-up mode: a big card for each coach workout. The chosen coach shows one of its moves.
+const THUMB={coachWarm:'march',coachPower:'squat',coachDesk:'side'};
+function coachCard(k,G,best){ const b=best[bestKey(k)]; return `<button class="tile main" data-g="${k}" style="--c:${G.col}"><canvas width="240" height="240" data-m="${k}" aria-hidden="true"></canvas><span class="txt"><span class="bt">${T(MD.tag(k)).replace('&','&amp;')}</span><h4>${T(G.name)}</h4><small>${moveNames(G.moves)}</small><span class="go">${T('▶ START')} · ${T(META[k].len)}</span></span>${b!=null?`<span class="best">${T('Best '+b)}</span>`:''}</button>` }
+let thumbT=0;
+function thumbs(){ clearTimeout(thumbT); if(!MD.adult||!window.FMTrainer||$('home').style.display==='none') return; const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(!document.hidden) document.querySelectorAll('.main canvas').forEach(c=>{ const b=c.getBoundingClientRect(); if(!still&&(b.bottom<0||b.top>innerHeight)) return; const k=c.dataset.m, m=THUMB[k], sit=k==='coachDesk', c2=c.getContext('2d'), t=performance.now()/1000, mv=MOVES[m];
+    c2.clearRect(0,0,240,240); FMTrainer.draw(c2,coachId(),120,sit?238:226,sit?156:148,FMTrainer.MOVES[m](still?(m==='squat'?.4:.2):t/mv.per%1),sit,{key:'thumb-'+k}); if(sit){ c2.fillStyle='#c9a27e'; c2.beginPath(); c2.roundRect(14,190,212,16,6); c2.fill(); c2.fillStyle='#e6d3bd'; c2.fillRect(24,206,192,34) } });
+  if(!still) thumbT=setTimeout(thumbs,50) }
 const minsOf=log=>log.reduce((a,e)=>a+(e.secs||0),0)/60, todayOf=log=>{ const t=dayKey(new Date()); return log.filter(e=>dayKey(e.date)===t) };
 function streakOf(log){ const days=new Set(log.map(e=>dayKey(e.date))); let n=0; for(let d=new Date();days.has(dayKey(d));d.setDate(d.getDate()-1)) n++; return n }
 const GOAL=15;   // active minutes a day
@@ -1941,9 +1960,10 @@ function renderHome(){
   const p=me(), best=bestOf(), all=Object.entries(GAMES);
   $('meName').textContent=p?p.name:T('Add player'); $('meAv').outerHTML=initial(p).replace('<i','<i id="meAv"');
   $('hello').textContent=T(p?`Hi ${p.name}! Ready to move?`:'Hi! Ready to move?');
-  $('routs').innerHTML=Object.entries(ROUTINES).map(([id,r])=>`<button class="rout" data-r="${id}" style="--c:${r.col}"><span class="min">${r.mins}<small>${T('min')}</small></span><h4>${T(r.name)}</h4><small>${T(r.blurb)}</small><span class="chain" aria-hidden="true">${r.steps.map(st=>st.em||GAMES[st.g].em).join('')}</span></button>`).join('');
+  $('routs').innerHTML=Object.keys(ROUTINES).map(id=>[id,routine(id)]).map(([id,r])=>`<button class="rout" data-r="${id}" style="--c:${r.col}"><span class="min">${r.mins}<small>${T('min')}</small></span><h4>${T(r.name)}</h4><small>${T(r.blurb)}</small><span class="chain" aria-hidden="true">${r.steps.map(st=>st.em||GAMES[st.g].em).join('')}</span></button>`).join('');
   $('routs').querySelectorAll('button').forEach(b=>b.onclick=()=>showRoutine(b.dataset.r));
-  $('tCoach').innerHTML=all.filter(([,G])=>G.coach).map(([k,G])=>tileHTML(k,G,best)).join('');
+  $('tCoach').innerHTML=all.filter(([,G])=>G.coach).sort(([,a],[,b])=>MD.adult?!!b.moves-!!a.moves:0).map(([k,G])=>MD.adult&&G.moves?coachCard(k,G,best):tileHTML(k,G,best)).join('');
+  $(MD.adult?'games':'tapNote')[MD.adult?'before':'after']($('coachSec'),$('tCoach')); thumbs();   // Grown-up mode: the coach workouts come first
   $('tParty').innerHTML=all.filter(([,G])=>G.party).map(([k,G])=>tileHTML(k,G,best)).join('');
   $('tMove').innerHTML=all.filter(([,G])=>!G.coach&&!G.party&&G.tag!=='sit').map(([k,G])=>tileHTML(k,G,best)).join('');
   $('tSit').innerHTML=all.filter(([,G])=>!G.coach&&!G.party&&G.tag!=='move').map(([k,G])=>tileHTML(k,G,best)).join('');
@@ -2153,7 +2173,7 @@ $('install').onclick=async()=>{
     ?[`Tap the Share button ${share} at the bottom (or top) of Safari.`,'Scroll down and tap <b>Add to Home Screen</b>.','Tap <b>Add</b>. Now find FitMasti on your home screen!']
     :['Tap the browser menu <b>⋮</b> at the top right.','Tap <b>Install app</b> or <b>Add to Home screen</b>.','Tap <b>Install</b> or <b>Add</b>. Now find FitMasti on your home screen!']).map(t=>`<li>${T(t)}</li>`).join('');
   $('installM').style.display='grid' };
-$('goPlay').onclick=()=>{ unlockAudio(); say('Welcome to FitMasti! Pick a game and let\'s move!'); $('games').scrollIntoView({behavior:'smooth',block:'start'}) };
+$('goPlay').onclick=()=>{ unlockAudio(); say('Welcome to FitMasti! Pick a game and let\'s move!'); $(MD.adult?'coachSec':'games').scrollIntoView({behavior:'smooth',block:'start'}) };
 $('installOk').onclick=()=>{ $('installM').style.display='none' };
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')) navigator.serviceWorker.register('sw.js').catch(()=>{});
 installUI();
