@@ -71,7 +71,9 @@ class Song:
             fr=np.sqrt((x[:len(x)//F*F].reshape(-1,F*2)**2).mean(1)); g=10**(lv[k]/20)/(np.percentile(fr[fr>fr.max()*.05],85)+1e-9); x=x*g; x=x if k in('kick','drum') else x*env[:,None]; dry+=x; send+=x*wet.get(k,0 if k in('kick','bass') else 1)
         o=dry+np.stack([fftconvolve(send[:,c],ir[:,c])[:s.N] for c in(0,1)],1)*rev
         L=int(round(s.bars*4*s.B*SR)); lp=o[:L].copy(); q=o[L:]; lp[:len(q)]+=q          # the tail rings on into the start, so the loop has no gap
-        lp=flt(np.concatenate([lp,lp]),'highpass',38)[L:]; pk=np.percentile(np.abs(lp),99.7); lp=np.tanh(lp/pk*.8*drive)/drive*.9
+        lp=flt(np.concatenate([lp,lp]),'highpass',38)[L:]; pk=np.percentile(np.abs(lp),99.7); lp=lp/pk*.8
+        low=flt(np.concatenate([lp,lp]),'lowpass',150); h=flt(np.tanh(low*3.5),'bandpass',[170,900])[L:]; lp=lp+h*.55          # overtones of the kick and bass, so a small phone speaker still carries the beat
+        lp=np.tanh(lp*drive)/drive*.9
         P=int(PAD*SR); sf.write(out,np.concatenate([lp[-P:],lp,lp[:P]]),SR); return L/SR
     def render(s,inst,ev):
         prog=inst if isinstance(inst,int) else int(str(inst).split('-')[0]); mf=mido.MidiFile(ticks_per_beat=480); tr=mido.MidiTrack(); mf.tracks.append(tr); T=lambda x:int(round(x*960)) # 120 bpm: 960 ticks a second

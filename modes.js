@@ -81,7 +81,7 @@ const LINES={
 'Frog squat! Get down low':['Squat down low and hold','Squat mein down jao aur hold karo','नीचे स्क्वॉट में जाओ और रुको'],'Frog squat':['Squat down low','Squat mein down jao'],
 /* stone paper scissors, kiwi says */
 'You':['','Aap'],'Show a hand sign':['','Hand sign dikhao'],'Oops, show me your hand sign! Let us try again':['I did not catch your hand sign. Let us go again','Hand sign clear nahi dikha. Phir se dikhao','हाथ का साइन दिखा नहीं। फिर से दिखाओ'],'Oops, tap a hand sign! Let us try again':['Tap a hand sign. Let us go again','Ek sign par tap karo. Chalo phir se','एक साइन पर टैप करो। चलो फिर से'],
-'arms out wide':['','arms out wide','हाथ साइड में फैलाओ'],'squat down low':['','squat mein down jao','नीचे स्क्वॉट में जाओ'],'make a star':['','star pose banao','स्टार पोज़ बनाओ'],'You stayed still':['Good focus','Achha focus'],
+'START':['','SHURU KARO'],'arms out wide':['','arms out wide','हाथ साइड में फैलाओ'],'squat down low':['','squat mein down jao','नीचे स्क्वॉट में जाओ'],'make a star':['','star pose banao','स्टार पोज़ बनाओ'],'You stayed still':['Good focus','Achha focus'],
 /* follow the coach */
 'Airplane arms':['Arms-out hold','Arms-out hold','हाथ साइड में होल्ड'],'Head tilts':['Neck tilts','Neck tilts','नेक टिल्ट्स'],'Shoulder shrugs':['','Shoulder shrugs','शोल्डर श्रग्स'],
 'Land soft, again':['Land softly','Soft landing karo','आराम से उतरो'],'Swap legs':['','Legs switch karo','पैर बदलो'],'Jump feet out':['','Feet out karke jump','पैर खोलकर जंप'],'Feet wide':['','Feet wide','पैर खुले'],'Sit back low':['','Hips back, phir down','हिप्स पीछे, नीचे'],
@@ -141,7 +141,7 @@ const LINES={
 'Your name':['','Aapka naam'],'Active minutes':['','Active minutes'],'Day streak':['','Day streak'],'Choose a mode':['','Mode select karo'],'Choose your coach':['','Apna coach select karo'],
 /* routines */
 'Chair Stretch':['Desk Reset','Desk Reset','डेस्क रीसेट'],'Zoom Zoom':['Express Cardio & Legs','Express Cardio aur Legs','एक्सप्रेस कार्डियो और लेग्स'],'Big Adventure':['Full-Body Session','Full-Body Session','फ़ुल बॉडी सेशन'],
-'Neck, shoulders and arms, sitting down':['Neck, shoulders and arms, from your chair','Chair se hi: neck, shoulders aur arms'],'Squats, skips and quick feet':['Squats, jump rope, jacks and agility','Squats, jump rope, jacks aur agility'],'Warm-up, jumps, dance and a cool-down':['Warm-up, strength, cardio and cool-down','Warm-up, strength, cardio aur cool-down'],
+'Neck, shoulders and arms, sitting down':['All five Desk Stretch moves, from your chair','Desk Stretch ke paanchon moves, chair se hi'],'Squats, skips and quick feet':['The full warm-up, then all the Power Moves','Poora warm-up, phir saare Power Moves'],'Warm-up, jumps, dance and a cool-down':['Warm-up, Power Moves, squats, dance and Desk Stretch','Warm-up, Power Moves, squats, dance aur Desk Stretch'],
 'Play standing up':['Standing','Khade hokar'],'Breathe in, and breathe out':['','Breathe in, aur breathe out','साँस अंदर लो, और बाहर छोड़ो'],'You did it all':['Good work today','Aaj achhi mehnat ki','आज अच्छी मेहनत की'],'Now drink some water':['Take a sip of water','Thoda paani pi lo','थोड़ा पानी पी लो']
 };
 // lines with names or numbers in them: Kid line -> Grown-up line
@@ -193,7 +193,7 @@ const PAGE={
 '<b>🔒</b><h4>Safe and private</h4><p>Camera video stays on your device. It is never recorded or sent.</p>':['<b>🔒</b><h4>Private by design</h4><p>Camera video stays on your device. It is never recorded or sent.</p>','<b>🔒</b><h4>100% private</h4><p>Camera ka video aapke device par hi rehta hai. Na record hota hai, na kahin jaata hai.</p>'],
 '<h3>Play a routine</h3><span>a few games in a row, the coach leads the way</span>':['<h3>Guided routines</h3><span>pick the time you have</span>','<h3>Guided routines</h3><span>jitna time ho, utna chuno</span>'],'What is in it':['The plan','Plan'],
 'Tap a game to see how to play.':['The tag on each card shows the body area it works.','Har card ka tag batata hai ki kis body area ke liye hai.'],
-'<h3>Follow the coach</h3><span>copy the moves, side by side</span>':['<h3>Guided movement</h3><span>follow along, side by side</span>','<h3>Guided movement</h3><span>coach ko follow karo</span>'],
+'<h3>Follow the coach</h3><span>copy the moves, side by side</span>':['<h3>Coach workouts</h3><span>every move shown by your coach, side by side</span>','<h3>Coach workouts</h3><span>har move coach dikhayega, saath mein karo</span>'],
 '<h3>Party games</h3><span>quick, silly and super fun</span>':['<h3>Reflex &amp; family play</h3><span>quick reactions, best with company</span>','<h3>Reflex aur family play</h3><span>quick reactions, sabke saath aur mazedaar</span>'],
 '<h3>Get up &amp; play</h3><span>stand where the camera sees you</span>':['<h3>Full-body cardio &amp; legs</h3><span>stand where the camera sees you</span>','<h3>Full-body cardio aur legs</h3><span>camera ke saamne khade ho jao</span>'],
 '<h3>Sit &amp; play</h3><span>at your desk or on the sofa</span>':['<h3>Desk &amp; chair reset</h3><span>from your chair or sofa</span>','<h3>Desk aur chair reset</h3><span>chair ya sofa se hi</span>'],
