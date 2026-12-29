@@ -101,7 +101,7 @@ const W={
 'Hold up one hand to the camera':['Camera ko ek haath dikhao','कैमरा को एक हाथ दिखाओ'],'Hold up one hand so I can see your fingers':['Ek haath upar karo, taaki ungliyan dikhein','एक हाथ ऊपर करो, ताकि उँगलियाँ दिखें'],'Great! I can see your hand':['Badhiya! Tumhara haath dikh gaya','बढ़िया! तुम्हारा हाथ दिख गया'],
 "Oops! I can't see your hand. Hold it up":['Arre! Haath dikh nahi raha. Upar karo','अरे! हाथ दिख नहीं रहा। ऊपर करो'],"Oops, we can't see your hand! Hold it up and the game goes on":'Arre, haath dikh nahi raha! Upar karo, game wahin se chalega','Hand':'Haath',
 'Shoulders':'Kandhe','Hips':'Kamar','Feet':'Pair','Skip this check':'Yeh check skip karo','Small room? Play from here':'Chhota kamra? Yahin se khelo',
-"Small room? No problem! Let's play right here":['Chhota kamra? Koi baat nahi! Yahin se khelte hain','छोटा कमरा? कोई बात नहीं! यहीं से खेलते हैं'],'Small room? Head and shoulders is okay too':'Chhota kamra? Sir aur kandhe dikhein toh bhi chalega',
+"Small room? No problem! Let's play right here":['Chhota kamra? Koi baat nahi! Yahin se khelte hain','छोटा कमरा? कोई बात नहीं! यहीं से खेलते हैं'],'Small room?':'Chhota kamra?','Head and shoulders is okay too':'Sir aur kandhe dikhein toh bhi chalega',
 'The camera is blocked. Ask a grown-up to allow it in the browser settings, then try again':['Camera block hai. Kisi bade se bolo browser settings mein allow kar dein, phir try karo','कैमरा ब्लॉक है। किसी बड़े से बोलो ब्राउज़र सेटिंग्स में अलाउ कर दें, फिर ट्राई करो'],
 'The camera did not start. Close other apps using it, then try again':['Camera start nahi hua. Camera wali doosri apps band karo, phir try karo','कैमरा स्टार्ट नहीं हुआ। कैमरा वाली दूसरी ऐप्स बंद करो, फिर ट्राई करो'],
 "It's too dark. Turn on a light or face a window":['Bahut andhera hai. Light on karo ya khidki ki taraf muh karo','बहुत अंधेरा है। लाइट ऑन करो या खिड़की की तरफ़ मुँह करो'],
@@ -155,10 +155,16 @@ const W={
 'Coming soon':'Jald aa raha hai','Watch again':'Phir se dekho','Watch the FitMasti film (35 sec)':'FitMasti film dekho (35 sec)','Pause':'Pause','Play':'Chalao','Sound on':'Awaaz on','Sound off':'Awaaz off',
 'FitMasti has just launched! The top games will show here once more kids have played':'FitMasti abhi abhi launch hua hai! Thode aur bachche khel lein, phir top games yahan dikhenge',
 /* labels for screen readers and boxes */
-'Your name':'Tumhara naam','New player name':'Naye player ka naam','Sound':'Awaaz','Close':'Band karo','Back':'Wapas',"Today's active minutes":'Aaj ke active minutes','Language':'Bhasha'
+'Your name':'Tumhara naam','New player name':'Naye player ka naam','Sound':'Awaaz','Close':'Band karo','Back':'Wapas',"Today's active minutes":'Aaj ke active minutes','Language':'Bhasha',
+/* routines */
+'Chair Stretch':['Kursi Stretch','कुर्सी स्ट्रेच'],'Zoom Zoom':['Zoom Zoom','ज़ूम ज़ूम'],'Big Adventure':['Bada Adventure','बड़ा एडवेंचर'],'Neck, shoulders and arms, sitting down':'Baithe baithe gardan, kandhe aur haath','Squats, skips and quick feet':'Squats, rassi kood aur tez pair','Warm-up, jumps, dance and a cool-down':'Warm-up, jumps, dance aur cool-down',
+'Warm-up':['Warm-up','वॉर्म अप'],'Cool-down':['Cool-down','कूल डाउन'],'Routine':'Routine','min':'min','Play standing up':'Khade hokar khelo','Short rests in between':'Beech beech mein aaram','Active time':'Active time',
+'Breathe in, and breathe out':['Saans andar lo, aur bahar chhodo','साँस अंदर लो, और बाहर छोड़ो'],'Routine complete':['Routine poora ho gaya','रूटीन पूरा हो गया'],'You did it all':['Tumne sab kar dikhaya','तुमने सब कर दिखाया'],'Now drink some water':['Ab thoda paani pi lo','अब थोड़ा पानी पी लो'],
+'Kid':'Bachche','Grown-up':'Bade','Choose a mode':'Mode chuno'
 };
 
 const P=[
+ [/^Part (\d+) of (\d+)$/i,m=>[`Part ${m[1]} / ${m[2]}`]],[/^About (\d+) min$/i,m=>[`Lagbhag ${m[1]} min`]],
  [/^Hi (.+?)! Let's play (.+?)\. First, (.+?)\.?$/i,(m,t)=>[`Hi ${pal(m[1],t)}! Chalo ${t(m[2])} khelte hain. Pehle, ${t(m[3])}.`,`हाय ${pal(m[1],t)}! चलो ${t(m[2])} खेलते हैं। पहले, ${t(m[3])}।`]],
  [/^Hi (.+?)! Let's play (.+?)\. (.+)$/i,(m,t)=>[`Hi ${pal(m[1],t)}! Chalo ${t(m[2])} khelte hain. ${t(m[3])}`,`हाय ${pal(m[1],t)}! चलो ${t(m[2])} खेलते हैं। ${t(m[3])}`]],
  [/^Hi (.+?)! Ready to move\?$/i,m=>[`Hi ${m[1]}! Khelne ke liye ready ho?`]],
@@ -199,14 +205,15 @@ const NM={Hop:'हॉप',Zoom:'ज़ूम'}; // the friends you race
 const H={
 'ℹ️ About':'ℹ️ About',
 '<b>Add FitMasti to your home screen</b><small>Open it like an app, any time!</small>':'<b>FitMasti ko home screen par lagao</b><small>App jaise kholo, jab mann kare!</small>',
-'Move. Play. Get fit!':'Koodo. Khelo. Fit raho!',
-'The real-time motion game: exercise games for kids &amp; families':'Real-time motion game: bachon aur family ke liye exercise wale games',
-'Your camera tracks your body in real time, so you play by jumping, squatting, dancing and posing. Fun exercise games for kids and grown-ups, at home or in school. No app, no gadgets, just you!':'Camera tumhare moves turant pakad leta hai, toh kood kar, naach kar aur pose bana kar khelo. Ghar ho ya school, bachche aur bade sab khel sakte hain. Na app, na gadget, bas tum!',
+'Your body is the controller!':'Tumhari body hi controller hai!',
+'No remotes. No wearables. Just you and your camera.':'Na remote, na koi gadget. Bas tum aur tumhara camera.',
+'Jump, squat, dodge and dance: your camera sees your moves in real time and the game moves with you. Free exercise games for kids and grown-ups, at home or in school. No app, no gadgets!':'Koodo, baitho, bacho, naacho: camera tumhare moves turant dekhta hai aur game tumhare saath chalta hai. Bachon aur badon ke liye free exercise games, ghar par ya school mein. Na app, na gadget!',
+'🧒 Kid mode':'🧒 Bachche','🧑 Grown-up mode':'🧑 Bade',
 '▶ Start playing':'▶ Khelna shuru karo',
 '🎬 Watch the FitMasti film &amp; meet the developer':'🎬 FitMasti ki film dekho aur developer se milo',
-'<b>🎮</b><h4>Your body is the controller</h4><p>Real-time motion tracking sees you jump, squat and pose. No buttons!</p>':'<b>🎮</b><h4>Tumhari body hi controller hai</h4><p>Koodo, baitho, pose banao, camera sab dekhta hai. Koi button nahi!</p>',
+'<b>👨‍👩‍👧</b><h4>One game, the whole family</h4><p>Kid mode or Grown-up mode: same games, your own style. Switch any time!</p>':'<b>👨‍👩‍👧</b><h4>Ek game, poori family</h4><p>Bachon ka mode ya badon ka mode: games wahi, style apna apna. Jab chaho badlo!</p>',
 '<b>💪</b><h4>Fit with masti</h4><p>Short, silly games that work your heart, legs and arms.</p>':'<b>💪</b><h4>Fitness bhi, masti bhi</h4><p>Chhote, mazedaar games jo dil, pair aur haath ko strong banate hain.</p>',
-'<b>🔒</b><h4>Safe and private</h4><p>The video stays on your phone. Nothing is saved or sent.</p>':'<b>🔒</b><h4>Safe aur private</h4><p>Video phone mein hi rehta hai. Na kuch save hota hai, na kahin jaata hai.</p>',
+'<b>🔒</b><h4>Safe and private</h4><p>Camera video stays on your device. It is never recorded or sent.</p>':'<b>🔒</b><h4>Safe aur private</h4><p>Camera ka video tumhare device par hi rehta hai. Na record hota hai, na kahin jaata hai.</p>',
 'Tap a game to see how to play.':'Kisi bhi game par tap karo aur dekho kaise khelna hai.',
 '<h3>Follow the coach</h3><span>copy the moves, side by side</span>':'<h3>Coach ke saath karo</h3><span>saath saath moves copy karo</span>',
 '<h3>Party games</h3><span>quick, silly and super fun</span>':'<h3>Party games</h3><span>chhote, funny aur full masti</span>',
@@ -223,15 +230,16 @@ const H={
 '<summary>What is FitMasti?</summary><p>FitMasti is a free website of fun exercise games for kids and families. It uses your phone, tablet or laptop camera to track your body movements in real time, so you play by jumping, squatting, dancing and posing instead of pressing buttons.</p>':'<summary>FitMasti kya hai?</summary><p>FitMasti ek free website hai, jahan bachon aur family ke liye mazedaar exercise games hain. Phone, tablet ya laptop ka camera aapke moves real time mein dekhta hai. Toh button dabane ki jagah kood kar, naach kar aur pose bana kar khelte hain.</p>',
 '<summary>How does the real-time motion tracking work?</summary><p>When a game starts, FitMasti turns on your camera and an on-device AI model finds your head, arms and legs many times a second. The game reacts to your moves instantly. The video is processed only on your device and is never recorded or uploaded.</p>':'<summary>Real-time motion tracking kaise kaam karta hai?</summary><p>Game shuru hote hi camera on hota hai, aur aapke device par hi chalne wala AI har second kai baar sir, haath aur pair pehchaanta hai. Aap hile, aur game ne turant react kiya. Video sirf aapke device par rehta hai, na record hota hai, na upload.</p>',
 '<summary>Do I need to download an app or buy equipment?</summary><p>No. FitMasti runs in the web browser on Android, iPhone, tablets and computers. You only need a camera and a little space to move. You can also add it to your home screen to open it like an app.</p>':'<summary>Kya app download karni padegi ya kuch kharidna padega?</summary><p>Bilkul nahi. FitMasti Android, iPhone, tablet aur computer ke browser mein chalta hai. Bas ek camera aur hilne ki thodi jagah chahiye. Chaho toh home screen par laga kar app jaise bhi khol sakte ho.</p>',
-'<summary>Which age is FitMasti for?</summary><p>The games are made for children in classes 2 to 8 (about 7 to 14 years old), and they are fun for parents and adults too. There are standing games, sit-and-play desk stretches and follow-the-coach workouts.</p>':'<summary>FitMasti kis age ke liye hai?</summary><p>Games class 2 se 8 ke bachon (lagbhag 7 se 14 saal) ke liye bane hain, par parents aur bade bhi khoob enjoy karte hain. Khade hokar khelne wale games hain, baith kar stretch wale bhi, aur coach ke saath workout bhi.</p>',
+'<summary>Which age is FitMasti for?</summary><p>Children in classes 2 to 8 (about 7 to 14 years old) and grown-ups. Each player picks Kid mode or Grown-up mode: the games are the same, and the look, words and coach voice change to suit. There are standing games, sit-and-play desk stretches and follow-the-coach workouts.</p>':'<summary>FitMasti kis age ke liye hai?</summary><p>Class 2 se 8 ke bachon (lagbhag 7 se 14 saal) aur badon, dono ke liye. Har player apna mode chunta hai, bachon ka ya badon ka: games wahi rehte hain, bas look, baatein aur coach ki awaaz badal jaati hai. Khade hokar khelne wale games hain, baith kar stretch wale bhi, aur coach ke saath workout bhi.</p>',
 '<summary>Can schools and teachers use FitMasti in PE class?</summary><p>Yes. Teachers can put FitMasti on a classroom screen or laptop for PE periods, brain breaks and rainy-day indoor activity. It is free, needs no sign-up and keeps the camera video private.</p>':'<summary>Kya school mein PE class ke liye use kar sakte hain?</summary><p>Haan, bilkul. Teachers PE period, brain break ya baarish wale din ke liye ise classroom screen ya laptop par chala sakte hain. Free hai, sign-up nahi chahiye, aur camera ka video private rehta hai.</p>',
-"<summary>Is my child's camera video safe?</summary><p>Yes. The camera turns on only inside a game, the video stays on the device, nothing is saved or sent anywhere, and no account or personal details are needed.</p>":'<summary>Kya mere bachche ka camera video safe hai?</summary><p>Haan. Camera sirf game ke andar on hota hai aur video device par hi rehta hai. Na kuch save hota hai, na kahin bheja jaata hai. Account ya personal details bhi nahi chahiye.</p>',
+"<summary>Is my child's camera video safe?</summary><p>Yes. The camera turns on only inside a game, and the video stays on the device: it is never recorded or sent anywhere. No account or personal details are needed. We only count visits and plays, without names.</p>":'<summary>Kya mere bachche ka camera video safe hai?</summary><p>Haan. Camera sirf game ke andar on hota hai aur video device par hi rehta hai: na record hota hai, na kahin bheja jaata hai. Account ya personal details bhi nahi chahiye. Hum bas visits aur plays ginte hain, bina naam ke.</p>',
 'Made with ❤️ to help children and families stay fit and happy by moving and playing.':'❤️ se banaya, taaki bachche aur family khelte koodte fit aur khush rahein.',
 '📍 Find the school on Google Maps':'📍 School ko Google Maps par dekho',
-'Free to play. The camera only turns on inside a game, and nothing is recorded or sent.':'Khelna bilkul free hai. Camera sirf game ke andar on hota hai. Na kuch record hota hai, na kahin jaata hai.',
+'Free to play. The camera only turns on inside a game, and its video is never recorded or sent. We only count visits and plays, without names.':'Khelna bilkul free hai. Camera sirf game ke andar on hota hai, aur uska video na record hota hai, na kahin jaata hai. Hum bas visits aur plays ginte hain, bina naam ke.',
 'Score':'Score','Time':'Time','Paused':'Game ruka hai','Take a breather.':'Thoda saans le lo.','Resume':'Resume','Check my spot':'Meri jagah check karo','Leave game':'Game chhodo',
 'Leave this game?':'Game chhodna hai?',"Your points from this game won't be saved.":'Is game ke points save nahi honge.','Keep playing':'Khelte raho','Leave':'Chhodo',
-'How to play':'Kaise khelna hai','▶ PLAY':'▶ KHELO','No camera? Play with taps':'Camera nahi hai? Tap karke khelo',
+'How to play':'Kaise khelna hai','What is in it':'Isme kya kya hai',
+'<h3>Play a routine</h3><span>a few games in a row, the coach leads the way</span>':'<h3>Routine khelo</h3><span>ek ke baad ek games, coach saath rahega</span>','▶ PLAY':'▶ KHELO','No camera? Play with taps':'Camera nahi hai? Tap karke khelo',
 'Add to Home screen':'Home screen par lagao','Got it!':'Samajh gaye!',
 'Let the camera see you move':'Camera ko tumhare moves dekhne do','The video stays on this device. It is never saved or sent anywhere. Your browser will ask you next.':'Video isi device par rehta hai. Na save hota hai, na kahin jaata hai. Ab browser tumse permission maangega.',"Okay, let's go!":'Theek hai, chalo!','Back':'Wapas',
 'Who is playing?':'Kaun khel raha hai?','Add':'Add karo','Saved only on this phone or computer.':'Sirf isi phone ya computer mein save hota hai.','Remove this player':'Is player ko hatao','Close':'Band karo',
@@ -258,8 +266,8 @@ const H={
 '<b class="e">🎉</b><h3>Party games</h3><p>Pose Party with cartoon heroes, and Kiwi Says: only move when Kiwi says!</p>':'<b class="e">🎉</b><h3>Party games</h3><p>Cartoon heroes ke saath Pose Party, aur Kiwi Bole: Kiwi bole tabhi hilna!</p>',
 '<b class="e">🪑</b><h3>Sit &amp; play</h3><p>Rock Paper Scissors with real hand signs, gentle desk stretches and seated games for classrooms, offices and sofas.</p>':'<b class="e">🪑</b><h3>Baith kar khelo</h3><p>Haath ke asli signs se Stone Paper Scissors, halke stretches aur baith kar khelne wale games. Classroom, office ya sofa, kahin bhi.</p>',
 '<b class="e">🗣️</b><h3>Cheerful coach voice</h3><p>Counting, instructions and praise, plus cute sounds and soft background music.</p>':'<b class="e">🗣️</b><h3>Coach ki mast awaaz</h3><p>Ginti, tips aur shabaashi, saath mein cute sounds aur halka music.</p>',
-'<b class="e">⭐</b><h3>Stars and progress</h3><p>Player profiles, high scores, weekly active minutes and rest breaks.</p>':'<b class="e">⭐</b><h3>Stars aur progress</h3><p>Har player ka profile, high scores, hafte ke active minutes aur aaram ke breaks.</p>',
-'<b class="e">🔒</b><h3>Safe and private</h3><p>Nothing is recorded or uploaded. No accounts, no ads, free for everyone.</p>':'<b class="e">🔒</b><h3>Safe aur private</h3><p>Na kuch record hota hai, na upload. Na account, na ads, sabke liye free.</p>',
+'<b class="e">⭐</b><h3>Kid and Grown-up modes</h3><p>Each player picks a mode, with its own look, words and coach voice. Scores and weekly active minutes are kept too.</p>':'<b class="e">⭐</b><h3>Bachon ka aur badon ka mode</h3><p>Har player apna mode chunta hai, apne look, apni baaton aur apni coach awaaz ke saath. Scores aur hafte ke active minutes bhi save rehte hain.</p>',
+'<b class="e">🔒</b><h3>Safe and private</h3><p>Camera video is never recorded or uploaded. No accounts, no ads, free for everyone.</p>':'<b class="e">🔒</b><h3>Safe aur private</h3><p>Camera ka video na record hota hai, na upload. Na account, na ads, sabke liye free.</p>',
 '<b class="e">📲</b><h3>Works everywhere</h3><p>Android, iPhone, tablets and laptops. Add it to your home screen like an app.</p>':'<b class="e">📲</b><h3>Har jagah chalta hai</h3><p>Android, iPhone, tablet aur laptop. App jaise home screen par bhi laga sakte ho.</p>',
 'Who is it for?':'Kiske liye hai?',
 '<h3>🧒 Kids, classes 2–8</h3><p>Kids fitness games, free and fun, that make exercise feel like play.</p>':'<h3>🧒 Bachche, class 2 se 8</h3><p>Free aur mazedaar fitness games, jinmein exercise bhi khel lagti hai.</p>',
@@ -279,14 +287,15 @@ const KEY='moveArcade.lang', q=new URLSearchParams(location.search).get('lang');
 let lang='en'; try{ lang=JSON.parse(localStorage.getItem(KEY))==='hinglish'?'hinglish':'en' }catch{}
 if(q==='hinglish'||q==='en'){ lang=q; try{ localStorage.setItem(KEY,JSON.stringify(q)) }catch{} }
 const DW=Object.create(null); for(const k in W) DW[k.toLowerCase()]=[].concat(W[k]);
+const grown=()=>window.FMMode?.adult?window.FMMode:null;   // modes.js: Grown-up mode has its own Hinglish lines (aap, not tum)
 const missing=new Set(), memo=[new Map(),new Map()];
 
 // v: 0 = shown (Roman letters), 1 = spoken by a Hindi voice (Hindi script)
-function look(s,v){ const e=DW[s.toLowerCase()]; return e?e[v]??e[0]:null }
+function look(s,v){ const k=s.toLowerCase(), e=grown()?.hi[k]||DW[k]; return e?e[v]??e[0]:null }
 function core(s,v){
   let r=look(s,v); if(r!=null) return r;
   const end=s.match(/[.!…]+$/)?.[0]||''; if(end&&(r=look(s.slice(0,-end.length),v))!=null) return r+(end.startsWith('!')?'!':v&&end==='.'?'।':end);
-  for(const [re,f] of P){ const m=s.match(re); if(m){ const o=f(m,x=>tr(x,v)); return o[v]??o[0] } }
+  for(const [re,f] of [...(grown()?.HP||[]),...P]){ const m=s.match(re); if(m){ const o=f(m,x=>tr(x,v)); return o[v]??o[0] } }
   const parts=s.split(/(?<=[.!?])\s+/); if(parts.length>1) return parts.map(p=>tr(p,v)).join(' ');
   if(/[a-z]{2}/i.test(s)) missing.add(s);
   return s }
@@ -300,11 +309,12 @@ function tr(s,v){
 const norm=s=>s.replace(/\s+/g,' ').trim(), done=[], attrs=[], subs=[];
 function apply(){
   for(const [el,html] of done) el.innerHTML=html; for(const [el,a,val] of attrs) el.setAttribute(a,val); done.length=attrs.length=0;
+  memo.forEach(m=>m.clear()); window.FMMode?.page();
   document.documentElement.lang=lang==='en'?'en-IN':'hi-Latn';
   document.querySelectorAll('select.langSel').forEach(s=>s.value=lang);
   if(lang==='en') return;
   (function walk(el){ if(/^(SCRIPT|STYLE|SELECT|CANVAS|SVG)$/i.test(el.tagName)) return;
-    const h=H[norm(el.innerHTML)]; if(h!=null){ done.push([el,el.innerHTML]); el.innerHTML=h } else for(const c of [...el.children]) walk(c) })(document.body);
+    const n=norm(el.innerHTML), h=grown()?.pageHi[n]??H[n]; if(h!=null){ done.push([el,el.innerHTML]); el.innerHTML=h } else for(const c of [...el.children]) walk(c) })(document.body);
   document.querySelectorAll('[placeholder],[aria-label]').forEach(el=>{ for(const a of ['placeholder','aria-label']){ const val=el.getAttribute(a); if(val&&DW[val.toLowerCase()]){ attrs.push([el,a,val]); el.setAttribute(a,tr(val,0)) } } }) }
 function set(l){ lang=l==='hinglish'?'hinglish':'en'; try{ localStorage.setItem(KEY,JSON.stringify(lang)) }catch{} apply(); subs.forEach(f=>f(lang)) }
 document.addEventListener('change',e=>{ if(e.target.matches?.('select.langSel')) set(e.target.value) });
