@@ -24,4 +24,9 @@ Third-party components (used under their own licenses, not covered above)
 - Baloo 2 and Nunito fonts, served by Google Fonts. Licensed under the
   SIL Open Font License 1.1: https://openfontlicense.org
 
+- The Grown-up coach recordings (coach/) are made with the Kokoro-82M voice
+  model. The model itself is not part of this project. Licensed under the
+  Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
+  https://github.com/hexgrad/kokoro
+
 - Emoji are rendered by the visitor's own device fonts.
