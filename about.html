@@ -493,7 +493,7 @@ window.__film={frame,DUR,async audioWav(){ const sr=44100, oc=new OfflineAudioCo
 /* the top picture: the two Grown-up coaches and a kid, moving together */
 (()=>{ const c=document.getElementById('crew'), x=c.getContext('2d'), still=matchMedia('(prefers-reduced-motion:reduce)').matches, kid=new Image(), N=16; let seen=true, last=0;
  function draw(ms){ const r=c.getBoundingClientRect(), d=Math.min(2,devicePixelRatio||1), W=Math.round(r.width*d), H=Math.round(r.height*d); if(!W||!H) return; if(c.width!==W||c.height!==H){ c.width=W; c.height=H }
-  const t=still?.6:ms/1000, s=Math.min(H*.565,W*.47), y=H*.9, M=window.FMTrainer; x.clearRect(0,0,W,H);
+  const t=still?.6:ms/1000, s=Math.min(H*.515,W*.47), y=H*.9, M=window.FMTrainer; x.clearRect(0,0,W,H);
   const coach=(who,px,m,per)=>{ x.fillStyle='#12302f1f'; x.beginPath(); x.ellipse(px,y+s*.015,s*.21,s*.032,0,0,7); x.fill(); M.draw(x,who,px,y,s,M.MOVES[m](t/per%1),false,{key:'about-'+who,t}) };
   if(M){ coach('vyomika',W*.215,'march',1.6); coach('neil',W*.775,'side',3.2) }
   if(kid.complete&&kid.naturalWidth){ const kw=kid.naturalWidth/N, kh=kid.naturalHeight, h=s*1.12, w=h*kw/kh, f=Math.floor(t/1.8*N)%N; x.drawImage(kid,f*kw,0,kw,kh,W*.5-w/2,y+s*.12-h,w,h) } }
