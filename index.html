@@ -735,17 +735,17 @@ function hindiVoice(){ let vs=[]; try{ vs=speechSynthesis.getVoices() }catch{} c
   if(hi.length||!vs.length) return {v:['Swara','Google','Lekha','Kalpana','Female'].map(p=>hi.find(v=>v.name.includes(p))).find(Boolean)||hi[0]||null,script:true};
   return {v:vs.find(v=>/^en[-_]IN/i.test(v.lang))||VOICE,script:false} }
 /* ---------- Grown-up coach: recorded lines (coach.js). If a recording can't load, the device's own voice says the line ---------- */
-const CV=(()=>{ const files=new Map(), bags={}; let q=[], src=null, run=0, on=false;
+const CV=(()=>{ const files=new Map(), bags={}; let q=[], src=null, run=0, on=false, loud=0;   // loud: 1 while a short word sounds, 2 while a sentence does
   const url=id=>`coach/${coachId()}/${L.on?'hi':'en'}/${id}.mp3?v=${CO.REC}`;
   const get=u=>{ if(!files.has(u)) files.set(u,fetch(u).then(r=>r.ok?r.arrayBuffer():Promise.reject()).catch(()=>{ files.delete(u); return null })); return files.get(u) };
   const pickLine=k=>{ const n=CO.POOL[k].length; let b=bags[k]; if(!b||!b.left.length){ const last=b?.last; b=bags[k]={left:[...Array(n).keys()].sort(()=>Math.random()-.5),last}; if(n>1&&b.left.at(-1)===last) b.left.reverse() } return k+'-'+(b.last=b.left.pop()) };
-  function stop(){ run++; q=[]; on=false; try{ src?.stop() }catch{} src=null }
+  function stop(){ run++; q=[]; on=false; loud=0; try{ src?.stop() }catch{} src=null }
   const spare=j=>{ const hi=L.on, ok=!hi||hindiVoice().script; device(ok?j.ids.map(i=>{ const [,k,n]=i.match(/^(.+)-(\d+)$/); return CO.line(k,+n,coachId(),hi) }).join(' '):j.t,{queue:true,ready:ok}) };   // the device's own voice
   async function next(){ const job=q.shift(), my=run; if(!job){ on=false; return } on=true; const c=AU.ctx;
     try{ const raw=await Promise.all(job.ids.map(i=>get(url(i)))); if(my!==run) return;
       if(raw.some(b=>!b)) spare(job);
       else if(Date.now()-job.at<(job.wait?8000:1500)) for(const b of raw){ const a=await c.decodeAudioData(b.slice(0)); if(my!==run) return;
-        await new Promise(ok=>{ src=c.createBufferSource(); src.buffer=a; src.connect(c.destination); src.onended=ok; BGM.duck(); src.start(c.currentTime+.04) }); if(my!==run) return } }
+        await new Promise(ok=>{ src=c.createBufferSource(); src.buffer=a; src.connect(window.FMMusic?.bus(c)||c.destination); src.onended=ok; loud=job.ids.every(i=>/^(num\d|q_|go-|air|praise|power|calm)/.test(i))?1:2; BGM.duck(loud); src.start(c.currentTime+.04) }); if(my!==run) return } loud=0 }
     catch{ if(my===run) spare(job) }
     if(my===run) next() }
   function say(t,{now=false,queue=false}={}){ if(!CO||AU.ctx?.state!=='running') return false; const k=CO.find(t); if(k==null) return false; const ids=k.split(' ').filter(Boolean); if(!ids.length) return true;
@@ -753,17 +753,19 @@ const CV=(()=>{ const files=new Map(), bags={}; let q=[], src=null, run=0, on=fa
     q.push({ids:ids.map(pickLine),t,at:Date.now(),wait:queue||ids.length>1||phase!=='play'}); if(!on) next(); return true }
   // get the recordings a game needs, a few at a time
   function ready(pools){ if(!CO||!AU.voice) return; const us=[...new Set(pools)].flatMap(k=>(CO.POOL[k]||[]).map((_,i)=>url(k+'-'+i))); let i=0; const more=()=>{ if(i<us.length) get(us[i++]).then(more) }; for(let n=0;n<4;n++) more() }
-  return {say,stop,ready,get on(){ return on }} })();
+  return {say,stop,ready,get on(){ return on },get loud(){ return loud }} })();
 const talking=()=>{ if(CV.on) return true; try{ return speechSynthesis.speaking }catch{ return false } };
 function say(t,o={}){ if(!AU.voice||MD.adult&&CV.say(t,o)) return; device(t,o) }
+let devT=0;   // some phones say 'speaking' for ever, so trust that only for as long as the line can last
+function speechSynthesisOn(){ try{ return performance.now()<devT&&speechSynthesis.speaking }catch{ return false } }
 function device(t,{now=false,queue=false,ready=false}={}){ if(!AU.voice||!window.speechSynthesis) return;
   const hv=L.on?hindiVoice():null; if(!ready){ t=MD.tone(t); if(hv) t=L.S(t,hv.script) }
   t=String(t).replace(hv?/[^\p{L}\p{M}\p{N}\s.,!?'’।-]/gu:/[^\p{L}\p{N}\s.,!?'’-]/gu,'').replace(/\s+/g,' ').trim(); if(!t) return;
   const ss=speechSynthesis; if(now) hush(); else if(!queue&&(ss.speaking||ss.pending)) return;
   if(!VOICE) pickVoice(); const u=new SpeechSynthesisUtterance(t); if(hv){ if(hv.v) u.voice=hv.v; u.lang=hv.v?.lang||'hi-IN' } else if(VOICE){ u.voice=VOICE; u.lang=VOICE.lang } else u.lang='en-US';
   u.pitch=MD.adult?(coachId()==='neil'?.85:1):hv?1.35:1.5; u.rate=MD.adult?.96:hv?1:1.05;   // a calm, natural voice for grown-ups
-   ss.speak(u) }
-function hush(){ CV.stop(); try{ speechSynthesis.cancel() }catch{} }
+   devT=Math.max(devT,performance.now())+1500+t.length*110; ss.speak(u) }
+function hush(){ CV.stop(); devT=0; try{ speechSynthesis.cancel() }catch{} }
 function setSnd(k,v){ AU[k]=v; store.set(k,v); if(k==='voice'&&!v) hush(); if(k==='music'&&!v) BGM.stop(); sndUI(); BGM.tick() }
 function sndUI(){
   const on=AU.sfx||AU.voice||AU.music; $('bSnd').innerHTML=on?'🔊':'🔇'; $('bSnd').setAttribute('aria-label',T(on?'Turn sound off':'Turn sound on'));
@@ -825,7 +827,7 @@ function start(i){
   stop(); if(i<0) return; cur=i;
   if(typeof i==='string'){ GM.play(ac,i).then(ok=>{ if(!ok&&cur===i){ noMusic=true; tick() } }); return }   // Grown-up mode: recorded music
   if(!out||out.context!==ac){ out=ac.createGain(); out.connect(ac.destination); nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate); const d=nb.getChannelData(0); for(let j=0;j<d.length;j++) d[j]=Math.random()*2-1 }
-  out.gain.cancelScheduledValues(ac.currentTime); out.gain.setValueAtTime(0,ac.currentTime); out.gain.linearRampToValueAtTime(i>=SONG0?.3:VOL,ac.currentTime+(i>=SONG0?.05:1.2));
+  out.gain.cancelScheduledValues(ac.currentTime); out.gain.setValueAtTime(0,ac.currentTime); out.gain.linearRampToValueAtTime(i>=SONG0?MD.adult?.7:.3:VOL,ac.currentTime+(i>=SONG0?.05:1.2));
   if(i>=SONG0) return playSong(i);
   const tr=TR[i],e8=60/tr.bpm/2; let step=0,t=ac.currentTime+.1,R=rng(i*99+7),last=72;
   timer=setInterval(()=>{
@@ -889,7 +891,7 @@ function record(k,bpm){
   rec={k,bpm,p}; return p }
 function playSong(i){ const bpm=songBpm; record(i-SONG0,bpm).then(r=>{ if(!r||cur!==i||src) return;
   src=ac.createBufferSource(); src.buffer=r.b; src.loop=true; src.loopEnd=r.len; src.connect(out); t0=ac.currentTime+.05; src.start(t0);
-  timer=setInterval(()=>{ const talk=talking(); out.gain.setTargetAtTime(talk?MD.adult?.09:.13:.3,ac.currentTime,MD.adult?talk?.05:.35:.12) },80) }) }
+  timer=setInterval(()=>{ const ad=MD.adult, talk=ad?CV.loud||speechSynthesisOn():talking(); out.gain.setTargetAtTime(ad?talk?talk===1?.45:.36:.7:talk?.13:.3,ac.currentTime,ad?talk?.04:.16:.12) },80) }) }
 function stop(){ GM?.stop(phase==='paused'); if(src){ src.stop(ac.currentTime+.2); src=null } clearInterval(timer); timer=0; cur=-1; if(out&&ac){ out.gain.cancelScheduledValues(ac.currentTime); out.gain.setTargetAtTime(0,ac.currentTime,.08) } }
 // which tune fits the screen we are on right now (numbers match the music box page, minus 1)
 const TUNE={wash:11,ninja:7,rope:2,race:2,bunny:2,rps:3,says:4,puddle:4,posep:5,coachPower:7,rocket:7,coachWarm:8,gates:8,coachDesk:10};
@@ -912,10 +914,10 @@ function want(){
   if(vis('detail')||vis('camAsk')) return 1;
   if(document.getElementById('home')?.style.display!=='none') return 0;
   return -1 }
-function tick(){ ac=AU.ctx; if(!ac||ac.state!=='running') return; if(MD.adult&&GM) GM.setLevel(vis('play')&&!vis('result')&&phase==='play'&&!(state?.rest>0)?1:.6); const w=want(); if(w!==cur) start(w) }
+function tick(){ ac=AU.ctx; if(!ac||ac.state!=='running') return; if(MD.adult&&GM) GM.setLevel(vis('play')&&!vis('result')&&phase==='play'&&!(state?.rest>0)?1:.75); const w=want(); if(w!==cur) start(w) }
 setInterval(tick,300);
-const duck=()=>GM?.speak(true);
-if(GM) setInterval(()=>{ if(MD.adult) GM.speak(talking()) },60);   // the music makes room for the coach
+const duck=n=>GM?.speak(n);
+if(GM) setInterval(()=>{ if(MD.adult) GM.speak(CV.loud||(speechSynthesisOn()?2:0)) },60);   // the music makes room for the coach
 // Grown-up mode: choose the track for a game and get it ready
 const tune=(k,step)=>{ if(!MD.adult||!GM) return; noMusic=false; gameTune=GM.pick(k,step); if(AU.music) GM.load(gameTune) };
 // how many beats of the dance song you have heard so far (null when it is not playing)
