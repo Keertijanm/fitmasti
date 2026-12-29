@@ -1801,7 +1801,7 @@ def('dance',{name:'Dance Party',em:'💃',col:'#c79bff',blurb:'Dance with Coach 
     g.save(); g.beginPath(); g.rect(x,y,w,h); g.clip();
     const topPad=R.land?u0*.27:u0*(isFar()?.46:.4), botPad=u0*.13, figH=h-topPad-botPad, cs=Math.min(figH*.68,w*.5), fy=y+topPad+figH*.99, cx=x+w/2, ty=y+(R.land?u0*.16:u0*(isFar()?.34:.29));
     danceFloor(x,y,w,h,fy,b,hue);
-    const P={...dPose(dKeyPose(s,n),dKeyPose(s,n+1),b-n),...D_LOOK};   // an invisible first pass finds the joints, so the glow can sit behind the coach
+    const P={...dPose(dKeyPose(s,n),dKeyPose(s,n+1),b-n),...D_LOOK,fist:mv.name==='Sky Punch'};   // an invisible first pass finds the joints, so the glow can sit behind the coach
     const joints=coachFig(cx,fy,cs,P,false,true); neon(joints,cs*.075,hue,b,{core:false}); coachFig(cx,fy,cs,P);
     text(mv.em+' '+mv.name,cx,ty,u0*.075,'#fff');
     for(let k=0;k<4;k++){ const on=((n%4)+4)%4===k; g.fillStyle=on?'#ffd23f':'#ffffff44'; g.beginPath(); g.arc(cx+(k-1.5)*u0*.05,ty+u0*.065,u0*(on?.016:.011),0,7); g.fill() }
