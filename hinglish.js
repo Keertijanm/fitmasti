@@ -246,7 +246,7 @@ const H={
 'Play again':'Phir se khelo','More games':'Aur games',
 /* about.html */
 'How to play: watch and learn':'Kaise khelna hai: dekho aur seekho','No buttons, no remote. You move, and the game moves! Watch a short video, then try it yourself.':'Na button, na remote. Tum hilo, toh game hile! Chhota sa video dekho, phir khud khelo.',
-'New here? Start with this one':'Naye ho? Yahan se shuru karo','From opening the website to your first game':'Website kholne se lekar pehle game tak',
+'Meet Grown-up mode':'Grown-up mode se milo','The coaches, Warm-up, Power Moves and all 18 games in 1 minute':'Dono coach, Warm-up, Power Moves aur saare 18 games, 1 minute mein','New here? Start with this one':'Naye ho? Yahan se shuru karo','From opening the website to your first game':'Website kholne se lekar pehle game tak',
 '💃 Dance Party':'💃 Dance Party','🦸 Pose Party':'🦸 Pose Party','🪢 Rope Skip':'🪢 Rope Skip','✊ Rock Paper Scissors':'✊ Stone Paper Scissors','🥷 Ninja Spots':'🥷 Ninja Spots','🏁 Turbo Feet':'🏁 Turbo Feet','🧢 Warm-up with Coach':'🧢 Coach ke saath Warm-up',
 'Touch the spots, duck and dodge':'Spots ko touch karo, jhuko aur bacho','Run on the spot and win the race':'Ek jagah daudo aur race jeeto','For grown-ups: warm up with 5 easy moves':'Badon ke liye: 5 easy moves se warm-up','Copy Coach Kiwi, 5 easy moves':'Coach Kiwi ko copy karo, 5 easy moves','🪑 Desk Stretch':'🪑 Desk Stretch','💪 Power Moves':'💪 Power Moves',
 'Dance and your body lights up':'Dance karo, body light se chamkegi','Copy the pose, win points':'Pose copy karo, points jeeto','Jump and the rope goes under you':'Koodo, aur rassi neeche se nikal jaayegi','Play sitting down with real hand signs':'Baithe baithe asli haath ke signs se khelo',
