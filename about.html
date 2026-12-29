@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2b1d6b">
+<meta name="theme-color" content="#f7f9f7">
 <title>About FitMasti – The Real-Time Motion Game for Kids &amp; Families | Watch the Film</title>
 <meta name="description" content="Meet FitMasti, the free motion game that turns your camera into a fitness coach. Real-time body tracking, fun exercise games for kids, family workouts and online PE games. Watch the FitMasti film and meet developer Keerti Gupta.">
 <meta name="keywords" content="FitMasti, FitMasti motion game, about FitMasti, motion game, motion games for kids, exercise games for kids, camera exercise game, body movement games, fun workout at home, online PE games, kids fitness games free, jumping game online, real-time motion tracking, Keerti Gupta">
@@ -44,58 +44,94 @@
 ]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Manrope:wght@600;700;800&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#2b1d6b;--bg2:#3a2a8a;--sun:#ffd23f;--pop:#ff5d8f;--mint:#3ce0b4;--sky:#59c3ff}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(120% 50% at 100% 0,#ff5d8f44,transparent 60%),radial-gradient(90% 40% at 0 60%,#3ce0b422,transparent 60%),var(--bg);color:#fff;font:700 16px/1.5 Nunito,system-ui,sans-serif}
-h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;line-height:1.08;margin:0}
-a{color:var(--sun)}
-.wrap{max-width:1000px;margin:0 auto;padding:16px}
+/* the calm studio look of Grown-up mode (see index.html), kept warm for families */
+:root{--bg:#f7f9f7;--card:#fff;--ink:#12302f;--teal:#0f4c4a;--mint:#0f6d67;--line:#dce6e2;--soft:#e7efec;--sun:#f4c65a;--pop:#e2765a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.6 Manrope,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-weight:800;line-height:1.15;letter-spacing:-.02em;margin:0}
+p{text-wrap:pretty}h1,h2{text-wrap:balance}
+a{color:var(--mint);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:16px 16px 24px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.logo{font:800 28px "Baloo 2",sans-serif;color:var(--sun);text-shadow:3px 3px 0 var(--pop);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo{font-weight:800;font-size:24px;letter-spacing:-.02em;color:var(--teal);text-decoration:none;display:flex;align-items:center;gap:8px}
 .logo img{width:36px;height:36px;border-radius:10px}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--sun);color:#2b1d6b;border:0;border-radius:999px;padding:12px 22px;font:800 17px Nunito,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 #c9a100}
-.btn.soft{background:#ffffff1f;color:#fff;box-shadow:none}
-.lang{margin-left:auto;display:inline-flex;align-items:center;gap:4px;background:#ffffff1f;border-radius:999px;padding:0 4px 0 12px;white-space:nowrap}
-.langSel{font:800 16px Nunito,system-ui,sans-serif;color:#fff;background:none;border:0;min-height:44px;padding:4px 6px;border-radius:999px;cursor:pointer}
-.langSel option{color:#2b1d6b;background:#fff}.langSel:focus-visible{outline:3px solid #fff}
-@media(max-width:560px){.top{flex-wrap:wrap}.lang{order:3;margin:0}}
-.hero{text-align:center;margin:18px 0 14px}
-.hero h1{font-size:clamp(30px,7vw,52px);color:var(--sun);text-shadow:3px 3px 0 var(--pop)}
-.hero p{max-width:640px;margin:8px auto 0;font-size:17px;opacity:.92}
-.film{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#000;box-shadow:0 10px 40px #0008,0 0 0 3px #ffffff22}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;background:var(--teal);color:#fff;border:0;border-radius:12px;padding:10px 20px;font:700 16px/1.3 Manrope,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--mint)}
+.btn.soft{background:var(--soft);color:var(--ink)}.btn.soft:hover{background:#d9e6e1}
+.btn.sun{background:var(--sun);color:var(--ink);font-size:17px;min-height:52px;padding:12px 24px}.btn.sun:hover{background:#f8d47c}
+.btn.line{background:none;color:#fff;border:1px solid #ffffff66;min-height:52px}.btn.line:hover{background:#ffffff1a}
+.lang{margin-left:auto;display:inline-flex;align-items:center;gap:4px;background:var(--soft);border-radius:12px;padding:0 4px 0 12px;white-space:nowrap}
+.langSel{font:700 16px Manrope,system-ui,sans-serif;color:var(--ink);background:none;border:0;min-height:46px;padding:4px 6px;border-radius:12px;cursor:pointer}
+.langSel option{color:var(--ink);background:#fff}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;margin:16px 0 0;background:var(--teal);color:#fff;border-radius:24px;overflow:hidden}
+.hero .say{padding:48px 20px 48px 44px;align-self:center}
+.hero h1{font-size:clamp(36px,5.4vw,60px);line-height:1.04;letter-spacing:-.035em}
+.hero p{margin:16px 0 0;font-size:17px;color:#e3efec;max-width:32em}.hero p b{color:#fff}
+.hero .go{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
+.hero .free{font-size:14px;color:#bcd6d0;margin-top:14px}
+.stage{position:relative;min-height:400px;margin:10px;border-radius:16px;background:linear-gradient(#eef5f1,#b9d8cf);overflow:hidden}
+.stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:19%;background:#a3c9be}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+section{margin:64px 0 0;scroll-margin-top:16px}
+section>h2{font-size:clamp(25px,4vw,34px);margin-bottom:8px}
+section>p{margin:0;max-width:46em;font-size:16.5px;color:#36524f}section>p b{color:var(--ink)}
+.filmbox{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:10px}
+.film{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#0d2a2e}
 .film canvas{width:100%;height:100%;display:block}
-.film .play{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle,#0000 30%,#0007);border:0;border-radius:0;cursor:pointer;box-shadow:none;padding:0}
-.film .play span{width:86px;height:86px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-size:34px;color:#2b1d6b;box-shadow:0 0 0 10px #ffd23f44,0 8px 30px #0008;padding-left:6px}
-.film .play b{position:absolute;bottom:14%;font:800 18px Nunito,sans-serif;color:#fff;text-shadow:0 2px 6px #000}
-.ctrl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0 4px}
-.ctrl button,.ctrl a{font-size:15px;padding:9px 16px}
-.bar{height:6px;border-radius:3px;background:#ffffff22;margin:10px 4px 0;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sun),var(--pop))}
-section{margin:34px 0}
-section>h2{font-size:clamp(24px,5vw,34px);color:var(--sun);margin-bottom:10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
-.card{background:var(--bg2);border-radius:20px;padding:14px}
-.card b.e{font-size:30px;display:block}.card h3{font-size:19px;margin:4px 0}.card p{margin:0;font-size:14.5px;opacity:.86}
-.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
-.steps div{background:var(--bg2);border-radius:20px;padding:14px 14px 14px 60px;position:relative}
-.steps div::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--mint);color:#2b1d6b;display:grid;place-items:center;font:800 18px "Baloo 2"}
-.steps h3{font-size:18px;margin-bottom:2px}.steps p{margin:0;font-size:14.5px;opacity:.86}
-.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:14px}.vid{background:var(--bg2);border-radius:20px;padding:10px 10px 14px}.vid.big{grid-column:1/-1}
-.vid video{display:block;width:100%;aspect-ratio:16/9;border-radius:14px;background:#1d1450}.vid h3{font-size:20px;margin:10px 6px 2px}.vid p{margin:0 6px;font-size:14.5px;opacity:.86}.vid.big h3{font-size:24px;color:var(--mint)}
-.dev{display:grid;grid-template-columns:180px 1fr;gap:22px;align-items:center;background:linear-gradient(135deg,#3a2a8a,#5b2fa8 60%,#ff5d8f88);border-radius:28px;padding:22px}
-.dev img{width:180px;height:180px;border-radius:50%;object-fit:cover;border:5px solid var(--sun);box-shadow:0 8px 24px #0006;background:#1d1450}
-.dev h3{font-size:30px}.dev .role{color:var(--mint);margin:2px 0 8px}
-.dev p{margin:0 0 12px;opacity:.92}
-@media(max-width:600px){.dev{grid-template-columns:1fr;text-align:center}.dev img{margin:0 auto;width:150px;height:150px}}
-.cta{text-align:center;background:#1d1450;border-radius:28px;padding:26px 16px}
-.cta h2{color:var(--sun);font-size:32px;margin-bottom:6px}
-.statgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.stat{text-align:center}.stat h3{font-size:clamp(22px,6vw,34px);color:var(--sun)}
-.toph{font-size:22px;margin:18px 0 8px}.top5{display:grid;gap:8px}
-.trow{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;background:var(--bg2);border-radius:16px;padding:10px 14px}
-.trow .em{font-size:24px}.trow .nm{font-weight:800}.trow .bar2{grid-column:2/4;height:8px;border-radius:4px;background:#ffffff1f;overflow:hidden}.trow .bar2 i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--sun))}
-.muted{opacity:.75}.small{font-size:13px}
-footer{text-align:center;font-size:14px;opacity:.8;padding:10px 0 30px}
+.film .play{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;width:100%;background:linear-gradient(#0000 55%,#0006);border:0;cursor:pointer;padding:0 12px 9%;font:700 clamp(14px,2vw,17px)/1.2 Manrope,system-ui,sans-serif;color:var(--ink)}
+.film .play span,.film .play b{display:inline-flex;align-items:center;height:52px;background:var(--sun);font-weight:700}
+.film .play span{border-radius:14px 0 0 14px;padding:0 4px 0 20px}.film .play b{border-radius:0 14px 14px 0;padding:0 22px 0 6px}
+.film .play:focus-visible{outline-offset:-6px}
+.bar{height:4px;border-radius:2px;background:var(--soft);margin:10px 4px 0;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--mint)}
+.ctrl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 2px}
+.ctrl .btn{font-size:14.5px;padding:8px 14px;min-height:44px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card b.e{display:grid;place-items:center;width:46px;height:46px;margin-bottom:14px;font-size:24px;line-height:1;border-radius:12px;background:var(--soft)}
+.grid .card:nth-child(4n+2) b.e{background:#fdeee9}.grid .card:nth-child(4n+3) b.e{background:#fdf3da}.grid .card:nth-child(4n) b.e{background:#e4f1f6}
+.card h3{font-size:18px;margin:0 0 6px}.card p{margin:0;font-size:14.5px;line-height:1.55;color:#47625f}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:20px;background:var(--soft);border-radius:20px;padding:30px 28px}
+.steps div::before{counter-increment:s;content:counter(s);width:46px;height:46px;border-radius:14px;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:20px;font-weight:800;margin-bottom:14px}
+.steps h3{font-size:18px;margin-bottom:6px}.steps p{margin:0;font-size:15px;line-height:1.55;color:#36524f}
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.vid{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px 8px 16px}
+.vw{position:relative}.vid video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#0d2a2e}
+.vplay{position:absolute;inset:0;width:100%;border:0;border-radius:12px;background:none;cursor:pointer;padding:0}
+.vplay::before{content:"";position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:12px;background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M17 13.5v17L31 22z' fill='%2312302f' stroke='%2312302f' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain;transition:transform .15s}
+.vplay:hover::before{transform:scale(1.1)}
+.vid h3{font-size:18px;margin:14px 10px 3px}.vid p{margin:0 10px;font-size:14.5px;line-height:1.5;color:#47625f}
+.vid.big{grid-column:1/-1;display:grid;grid-template-columns:1.7fr 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:20px;padding:10px}
+.vid.big>.vw,.vid.big>video{grid-row:1/-1}.vid.big h3{grid-area:2/2;font-size:clamp(22px,3vw,30px);margin:0 16px 8px 10px}.vid.big p{grid-area:3/2;font-size:16px;margin:0 16px 0 10px}
+.vid.big .vplay::before{width:60px;height:60px;right:16px;bottom:16px;border-radius:16px}
+.stat h3{font-size:clamp(26px,4vw,38px);letter-spacing:-.035em;color:var(--teal);margin:0}
+.toph{font-size:21px;margin:32px 0 12px}.top5{display:grid;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 18px}
+.trow{display:grid;grid-template-columns:34px 1fr auto;gap:8px 10px;align-items:center;padding:13px 0;font-size:15.5px}.trow+.trow{border-top:1px solid var(--line)}
+.trow .em{font-size:22px}.trow .nm{font-weight:700}.trow .bar2{grid-column:2/4;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}.trow .bar2 i{display:block;height:100%;border-radius:3px;background:var(--mint)}
+.muted{color:#47625f}section>p.small{font-size:13px;margin-top:12px}
+.dev{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:center;margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
+.dev img{display:block;width:200px;height:200px;border-radius:20px;object-fit:cover;background:var(--soft)}
+.dev h3{font-size:28px}.dev .role{color:var(--mint);font-weight:700;margin:4px 0 12px}
+.dev p{margin:0 0 18px;color:#36524f}
+.sponsor{margin-top:20px}
+.cta{margin:64px 0 0;text-align:center;background:var(--teal);color:#fff;border-radius:24px;padding:48px 20px}
+.cta h2{font-size:clamp(30px,5vw,44px);letter-spacing:-.035em}.cta p{margin:10px 0 22px;color:#d3e5e0}
+footer{text-align:center;font-size:14px;color:#47625f;padding:28px 0 20px}footer .cr{display:block;font-size:12.5px;margin-top:8px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.vids{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .say{padding:32px 12px 32px 28px}}
+@media(max-width:480px){.top .btn{display:none}}
+@media(max-width:680px){
+ .hero{grid-template-columns:1fr}.hero .say{padding:30px 20px 22px}.hero .go .btn{flex:1 1 100%}.stage{min-height:0;aspect-ratio:1.12;margin:0 8px 8px}
+ section,.cta{margin-top:48px}
+ .vids{gap:12px}.vid.big{display:block;padding:8px 8px 16px}.vid.big h3{font-size:21px;margin:14px 10px 3px}.vid.big p{font-size:15px;margin:0 10px}.vid.big .vplay::before{width:48px;height:48px;right:10px;bottom:10px;border-radius:12px}
+ .filmbox{padding:8px;border-radius:20px}.film .play{padding-bottom:10%}.film .play span,.film .play b{height:44px}.film .play span{padding-left:14px}.film .play b{padding-right:16px}.ctrl .btn{flex:1 1 40%}
+ .steps{grid-template-columns:1fr;gap:22px;padding:22px 20px}.steps div{display:grid;grid-template-columns:46px 1fr;column-gap:14px}.steps div::before{grid-row:1/3;margin:0}
+ .dev{grid-template-columns:1fr;gap:18px;padding:20px}.dev img{width:128px;height:128px}.dev .btn{width:100%}
+}
+@media(max-width:560px){.vids,.grid:not(.statgrid){grid-template-columns:1fr}.grid:not(.statgrid) .card:has(b.e){display:grid;grid-template-columns:46px 1fr;column-gap:14px}.grid:not(.statgrid) .card b.e{grid-row:1/3;margin:0}.grid{gap:10px}.stat{padding:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -103,10 +139,16 @@ footer{text-align:center;font-size:14px;opacity:.8;padding:10px 0 30px}
  <div class="top"><a class="logo" href="./"><img src="icons/icon-192.png" alt="">FitMasti</a><label class="lang">🌐<select class="langSel" aria-label="Language"><option value="en">English</option><option value="hinglish">Hinglish</option></select></label><a class="btn" href="./">▶ Play now</a></div>
 
  <header class="hero">
+  <div class="say">
   <h1>About FitMasti</h1>
   <p>FitMasti is a free <b>motion game</b> for kids and families. Your camera tracks your body in real time, so you play by jumping, squatting, dancing and posing. <b>Your body is the controller!</b></p>
+  <div class="go"><a class="btn sun" href="./">▶ Play FitMasti now</a><a class="btn line" href="#howto">How to play</a></div>
+  <p class="free">Free, no app, no equipment. Just you!</p>
+  </div>
+  <div class="stage" aria-hidden="true"><canvas id="crew"></canvas></div>
  </header>
 
+ <div class="filmbox">
  <div class="film" id="film">
   <canvas id="fc" width="1280" height="720" aria-label="FitMasti brand film"></canvas>
   <button class="play" id="fplay" aria-label="Play the FitMasti film"><span>▶</span><b>Watch the FitMasti film (35 sec)</b></button>
@@ -117,6 +159,7 @@ footer{text-align:center;font-size:14px;opacity:.8;padding:10px 0 30px}
   <button class="btn soft" id="freplay">↺ Replay</button>
   <button class="btn soft" id="fsound">🔊 Sound on</button>
   <a class="btn soft" href="fitmasti-intro.mp4" download>⬇ Download MP4</a>
+ </div>
  </div>
 
  <section id="howto">
@@ -203,14 +246,20 @@ footer{text-align:center;font-size:14px;opacity:.8;padding:10px 0 30px}
 
  <section>
   <h2>Sponsored by</h2>
-  <div class="card"><h3>🏫 R.B. Gupta Public School</h3><p>Mangalpur, Kanpur Dehat, Uttar Pradesh. <a href="https://www.google.com/maps/search/?api=1&amp;query=R.B.+Gupta+Public+School%2C+Mangalpur%2C+Kanpur+Dehat%2C+Uttar+Pradesh" target="_blank" rel="noopener">📍 Find the school on Google Maps</a></p></div>
+  <div class="card sponsor"><h3>🏫 R.B. Gupta Public School</h3><p>Mangalpur, Kanpur Dehat, Uttar Pradesh. <a href="https://www.google.com/maps/search/?api=1&amp;query=R.B.+Gupta+Public+School%2C+Mangalpur%2C+Kanpur+Dehat%2C+Uttar+Pradesh" target="_blank" rel="noopener">📍 Find the school on Google Maps</a></p></div>
  </section>
 
- <div class="cta"><h2>Ready to move?</h2><p>Free, no app, no equipment. Just you!</p><a class="btn" href="./">▶ Play FitMasti now</a></div>
- <footer><b>© 2026–2027 Keerti Gupta. All rights reserved.</b> · Developed by <a href="https://github.com/Keertijanm/" target="_blank" rel="noopener">Keerti Gupta</a><br><span style="font-size:12px;opacity:.75">Credits: body tracking by <a href="https://ai.google.dev/edge/mediapipe" target="_blank" rel="noopener">Google MediaPipe</a> (Apache License 2.0). Fonts Baloo 2 and Nunito via Google Fonts (SIL Open Font License). The brand film and its music are original works.</span></footer>
+ <div class="cta"><h2>Ready to move?</h2><p>Free, no app, no equipment. Just you!</p><a class="btn sun" href="./">▶ Play FitMasti now</a></div>
+ <footer><b>© 2026–2027 Keerti Gupta. All rights reserved.</b> · Developed by <a href="https://github.com/Keertijanm/" target="_blank" rel="noopener">Keerti Gupta</a><br><span class="cr">Credits: body tracking by <a href="https://ai.google.dev/edge/mediapipe" target="_blank" rel="noopener">Google MediaPipe</a> (Apache License 2.0). Fonts Manrope, Baloo 2 and Nunito via Google Fonts (SIL Open Font License). The brand film and its music are original works.</span></footer>
 </div>
 
 <script src="hinglish.js"></script>
+<script>
+// how-to-play videos: one clear play button on the picture; the usual controls appear once a video has started
+document.querySelectorAll('.vid video').forEach(v=>{ const w=document.createElement('div'), b=document.createElement('button'); w.className='vw'; b.className='vplay'; b.type='button'; b.setAttribute('aria-label',v.getAttribute('aria-label'));
+ v.before(w); w.append(v,b); v.controls=false; const on=()=>{ if(b.isConnected){ b.remove(); v.controls=true } };
+ b.onclick=()=>{ on(); v.play().catch(()=>{}); v.focus() }; v.addEventListener('play',on) });
+</script>
 <script>
 const L=window.FMLang||{on:false,T:s=>s,apply(){},onChange(){}}, T=L.T; L.apply();
 /* ===== FitMasti brand film: drawn live on a canvas, 35 seconds, original art ===== */
@@ -426,8 +475,8 @@ $('fplay').onclick=()=>play(pos>=DUR?0:pos);
 $('fpause').onclick=()=>playing?pause():play();
 $('freplay').onclick=()=>play(0);
 $('fsound').onclick=()=>{ const t=now(); sound=!sound; $('fsound').textContent=T(sound?'🔊 Sound on':'🔇 Sound off'); if(playing){ startAt=performance.now()-t*1000; if(sound) startAudio(t); else stopAudio() } };
-L.onChange(()=>{ $('fpause').textContent=T(playing||!pos||pos>=DUR?'⏸ Pause':'▶ Play'); $('fsound').textContent=T(sound?'🔊 Sound on':'🔇 Sound off'); $('fplay').querySelector('b').textContent=T(pos>=DUR?'Watch again':'Watch the FitMasti film (35 sec)'); if(!playing) frame(pos>=DUR?DUR-.001:pos||2.9) });
-document.fonts?.ready.then(()=>frame(2.9)); frame(2.9); ['pointerdown','touchstart'].forEach(e=>addEventListener(e,()=>loadAudio(),{once:true,passive:true}));
+L.onChange(()=>{ $('fpause').textContent=T(playing||!pos||pos>=DUR?'⏸ Pause':'▶ Play'); $('fsound').textContent=T(sound?'🔊 Sound on':'🔇 Sound off'); $('fplay').querySelector('b').textContent=T(pos>=DUR?'Watch again':'Watch the FitMasti film (35 sec)'); if(!playing) frame(pos>=DUR?DUR-.001:pos||4.6) });
+document.fonts?.ready.then(()=>frame(4.6)); frame(4.6); ['pointerdown','touchstart'].forEach(e=>addEventListener(e,()=>loadAudio(),{once:true,passive:true}));
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) pause() });
 // only one thing plays at a time: the film or one how-to-play video
 const vids=[...document.querySelectorAll('.vid video')]; vids.forEach(v=>v.addEventListener('play',()=>{ pause(); vids.forEach(o=>{ if(o!==v) o.pause() }) }));
@@ -438,6 +487,22 @@ window.__film={frame,DUR,async audioWav(){ const sr=44100, oc=new OfflineAudioCo
   w(0,'RIFF'); v.setUint32(4,36+n*4,true); w(8,'WAVE'); w(12,'fmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,2,true); v.setUint32(24,sr,true); v.setUint32(28,sr*4,true); v.setUint16(32,4,true); v.setUint16(34,16,true); w(36,'data'); v.setUint32(40,n*4,true);
   const L=b.getChannelData(0), R=b.getChannelData(1); for(let i=0;i<n;i++){ v.setInt16(44+i*4,cl(L[i],-1,1)*32767,true); v.setInt16(46+i*4,cl(R[i],-1,1)*32767,true) }
   let s=''; const u=new Uint8Array(buf); for(let i=0;i<u.length;i+=32768) s+=String.fromCharCode.apply(null,u.subarray(i,i+32768)); return btoa(s) }};
+</script>
+<script src="trainer.js"></script>
+<script>
+/* the top picture: the two Grown-up coaches and a kid, moving together */
+(()=>{ const c=document.getElementById('crew'), x=c.getContext('2d'), still=matchMedia('(prefers-reduced-motion:reduce)').matches, kid=new Image(), N=16; let seen=true, last=0;
+ function draw(ms){ const r=c.getBoundingClientRect(), d=Math.min(2,devicePixelRatio||1), W=Math.round(r.width*d), H=Math.round(r.height*d); if(!W||!H) return; if(c.width!==W||c.height!==H){ c.width=W; c.height=H }
+  const t=still?.6:ms/1000, s=Math.min(H*.565,W*.47), y=H*.9, M=window.FMTrainer; x.clearRect(0,0,W,H);
+  const coach=(who,px,m,per)=>{ x.fillStyle='#12302f1f'; x.beginPath(); x.ellipse(px,y+s*.015,s*.21,s*.032,0,0,7); x.fill(); M.draw(x,who,px,y,s,M.MOVES[m](t/per%1),false,{key:'about-'+who,t}) };
+  if(M){ coach('vyomika',W*.215,'march',1.6); coach('neil',W*.775,'side',3.2) }
+  if(kid.complete&&kid.naturalWidth){ const kw=kid.naturalWidth/N, kh=kid.naturalHeight, h=s*1.12, w=h*kw/kh, f=Math.floor(t/1.8*N)%N; x.drawImage(kid,f*kw,0,kw,kh,W*.5-w/2,y+s*.12-h,w,h) } }
+ const loop=ms=>{ if(!seen||document.hidden) return; if(ms-last>30){ last=ms; draw(ms) } requestAnimationFrame(loop) };
+ const go=()=>still?draw(0):requestAnimationFrame(loop);
+ kid.onload=()=>{ if(still) draw(0) }; kid.src='icons/kid-wave.webp'; go(); document.fonts?.ready.then(()=>{ if(still) draw(0) });
+ if(still) addEventListener('resize',()=>draw(0));
+ else { new IntersectionObserver(e=>{ const v=e.at(-1).isIntersecting, was=seen; seen=v; if(v&&!was) go() }).observe(c); document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&seen) go() }) }
+})();
 </script>
 <script>
 /* public, anonymous counts from GoatCounter */
