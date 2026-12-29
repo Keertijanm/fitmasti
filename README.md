@@ -2,7 +2,9 @@
 
 Move. Play. Get fit! Fun camera motion games for kids and families.
 
-Live: https://keertijanm.github.io/fitmasti/
+**Play FitMasti (Fit Masti) free: https://keertijanm.github.io/fitmasti/**
+
+About FitMasti and how-to-play videos: https://keertijanm.github.io/fitmasti/about.html
 
 Developed by Keerti. Sponsored by R.B. Gupta Public School, Mangalpur, Kanpur Dehat, Uttar Pradesh.
 
