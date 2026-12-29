@@ -29,4 +29,8 @@ Third-party components (used under their own licenses, not covered above)
   Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
   https://github.com/hexgrad/kokoro
 
+- The Grown-up mode music (music/) is original. Its tuned instruments are played
+  with the FluidR3 GM sound set by Frank Wen and contributors, which is not part
+  of this project. Licensed under the MIT License.
+
 - Emoji are rendered by the visitor's own device fonts.
