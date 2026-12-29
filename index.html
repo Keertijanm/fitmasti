@@ -234,6 +234,7 @@ summary{cursor:pointer;font-weight:800;min-height:28px}
 .modes button{min-height:44px;padding:8px 16px;font-size:15px;background:none;color:#fff}
 .modes button[aria-pressed=true]{background:#fff;color:#2b1d6b}
 .brand .modes{display:flex;width:max-content;max-width:100%;margin-left:auto;margin-right:auto}
+html:not([data-mode=adult]) #coachSw{display:none}
 #newForm .modes{flex:1 1 100%;margin:0}#newForm .modes button{flex:1;padding:8px 6px}
 #plist span{flex:1;text-align:left}#plist small{font-size:13px;opacity:.75}
 /* ---------- Grown-up mode: a calm studio look ---------- */
@@ -320,6 +321,7 @@ summary{cursor:pointer;font-weight:800;min-height:28px}
    <h2 class="sub">No remotes. No wearables. Just you and your camera.</h2>
    <p class="lead">Jump, squat, dodge and dance: your camera sees your moves in real time and the game moves with you. Free exercise games for kids and grown-ups, at home or in school. No app, no gadgets!</p>
    <div class="modes" id="modeSw" role="group" aria-label="Choose a mode"><button type="button" data-mode="kid">🧒 Kid mode</button><button type="button" data-mode="adult">🧑 Grown-up mode</button></div>
+   <div class="modes" id="coachSw" role="group" aria-label="Choose your coach"><button type="button" data-coach="vyomika">🗣️ Coach Vyomika</button><button type="button" data-coach="neil">🗣️ Coach Neil</button></div>
    <button id="goPlay">▶ Start playing</button>
    <p class="film"><a href="about.html">🎬 Watch the FitMasti film &amp; meet the developer</a></p>
   </header>
@@ -455,12 +457,15 @@ summary{cursor:pointer;font-weight:800;min-height:28px}
 </section>
 
 <script src="modes.js"></script>
+<script src="coach.js"></script>
 <script src="hinglish.js"></script>
 <script type="module">
 // English is written in this file; hinglish.js swaps in the Hinglish line when that mode is on
 // and modes.js first swaps in the Grown-up line when the player is in Grown-up mode
 const MD=window.FMMode||{adult:false,mode:'kid',set(){},tone:s=>s,page(){},tint:c=>c,font:f=>f,tag:()=>'',cue:()=>'',missing:new Set()};
-const L=window.FMLang||{on:false,T:s=>s,S:s=>s,apply(){MD.page()},onChange(){}}, T=s=>L.T(MD.tone(s));
+const L=window.FMLang||{on:false,T:s=>s,S:s=>s,apply(){MD.page()},onChange(){}}, 
+  CO=window.FMCoach, coachId=()=>{ const c=me()?.coach||store.get('coach'); return CO?.VOICES[c]?c:'neil' }, coachName=()=>CO?.VOICES[coachId()].name||'Kiwi',
+  T=s=>{ s=L.T(MD.tone(s)); return MD.adult&&typeof s==='string'?s.replace(/Kiwi/g,coachName()).replace(/KIWI/g,coachName().toUpperCase()):s };   // Grown-up mode has its own coach
 const q=new URLSearchParams(location.search);
 const MP=q.get('mp')||'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.3.0';
 const MODEL=q.get('model')||'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';
@@ -724,14 +729,36 @@ if(window.speechSynthesis){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoi
 function hindiVoice(){ let vs=[]; try{ vs=speechSynthesis.getVoices() }catch{} const hi=vs.filter(v=>/^hi([-_]|$)/i.test(v.lang));
   if(hi.length||!vs.length) return {v:['Swara','Google','Lekha','Kalpana','Female'].map(p=>hi.find(v=>v.name.includes(p))).find(Boolean)||hi[0]||null,script:true};
   return {v:vs.find(v=>/^en[-_]IN/i.test(v.lang))||VOICE,script:false} }
-function say(t,{now=false,queue=false}={}){ if(!AU.voice||!window.speechSynthesis) return;
-  t=MD.tone(t); const hv=L.on?hindiVoice():null; if(hv) t=L.S(t,hv.script);
+/* ---------- Grown-up coach: recorded lines (coach.js). If a recording can't load, the device's own voice says the line ---------- */
+const CV=(()=>{ const files=new Map(), bags={}; let q=[], src=null, run=0, on=false;
+  const url=id=>`coach/${coachId()}/${L.on?'hi':'en'}/${id}.mp3?v=${CO.REC}`;
+  const get=u=>{ if(!files.has(u)) files.set(u,fetch(u).then(r=>r.ok?r.arrayBuffer():Promise.reject()).catch(()=>{ files.delete(u); return null })); return files.get(u) };
+  const pickLine=k=>{ const n=CO.POOL[k].length; let b=bags[k]; if(!b||!b.left.length){ const last=b?.last; b=bags[k]={left:[...Array(n).keys()].sort(()=>Math.random()-.5),last}; if(n>1&&b.left.at(-1)===last) b.left.reverse() } return k+'-'+(b.last=b.left.pop()) };
+  function stop(){ run++; q=[]; on=false; try{ src?.stop() }catch{} src=null }
+  const spare=j=>{ const hi=L.on, ok=!hi||hindiVoice().script; device(ok?j.ids.map(i=>{ const [,k,n]=i.match(/^(.+)-(\d+)$/); return CO.line(k,+n,coachId(),hi) }).join(' '):j.t,{queue:true,ready:ok}) };   // the device's own voice
+  async function next(){ const job=q.shift(), my=run; if(!job){ on=false; return } on=true; const c=AU.ctx;
+    try{ const raw=await Promise.all(job.ids.map(i=>get(url(i)))); if(my!==run) return;
+      if(raw.some(b=>!b)) spare(job);
+      else if(Date.now()-job.at<(job.wait?8000:1500)) for(const b of raw){ const a=await c.decodeAudioData(b.slice(0)); if(my!==run) return;
+        await new Promise(ok=>{ src=c.createBufferSource(); src.buffer=a; src.connect(c.destination); src.onended=ok; src.start() }); if(my!==run) return } }
+    catch{ if(my===run) spare(job) }
+    if(my===run) next() }
+  function say(t,{now=false,queue=false}={}){ if(!CO||AU.ctx?.state!=='running') return false; const k=CO.find(t); if(k==null) return false; const ids=k.split(' ').filter(Boolean); if(!ids.length) return true;
+    if(now) hush(); else if(on&&!queue) return true;
+    q.push({ids:ids.map(pickLine),t,at:Date.now(),wait:queue||ids.length>1||phase!=='play'}); if(!on) next(); return true }
+  // get the recordings a game needs, a few at a time
+  function ready(pools){ if(!CO||!AU.voice) return; const us=[...new Set(pools)].flatMap(k=>(CO.POOL[k]||[]).map((_,i)=>url(k+'-'+i))); let i=0; const more=()=>{ if(i<us.length) get(us[i++]).then(more) }; for(let n=0;n<4;n++) more() }
+  return {say,stop,ready,get on(){ return on }} })();
+const talking=()=>{ if(CV.on) return true; try{ return speechSynthesis.speaking }catch{ return false } };
+function say(t,o={}){ if(!AU.voice||MD.adult&&CV.say(t,o)) return; device(t,o) }
+function device(t,{now=false,queue=false,ready=false}={}){ if(!AU.voice||!window.speechSynthesis) return;
+  const hv=L.on?hindiVoice():null; if(!ready){ t=MD.tone(t); if(hv) t=L.S(t,hv.script) }
   t=String(t).replace(hv?/[^\p{L}\p{M}\p{N}\s.,!?'’।-]/gu:/[^\p{L}\p{N}\s.,!?'’-]/gu,'').replace(/\s+/g,' ').trim(); if(!t) return;
-  const ss=speechSynthesis; if(now) ss.cancel(); else if(!queue&&(ss.speaking||ss.pending)) return;
+  const ss=speechSynthesis; if(now) hush(); else if(!queue&&(ss.speaking||ss.pending)) return;
   if(!VOICE) pickVoice(); const u=new SpeechSynthesisUtterance(t); if(hv){ if(hv.v) u.voice=hv.v; u.lang=hv.v?.lang||'hi-IN' } else if(VOICE){ u.voice=VOICE; u.lang=VOICE.lang } else u.lang='en-US';
-  u.pitch=MD.adult?1:hv?1.35:1.5; u.rate=MD.adult?.96:hv?1:1.05;   // a calm, natural voice for grown-ups
+  u.pitch=MD.adult?(coachId()==='neil'?.85:1):hv?1.35:1.5; u.rate=MD.adult?.96:hv?1:1.05;   // a calm, natural voice for grown-ups
    ss.speak(u) }
-function hush(){ try{ speechSynthesis.cancel() }catch{} }
+function hush(){ CV.stop(); try{ speechSynthesis.cancel() }catch{} }
 function setSnd(k,v){ AU[k]=v; store.set(k,v); if(k==='voice'&&!v) hush(); if(k==='music'&&!v) BGM.stop(); sndUI(); BGM.tick() }
 function sndUI(){
   const on=AU.sfx||AU.voice||AU.music; $('bSnd').innerHTML=on?'🔊':'🔇'; $('bSnd').setAttribute('aria-label',T(on?'Turn sound off':'Turn sound on'));
@@ -795,7 +822,7 @@ function start(i){
   if(i>=SONG0) return playSong(i);
   const tr=TR[i],e8=60/tr.bpm/2; let step=0,t=ac.currentTime+.1,R=rng(i*99+7),last=72;
   timer=setInterval(()=>{
-    let talk=false; try{ talk=speechSynthesis.speaking }catch{} // duck under the coach voice
+    const talk=talking(); // duck under the coach voice
     out.gain.setTargetAtTime(talk?VOL*.45:VOL,ac.currentTime,.15);
     while(t<ac.currentTime+.25){
       const n=tr.ch.length,bar=Math.floor(step/8)%n,s=step%8; if(bar===0&&s===0) R=rng(i*99+7);
@@ -855,7 +882,7 @@ function record(k,bpm){
   rec={k,bpm,p}; return p }
 function playSong(i){ const bpm=songBpm; record(i-SONG0,bpm).then(r=>{ if(!r||cur!==i||src) return;
   src=ac.createBufferSource(); src.buffer=r.b; src.loop=true; src.loopEnd=r.len; src.connect(out); t0=ac.currentTime+.05; src.start(t0);
-  timer=setInterval(()=>{ let talk=false; try{ talk=speechSynthesis.speaking }catch{} out.gain.setTargetAtTime(talk?.13:.3,ac.currentTime,.12) },80) }) }
+  timer=setInterval(()=>{ const talk=talking(); out.gain.setTargetAtTime(talk?.13:.3,ac.currentTime,.12) },80) }) }
 function stop(){ if(src){ src.stop(ac.currentTime+.2); src=null } clearInterval(timer); timer=0; cur=-1; if(out&&ac){ out.gain.cancelScheduledValues(ac.currentTime); out.gain.setTargetAtTime(0,ac.currentTime,.08) } }
 // which tune fits the screen we are on right now (numbers match the music box page, minus 1)
 const TUNE={wash:11,ninja:7,rope:2,race:2,bunny:2,rps:3,says:4,puddle:4,posep:5,coachPower:7,rocket:7,coachWarm:8,gates:8,coachDesk:10};
@@ -1345,9 +1372,10 @@ const me=()=>players.find(p=>p.id===cur)||null;
 /* Kid or Grown-up mode belongs to the player. 'mode' in storage is what a new player starts with. Players made before modes existed stay in Kid mode. */
 const asMode=m=>m==='adult'||m==='grownup'?'adult':'kid', modeNow=()=>{ const p=me(); return asMode(p?p.mode:store.get('mode')) };
 let modeOn='';
-function syncMode(){ const m=modeNow(); document.querySelectorAll('#modeSw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m)); if(m===modeOn) return; modeOn=m; MD.set(m); L.apply(); sndUI(); if(m==='adult') document.fonts?.load('800 46px Manrope').then(()=>{ if($('home').style.display==='block') renderHome() }).catch(()=>{}); document.querySelector('meta[name=theme-color]').content=m==='adult'?'#0f4c4a':'#2b1d6b' }
+function syncMode(){ const m=modeNow(); document.querySelectorAll('#modeSw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m)); document.querySelectorAll('#coachSw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.coach===coachId())); if(m===modeOn) return; modeOn=m; MD.set(m); L.apply(); sndUI(); if(m==='adult') document.fonts?.load('800 46px Manrope').then(()=>{ if($('home').style.display==='block') renderHome() }).catch(()=>{}); document.querySelector('meta[name=theme-color]').content=m==='adult'?'#0f4c4a':'#2b1d6b' }
 function setMode(m){ const p=me(); store.set('mode',m); if(p){ p.mode=m; savePlayers() } renderHome() }
 $('modeSw').onclick=e=>{ const b=e.target.closest('[data-mode]'); if(!b||b.dataset.mode===modeNow()) return; unlockAudio(); setMode(b.dataset.mode); say('Hi! I am Coach Kiwi!',{now:true}) };
+$('coachSw').onclick=e=>{ const b=e.target.closest('[data-coach]'); if(!b) return; unlockAudio(); const p=me(); store.set('coach',b.dataset.coach); if(p){ p.coach=b.dataset.coach; savePlayers() } renderHome(); say('Hi! I am Coach Kiwi!',{now:true}) };
 let newM='kid';
 function newMode(m){ newM=m; document.querySelectorAll('#newMode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m)) }
 $('newMode').onclick=e=>{ const b=e.target.closest('[data-mode]'); if(!b) return; newMode(b.dataset.mode); if(!me()) setMode(newM) };
@@ -1556,7 +1584,7 @@ function coachFig(x,y,s,P={},seated=false){
   if(rope!=null&&Math.sin(rope)>=0) drawRope(wr[0],wr[1],shY-s*.48,y+s*.03,rope,'#ff5d8f',s*.03);
   // body
   g.fillStyle=SHIRT; g.beginPath(); g.moveTo(shx-sh-s*.03,shY); g.quadraticCurveTo(shx,shY-s*.05,shx+sh+s*.03,shY); g.lineTo(hx+s*.16,hipY+s*.02); g.lineTo(hx-s*.16,hipY+s*.02); g.closePath(); g.fill();
-  g.fillStyle='#fff'; g.font=`900 ${s*.12}px "Baloo 2",sans-serif`; g.textAlign='center'; g.textBaseline='middle'; g.fillText(P.badge??'K',(shx+hx)/2,(shY+hipY)/2+s*.02);
+  g.fillStyle='#fff'; g.font=`900 ${s*.12}px "Baloo 2",sans-serif`; g.textAlign='center'; g.textBaseline='middle'; g.fillText(P.badge??(MD.adult?coachName()[0]:'K'),(shx+hx)/2,(shY+hipY)/2+s*.02);
   if(!P.shirt){ g.strokeStyle='#ffd23f'; g.lineWidth=s*.015; g.beginPath(); g.moveTo(shx-s*.06,shY); g.lineTo(shx,shY+s*.12); g.lineTo(shx+s*.06,shY); g.stroke(); // whistle string
   g.fillStyle='#ffd23f'; g.beginPath(); g.roundRect(shx-s*.025,shY+s*.11,s*.05,s*.04,s*.01); g.fill() }
   if(P.front) arms();
@@ -1564,7 +1592,7 @@ function coachFig(x,y,s,P={},seated=false){
   g.translate(shx,shY-s*.2+shrug*s*.06); g.rotate(-tilt*Math.PI/180);
   g.fillStyle=SKIN; g.fillRect(-s*.04,s*.08,s*.08,s*.08);
   if(P.antenna){ g.strokeStyle='#8a95a8'; g.lineWidth=s*.025; g.beginPath(); g.moveTo(0,-s*.15); g.lineTo(0,-s*.3); g.stroke(); g.fillStyle='#ff5d8f'; g.beginPath(); g.arc(0,-s*.31,s*.04,0,7); g.fill() }
-  if(!P.nohair){ g.fillStyle=P.hair||'#6b3b1f'; g.beginPath(); g.ellipse(s*.15,-s*.02,s*.07,s*.13,-.4,0,7); g.fill() } // ponytail
+  if(!P.nohair&&!(MD.adult&&coachId()==='neil')){ g.fillStyle=P.hair||'#6b3b1f'; g.beginPath(); g.ellipse(s*.15,-s*.02,s*.07,s*.13,-.4,0,7); g.fill() } // ponytail
   g.fillStyle=SKIN; g.beginPath(); g.arc(0,0,s*.17,0,7); g.fill();
   if(!P.nohair){ g.fillStyle=P.hair||'#6b3b1f'; g.beginPath(); g.arc(0,-s*.03,s*.175,Math.PI*1.02,-Math.PI*.02); g.fill() }
   if(P.crown){ g.fillStyle='#ffd23f'; g.beginPath(); g.moveTo(-s*.1,-s*.15); g.lineTo(-s*.1,-s*.26); g.lineTo(-s*.05,-s*.2); g.lineTo(0,-s*.28); g.lineTo(s*.05,-s*.2); g.lineTo(s*.1,-s*.26); g.lineTo(s*.1,-s*.15); g.fill() }
@@ -1805,6 +1833,7 @@ coachGame('coachPower',{name:'Power Moves',em:'💪',col:'#ff9a3d',blurb:'Jacks,
   how:'Copy Coach Kiwi. Bigger moves, more stars!'});
 coachGame('coachDesk',{name:'Desk Stretch',em:'🪑',col:'#59c3ff',blurb:'Sit and stretch with Coach',tag:'sit',moves:['tilt','shrug','reach','plane','side'],
   how:'Sit tall and copy Coach Kiwi, nice and slow.'});
+CO?.setHows(Object.fromEntries(Object.entries(GAMES).map(([k,v])=>[k,v.how])));
 
 
 /* ---------- game detail pages ---------- */
@@ -1931,7 +1960,7 @@ function gcEvent(path,title){ try{ window.goatcounter?.count?.({path,title,event
 function play(k,step=null){
   if(!me()) return openWho(); if(!step) RT=null;
   gcEvent('play-'+k,'Play: '+(GAMES[k]?.name||k));
-  key=k; game=GAMES[k]; SPD=speedOf(k)[3]; state=game.init(); state.sp=SPD; if(state.song!=null) BGM.song(state.song,state.bpm); if(game.secs) state.t=game.secs; if(game.lives) state.lives=game.lives; if(step){ if(step.secs) state.t=step.secs; state._rested=true }   // in a routine the rests come between the games
+  key=k; game=GAMES[k]; if(MD.adult) CV.ready(CO?.need(k,step?.moves||game.moves)||[]); SPD=speedOf(k)[3]; state=game.init(); state.sp=SPD; if(state.song!=null) BGM.song(state.song,state.bpm); if(game.secs) state.t=game.secs; if(game.lives) state.lives=game.lives; if(step){ if(step.secs) state.t=step.secs; state._rested=true }   // in a routine the rests come between the games
   M.reset(); M.jumpThr=game.jumpThr; M.neckBase=null; SH.length=0; FX.length=0; simX=null;
   M.near=game.tag==='move'; F.k=0; F.box=null; smallT=0; FAR.raw=1; setFar(1);
   Object.assign(toon,{hop:0,trip:0,phase:0,arms:'down',duck:0,tilt:0});
