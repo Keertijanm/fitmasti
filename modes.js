@@ -61,7 +61,7 @@ const LINES={
 'Bloom':['Good','Badhiya','बढ़िया'],'So pretty':['Nice and slow','Aise hi, aaram se','ऐसे ही, आराम से'],'You nailed it':['Well held','Achha hold','अच्छा होल्ड'],'So cool':['Good balance','Achha balance','अच्छा बैलेंस'],'Wow, super':['Good control','Achha control','अच्छा कंट्रोल'],
 'Too slow':['Time is up','Time khatam','टाइम ख़त्म'],'Great':['Good','Badhiya','बढ़िया'],'Super':['Well done','Bahut badhiya','बहुत बढ़िया'],'Good listening':['Good focus','Achha focus','अच्छा फ़ोकस'],'Target hit':['Target reached','Target poora','टारगेट पूरा'],
 /* in-game words */
-'Get ready':['','Taiyaar ho jaiye'],'Jump':['','Jump','जंप'],'Skip':['Jump','Jump'],'Super fast':['Top pace','Top speed'],'Fast':['Good pace','Badhiya speed'],'Go go go':['Pick up the pace','Thoda aur tez'],'Run':['Start running','Daudiye'],'Squat DOWN':['','Neeche JAIYE'],
+'Get ready':['','Taiyaar ho jaiye'],'Jump':['','Jump','जंप'],'Skip':['Jump','Jump'],'Super fast':['Top pace','Top speed'],'Go go go':['Pick up the pace','Thoda aur tez'],'Run':['Start running','Daudiye'],'Squat DOWN':['','Neeche JAIYE'],
 'Go this way':['','Is taraf jaiye'],'Hop left':['','Left mein jump','लेफ़्ट में जंप'],'Hop to the middle':['','Beech mein jump','बीच में जंप'],'Hop right':['','Right mein jump','राइट में जंप'],
 'Rest a little before the next race':['Rest before the next sprint','Agli sprint se pehle thoda aaram kijiye','अगली स्प्रिंट से पहले थोड़ा आराम कीजिए'],
 'arms out':['','haath failaiye','हाथ फैलाइए'],'DUCK down':['','Neeche JHUKIYE','नीचे झुकिए'],'Duck':['','Jhukiye','झुकिए'],
@@ -89,7 +89,7 @@ const LINES={
 'Sit tall':['','Seedhe baithiye','सीधे बैठिए'],'Slowly swap':['','Dheere se badliye','धीरे से बदलिए'],'Drop them down':['Let them drop','Ab dheela chhodiye','अब ढीला छोड़िए'],'Tilt left':['','Left mein jhukaiye','लेफ़्ट में झुकाइए'],'Tilt right':['','Right mein jhukaiye','राइट में झुकाइए'],
 'Watch Coach Kiwi, then copy':['Watch first, then follow','Pehle dekhiye, phir follow kijiye'],'Copy the coach':['Follow the coach','Coach ko follow kijiye'],'Almost':['Nearly there','Bas thoda aur'],
 'Copy Coach Kiwi! You can do it':['Follow the coach. Take your time','Coach ko follow kijiye. Aaram se kijiye','कोच को फ़ॉलो कीजिए। आराम से कीजिए'],
-'Great job! Rest time. Breathe in, and breathe out':['Good work. Rest for a moment. Breathe in, and breathe out','Bahut badhiya. Thoda aaram kijiye. Saans andar lijiye, aur bahar chhodiye','बहुत बढ़िया। थोड़ा आराम कीजिए। साँस अंदर लीजिए, और बाहर छोड़िए'],
+'Great job! Rest time. Breathe in, and breathe out':['Rest for a moment. Breathe in, and breathe out','Thoda aaram kijiye. Saans andar lijiye, aur bahar chhodiye','थोड़ा आराम कीजिए। साँस अंदर लीजिए, और बाहर छोड़िए'],
 'Half time! Take a little rest. Breathe in, and breathe out':['Halfway there. Short rest. Breathe in, and breathe out','Aadha ho gaya. Thoda aaram kijiye. Saans andar lijiye, aur bahar chhodiye','आधा हो गया। थोड़ा आराम कीजिए। साँस अंदर लीजिए, और बाहर छोड़िए'],
 'Rest time':['Rest','Aaram'],'Tap to skip':['','Skip karne ke liye tap kijiye'],"Let's go":['','Chaliye shuru karte hain','चलिए शुरू करते हैं'],
 /* dance */
@@ -138,7 +138,11 @@ const LINES={
 "Welcome to FitMasti! Pick a game and let's move":['Welcome to FitMasti. Pick a session to begin','FitMasti mein aapka swagat hai. Session chuniye aur shuru kijiye','फ़िट मस्ती में आपका स्वागत है। सेशन चुनिए और शुरू कीजिए'],'Yay! FitMasti is on your home screen':['FitMasti is on your home screen','FitMasti ab aapki home screen par hai','फ़िट मस्ती अब आपकी होम स्क्रीन पर है'],
 'Scroll down and tap <b>Add to Home Screen</b>':['','Neeche scroll karke <b>Add to Home Screen</b> dabaiye'],'Tap <b>Add</b>. Now find FitMasti on your home screen':['','<b>Add</b> dabaiye. Ab FitMasti aapki home screen par milega'],
 'Tap the browser menu <b>⋮</b> at the top right':['','Upar right mein browser menu <b>⋮</b> dabaiye'],'Tap <b>Install app</b> or <b>Add to Home screen</b>':['','<b>Install app</b> ya <b>Add to Home screen</b> dabaiye'],'Tap <b>Install</b> or <b>Add</b>. Now find FitMasti on your home screen':['','<b>Install</b> ya <b>Add</b> dabaiye. Ab FitMasti aapki home screen par milega'],
-'Your name':['','Aapka naam'],'Active minutes':['','Active minutes'],'Day streak':['','Din lagataar'],'Choose a mode':['','Mode chuniye']
+'Your name':['','Aapka naam'],'Active minutes':['','Active minutes'],'Day streak':['','Din lagataar'],'Choose a mode':['','Mode chuniye'],
+/* routines */
+'Chair Stretch':['Desk Reset','Desk Reset','डेस्क रीसेट'],'Zoom Zoom':['Express Cardio & Legs','Express Cardio aur Legs','एक्सप्रेस कार्डियो और लेग्स'],'Big Adventure':['Full-Body Session','Full-Body Session','फ़ुल बॉडी सेशन'],
+'Neck, shoulders and arms, sitting down':['Neck, shoulders and arms, from your chair','Kursi se hi: gardan, kandhe aur haath'],'Squats, skips and quick feet':['Squats, jump rope, jacks and agility','Squats, rassi kood, jacks aur agility'],'Warm-up, jumps, dance and a cool-down':['Warm-up, strength, cardio and cool-down','Warm-up, strength, cardio aur cool-down'],
+'Play standing up':['Standing','Khade hokar'],'Breathe in, and breathe out':['','Saans andar lijiye, aur bahar chhodiye','साँस अंदर लीजिए, और बाहर छोड़िए'],'You did it all':['Good work today','Aaj achhi mehnat ki','आज अच्छी मेहनत की'],'Now drink some water':['Take a sip of water','Thoda paani pi lijiye','थोड़ा पानी पी लीजिए']
 };
 // lines with names or numbers in them: Kid line -> Grown-up line
 const P=[
@@ -166,7 +170,7 @@ const HP=[
  [/^(\d+) seconds left\.$/i,m=>[`Bas ${m[1]} second aur.`,`बस ${m[1]} सेकंड और।`]],
  [/^(\d+)-day streak\.( Keep it going\.)?$/i,m=>[`Lagataar ${m[1]} din.${m[2]?' Aise hi lage rahiye.':''}`]],
  [/^New personal best, ([^.]+)\.$/i,m=>[`${m[1]}, yeh aapka naya personal best hai.`]],[/^Your best: (\S+)\.$/i,m=>[`Aapka best: ${m[1]}.`]],[/^(\d+:\d\d) of active time\.$/i,m=>[`Active time ${m[1]}.`]],
- [/^(\w+) beats (\w+)! You win!$/i,(m,t)=>[`${t(m[1])} ne ${t(m[2])} ko haraya! Aap jeete!`,`${t(m[1])} ने ${t(m[2])} को हराया! आप जीते!`]],
+ [/^(\w+) beats (\w+)! You win[.!]$/i,(m,t)=>[`${t(m[1])} ne ${t(m[2])} ko haraya! Aap jeete!`,`${t(m[1])} ने ${t(m[2])} को हराया! आप जीते!`]],
  [/^You (\d+) · Kiwi (\d+)$/i,m=>[`Aap ${m[1]} · Kiwi ${m[2]}`]],
  [/^Tap again to remove (.+)$/i,m=>[`${m[1]} ko hatane ke liye phir se dabaiye`]],[/^Remove (.+)$/i,m=>[`${m[1]} ko hataiye`]],
  [/^Tap the Share button (.+) at the bottom \(or top\) of Safari\.$/i,m=>[`Safari mein neeche (ya upar) Share button ${m[1]} dabaiye.`]]
@@ -186,6 +190,7 @@ const PAGE={
 '<b>👨‍👩‍👧</b><h4>One game, the whole family</h4><p>Kid mode or Grown-up mode: same games, your own style. Switch any time!</p>':['<b>👨‍👩‍👧</b><h4>One device, the whole family</h4><p>Each player keeps their own mode, scores and progress. Switch any time.</p>','<b>👨‍👩‍👧</b><h4>Ek device, poori family</h4><p>Har player ka apna mode, score aur progress. Jab chahein badliye.</p>'],
 '<b>💪</b><h4>Fit with masti</h4><p>Short, silly games that work your heart, legs and arms.</p>':['<b>⏱️</b><h4>Fits into your day</h4><p>Most sessions take a minute or two, standing or at your desk.</p>','<b>⏱️</b><h4>Din mein aasani se fit</h4><p>Zyadatar sessions 1-2 minute ke hain, khade hokar ya desk par.</p>'],
 '<b>🔒</b><h4>Safe and private</h4><p>Camera video stays on your device. It is never recorded or sent.</p>':['<b>🔒</b><h4>Private by design</h4><p>Camera video stays on your device. It is never recorded or sent.</p>','<b>🔒</b><h4>Poori tarah private</h4><p>Camera ka video aapke device par hi rehta hai. Na record hota hai, na kahin jaata hai.</p>'],
+'<h3>Play a routine</h3><span>a few games in a row, the coach leads the way</span>':['<h3>Guided routines</h3><span>pick the time you have</span>','<h3>Guided routines</h3><span>jitna time ho, utna chuniye</span>'],'What is in it':['The plan','Plan'],
 'Tap a game to see how to play.':['The tag on each card shows the body area it works.','Har card ka tag batata hai ki kis body area ke liye hai.'],
 '<h3>Follow the coach</h3><span>copy the moves, side by side</span>':['<h3>Guided movement</h3><span>follow along, side by side</span>','<h3>Guided movement</h3><span>coach ke saath saath kijiye</span>'],
 '<h3>Party games</h3><span>quick, silly and super fun</span>':['<h3>Reflex &amp; family play</h3><span>quick reactions, best with company</span>','<h3>Reflex aur family play</h3><span>quick reactions, sabke saath aur mazedaar</span>'],
@@ -214,7 +219,7 @@ function tone(s){
   const m=s.match(/^([^\p{L}\p{N}+<"]*)(.*?)([^\p{L}\p{N}.!?…)>%"]*)$/su); let r=core(m[2]); if(/[A-Z]{2}/.test(m[2])&&m[2]===m[2].toUpperCase()) r=r.toUpperCase();
   r=m[1]+r+m[3]; if(memo.size>900) memo.clear(); memo.set(s,r); return r }
 function core(s){
-  const e=EN[low(s)]??EN[bare(s)]; if(e!=null) return e;
+  const e=EN[low(s)]??EN[bare(s)]; if(e!=null) return /[.!…]$/.test(s)&&/\. /.test(e)?e+'.':e;   // longer lines keep their full stop
   for(const [re,f] of P){ const m=s.match(re); if(m) return f(m,tone) }
   const parts=s.split(/(?<=[.!?])\s+/); if(parts.length>1) return parts.map(p=>{ const t=tone(p); return /[.!?…]$/.test(t)?t:t+'.' }).join(' ');
   missing.add(s); return s }

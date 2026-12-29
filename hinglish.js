@@ -101,7 +101,7 @@ const W={
 'Hold up one hand to the camera':['Camera ko ek haath dikhao','कैमरा को एक हाथ दिखाओ'],'Hold up one hand so I can see your fingers':['Ek haath upar karo, taaki ungliyan dikhein','एक हाथ ऊपर करो, ताकि उँगलियाँ दिखें'],'Great! I can see your hand':['Badhiya! Tumhara haath dikh gaya','बढ़िया! तुम्हारा हाथ दिख गया'],
 "Oops! I can't see your hand. Hold it up":['Arre! Haath dikh nahi raha. Upar karo','अरे! हाथ दिख नहीं रहा। ऊपर करो'],"Oops, we can't see your hand! Hold it up and the game goes on":'Arre, haath dikh nahi raha! Upar karo, game wahin se chalega','Hand':'Haath',
 'Shoulders':'Kandhe','Hips':'Kamar','Feet':'Pair','Skip this check':'Yeh check skip karo','Small room? Play from here':'Chhota kamra? Yahin se khelo',
-"Small room? No problem! Let's play right here":['Chhota kamra? Koi baat nahi! Yahin se khelte hain','छोटा कमरा? कोई बात नहीं! यहीं से खेलते हैं'],'Small room? Head and shoulders is okay too':'Chhota kamra? Sir aur kandhe dikhein toh bhi chalega',
+"Small room? No problem! Let's play right here":['Chhota kamra? Koi baat nahi! Yahin se khelte hain','छोटा कमरा? कोई बात नहीं! यहीं से खेलते हैं'],'Small room?':'Chhota kamra?','Head and shoulders is okay too':'Sir aur kandhe dikhein toh bhi chalega',
 'The camera is blocked. Ask a grown-up to allow it in the browser settings, then try again':['Camera block hai. Kisi bade se bolo browser settings mein allow kar dein, phir try karo','कैमरा ब्लॉक है। किसी बड़े से बोलो ब्राउज़र सेटिंग्स में अलाउ कर दें, फिर ट्राई करो'],
 'The camera did not start. Close other apps using it, then try again':['Camera start nahi hua. Camera wali doosri apps band karo, phir try karo','कैमरा स्टार्ट नहीं हुआ। कैमरा वाली दूसरी ऐप्स बंद करो, फिर ट्राई करो'],
 "It's too dark. Turn on a light or face a window":['Bahut andhera hai. Light on karo ya khidki ki taraf muh karo','बहुत अंधेरा है। लाइट ऑन करो या खिड़की की तरफ़ मुँह करो'],
@@ -156,10 +156,15 @@ const W={
 'FitMasti has just launched! The top games will show here once more kids have played':'FitMasti abhi abhi launch hua hai! Thode aur bachche khel lein, phir top games yahan dikhenge',
 /* labels for screen readers and boxes */
 'Your name':'Tumhara naam','New player name':'Naye player ka naam','Sound':'Awaaz','Close':'Band karo','Back':'Wapas',"Today's active minutes":'Aaj ke active minutes','Language':'Bhasha',
+/* routines */
+'Chair Stretch':['Kursi Stretch','कुर्सी स्ट्रेच'],'Zoom Zoom':['Zoom Zoom','ज़ूम ज़ूम'],'Big Adventure':['Bada Adventure','बड़ा एडवेंचर'],'Neck, shoulders and arms, sitting down':'Baithe baithe gardan, kandhe aur haath','Squats, skips and quick feet':'Squats, rassi kood aur tez pair','Warm-up, jumps, dance and a cool-down':'Warm-up, jumps, dance aur cool-down',
+'Warm-up':['Warm-up','वॉर्म अप'],'Cool-down':['Cool-down','कूल डाउन'],'Routine':'Routine','min':'min','Play standing up':'Khade hokar khelo','Short rests in between':'Beech beech mein aaram','Active time':'Active time',
+'Breathe in, and breathe out':['Saans andar lo, aur bahar chhodo','साँस अंदर लो, और बाहर छोड़ो'],'Routine complete':['Routine poora ho gaya','रूटीन पूरा हो गया'],'You did it all':['Tumne sab kar dikhaya','तुमने सब कर दिखाया'],'Now drink some water':['Ab thoda paani pi lo','अब थोड़ा पानी पी लो'],
 'Kid':'Bachche','Grown-up':'Bade','Choose a mode':'Mode chuno'
 };
 
 const P=[
+ [/^Part (\d+) of (\d+)$/i,m=>[`Part ${m[1]} / ${m[2]}`]],[/^About (\d+) min$/i,m=>[`Lagbhag ${m[1]} min`]],
  [/^Hi (.+?)! Let's play (.+?)\. First, (.+?)\.?$/i,(m,t)=>[`Hi ${pal(m[1],t)}! Chalo ${t(m[2])} khelte hain. Pehle, ${t(m[3])}.`,`हाय ${pal(m[1],t)}! चलो ${t(m[2])} खेलते हैं। पहले, ${t(m[3])}।`]],
  [/^Hi (.+?)! Let's play (.+?)\. (.+)$/i,(m,t)=>[`Hi ${pal(m[1],t)}! Chalo ${t(m[2])} khelte hain. ${t(m[3])}`,`हाय ${pal(m[1],t)}! चलो ${t(m[2])} खेलते हैं। ${t(m[3])}`]],
  [/^Hi (.+?)! Ready to move\?$/i,m=>[`Hi ${m[1]}! Khelne ke liye ready ho?`]],
@@ -233,7 +238,8 @@ const H={
 'Free to play. The camera only turns on inside a game, and its video is never recorded or sent. We only count visits and plays, without names.':'Khelna bilkul free hai. Camera sirf game ke andar on hota hai, aur uska video na record hota hai, na kahin jaata hai. Hum bas visits aur plays ginte hain, bina naam ke.',
 'Score':'Score','Time':'Time','Paused':'Game ruka hai','Take a breather.':'Thoda saans le lo.','Resume':'Resume','Check my spot':'Meri jagah check karo','Leave game':'Game chhodo',
 'Leave this game?':'Game chhodna hai?',"Your points from this game won't be saved.":'Is game ke points save nahi honge.','Keep playing':'Khelte raho','Leave':'Chhodo',
-'How to play':'Kaise khelna hai','▶ PLAY':'▶ KHELO','No camera? Play with taps':'Camera nahi hai? Tap karke khelo',
+'How to play':'Kaise khelna hai','What is in it':'Isme kya kya hai',
+'<h3>Play a routine</h3><span>a few games in a row, the coach leads the way</span>':'<h3>Routine khelo</h3><span>ek ke baad ek games, coach saath rahega</span>','▶ PLAY':'▶ KHELO','No camera? Play with taps':'Camera nahi hai? Tap karke khelo',
 'Add to Home screen':'Home screen par lagao','Got it!':'Samajh gaye!',
 'Let the camera see you move':'Camera ko tumhare moves dekhne do','The video stays on this device. It is never saved or sent anywhere. Your browser will ask you next.':'Video isi device par rehta hai. Na save hota hai, na kahin jaata hai. Ab browser tumse permission maangega.',"Okay, let's go!":'Theek hai, chalo!','Back':'Wapas',
 'Who is playing?':'Kaun khel raha hai?','Add':'Add karo','Saved only on this phone or computer.':'Sirf isi phone ya computer mein save hota hai.','Remove this player':'Is player ko hatao','Close':'Band karo',

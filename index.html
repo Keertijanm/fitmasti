@@ -224,6 +224,11 @@ summary{cursor:pointer;font-weight:800;min-height:28px}
 #resStats b{display:block;font:800 28px/1.1 "Baloo 2",sans-serif}
 #resStats span{font-size:12px;opacity:.8}
 @media(prefers-reduced-motion:reduce){.tile{transition:none}}
+/* routines */
+.routs{display:grid;gap:12px}@media(min-width:700px){.routs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rout{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center;text-align:left;color:#2b1d6b;background:var(--c);border-radius:26px;padding:14px;box-shadow:0 6px 0 #0003}
+.rout .min{grid-row:span 3;display:grid;place-items:center;align-content:center;width:72px;height:72px;border-radius:50%;background:#fff;font:800 32px/1 "Baloo 2",sans-serif}.rout .min small{font:800 13px/1 Nunito,sans-serif}
+.rout h4{font-size:21px}.rout>small{font-size:13px;opacity:.85}.rout .chain{font-size:19px;letter-spacing:3px;line-height:1.3}
 /* Kid / Grown-up switch */
 .modes{display:inline-flex;gap:4px;padding:4px;margin:0 0 14px;border-radius:999px;background:#0003}
 .modes button{min-height:44px;padding:8px 16px;font-size:15px;background:none;color:#fff}
@@ -264,6 +269,8 @@ summary{cursor:pointer;font-weight:800;min-height:28px}
 [data-mode=adult] .tile .em{position:static;display:grid;place-items:center;width:46px;height:46px;margin-bottom:auto;font-size:24px;border-radius:12px;background:var(--soft);background:color-mix(in srgb,var(--c) 26%,#fff);filter:none}
 [data-mode=adult] .tile .best{left:auto;right:12px;top:14px;background:var(--soft);font-weight:700}
 [data-mode=adult] .tile h4{font-size:17px;margin:2px 0}[data-mode=adult] .tile small{font-weight:600;line-height:1.35;opacity:.75}
+[data-mode=adult] .rout{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:none}[data-mode=adult] .rout:hover{border-color:var(--teal)}
+[data-mode=adult] .rout .min{border-radius:14px;background:var(--teal);color:#fff;font-family:Manrope,sans-serif}[data-mode=adult] .rout .min small{font-family:Manrope,sans-serif}[data-mode=adult] .rout h4{font-size:17px}[data-mode=adult] .rout>small{font-weight:600;opacity:.75}[data-mode=adult] .rout .chain{font-size:16px}
 [data-mode=adult] .tile .bt{margin-top:12px;font-size:12.5px;font-weight:700;color:#0f6d67}
 [data-mode=adult] .stats b{font-family:Manrope,sans-serif}
 [data-mode=adult] .week i{border-radius:5px 5px 2px 2px}
@@ -325,7 +332,9 @@ summary{cursor:pointer;font-weight:800;min-height:28px}
    <div><b>💪</b><h4>Fit with masti</h4><p>Short, silly games that work your heart, legs and arms.</p></div>
    <div><b>🔒</b><h4>Safe and private</h4><p>Camera video stays on your device. It is never recorded or sent.</p></div>
   </div>
-  <p class="note" id="games">Tap a game to see how to play.</p>
+  <div class="sec" id="games"><h3>Play a routine</h3><span>a few games in a row, the coach leads the way</span></div>
+  <div class="routs" id="routs"></div>
+  <p class="note" style="margin-top:22px">Tap a game to see how to play.</p>
   <div class="sec"><h3>Follow the coach</h3><span>copy the moves, side by side</span></div>
   <div class="tiles" id="tCoach"></div>
   <div class="sec"><h3>Party games</h3><span>quick, silly and super fun</span></div>
@@ -397,7 +406,7 @@ summary{cursor:pointer;font-weight:800;min-height:28px}
   <div class="chips" id="dChips"></div>
   <div class="sndrow" style="margin-top:12px"><button class="tog" data-snd="sfx"></button><button class="tog" data-snd="voice"></button><button class="tog" data-snd="music"></button></div>
   <div id="dSpeed"><h3>Speed</h3><div class="speeds" role="group" aria-label="Speed"></div></div>
-  <h3>How to play</h3><ol class="steps" id="dSteps"></ol>
+  <h3 id="dHow">How to play</h3><h3 id="dPlan">What is in it</h3><ol class="steps" id="dSteps"></ol>
  </div>
  <div class="dfoot"><div class="wrap"><button id="dPlay">▶ PLAY</button><button class="link" id="dNoCam">No camera? Play with taps</button></div></div>
 </section>
@@ -1336,7 +1345,7 @@ const me=()=>players.find(p=>p.id===cur)||null;
 /* Kid or Grown-up mode belongs to the player. 'mode' in storage is what a new player starts with. Players made before modes existed stay in Kid mode. */
 const asMode=m=>m==='adult'||m==='grownup'?'adult':'kid', modeNow=()=>{ const p=me(); return asMode(p?p.mode:store.get('mode')) };
 let modeOn='';
-function syncMode(){ const m=modeNow(); document.querySelectorAll('#modeSw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m)); if(m===modeOn) return; modeOn=m; MD.set(m); L.apply(); sndUI(); document.querySelector('meta[name=theme-color]').content=m==='adult'?'#0f4c4a':'#2b1d6b' }
+function syncMode(){ const m=modeNow(); document.querySelectorAll('#modeSw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m)); if(m===modeOn) return; modeOn=m; MD.set(m); L.apply(); sndUI(); if(m==='adult') document.fonts?.load('800 46px Manrope').then(()=>{ if($('home').style.display==='block') renderHome() }).catch(()=>{}); document.querySelector('meta[name=theme-color]').content=m==='adult'?'#0f4c4a':'#2b1d6b' }
 function setMode(m){ const p=me(); store.set('mode',m); if(p){ p.mode=m; savePlayers() } renderHome() }
 $('modeSw').onclick=e=>{ const b=e.target.closest('[data-mode]'); if(!b||b.dataset.mode===modeNow()) return; unlockAudio(); setMode(b.dataset.mode); say('Hi! I am Coach Kiwi!',{now:true}) };
 let newM='kid';
@@ -1592,7 +1601,7 @@ function drawMe(r,seated,lights){   // lights: draws its own body lines (used by
 }
 function coachGame(k,o){
   def(k,Object.assign({secs:0,split:true,coach:true,jumpThr:.5,
-    init(){ return {score:0,i:0,mt:0,ct:0,intro:true,ps:null,side:0,held:0,mreps:0,sync:.5,syncSum:0,syncN:0,done:[],list:o.moves.map(m=>{ const v=MOVES[m]; return SPD===1?v:{...v,per:v.per/SPD,sp:SPD,target:v.type==='hold'?v.target:Math.round(v.target*SPD)} })} },
+    init(){ return {score:0,i:0,mt:0,ct:0,intro:true,ps:null,side:0,held:0,mreps:0,sync:.5,syncSum:0,syncN:0,done:[],list:(RT?.step.moves||o.moves).map(m=>{ const v=MOVES[m]; return SPD===1?v:{...v,per:v.per/SPD,sp:SPD,target:v.type==='hold'?v.target:Math.round(v.target*SPD)} })} },
     onStep(s){ const mv=s.list[s.i]; if(mv&&!s.intro&&mv.type==='step') this.rep(s,mv) },
     onJump(s){ const mv=s.list[s.i]; if(mv&&!s.intro&&mv.type==='jump') this.rep(s,mv) },
     rep(s,mv){ s.score++; s.mreps++; toon.phase+=1.5; const r=splitRects().me;
@@ -1617,7 +1626,7 @@ function coachGame(k,o){
       if(mv.cue){ const half=wave(u)>.5?1:0; if(half!==s.cueS){ s.cueS=half; if(Array.isArray(mv.cue)) say(mv.cue[wave(u)<.5?0:1],{now:true}); else if(half===1&&mv.per>=2) say(mv.cue) } }
       if(s.sync<.3) s.low+=dt; else s.low=0; if(s.low>4&&!s.nudged){ s.nudged=true; say('Copy Coach Kiwi! You can do it!') }
       if(s.mt>=mv.secs){ s.done.push([mv.name,s.mreps,mv.target]); const r=splitRects().me; shout(s.mreps>=mv.target?'Well done!':'Good work!','#ffd23f',r[0]+r[2]/2,r[1]+r[3]*.35); burst(r[0]+r[2]/2,r[1]+r[3]*.4);
-        s.i++; s.mt=0; s.ct=0; s.intro=true; if(s.i<s.list.length){ s.rest=10; s.restN=11; say('Great job! Rest time. Breathe in, and breathe out.',{queue:true}) } } },
+        s.i++; s.mt=0; s.ct=0; s.intro=true; if(s.i<s.list.length){ s.rest=RT?5:10; s.restN=11; say('Great job! Rest time. Breathe in, and breathe out.',{queue:true}) } } },
     draw(s){ const R=splitRects(), mv=s.list[Math.min(s.i,s.list.length-1)], [x,y,w,h]=R.coach, u0=Math.min(w,h), seated=this.tag==='sit';
       // coach side
       g.save(); g.beginPath(); g.rect(x,y,w,h); g.clip();
@@ -1639,7 +1648,7 @@ function coachGame(k,o){
       // your side
       drawMe(R.me,seated);
       const [mx,my,mw,mh]=R.me, m0=Math.min(mw,mh);
-      if(s.rest>0&&phase==='play'){ g.fillStyle='#1d1450d0'; g.fillRect(mx,my,mw,mh); drawBreath(mx+mw/2,my+mh*.52,m0*.2,s.rest,mv.em+' '+mv.name) }
+      if(s.rest>0&&phase==='play'){ g.fillStyle='#1d1450d0'; g.fillRect(mx,my,mw,mh); drawBreath(mx+mw/2,my+mh*.52,m0*.2,s.rest,mv.em+' '+mv.name,RT?5:10) }
       else if(s.intro&&phase==='play'){ g.fillStyle='#2b1d6bcc'; g.fillRect(mx,my,mw,mh);
         text(s.i===0?'First up':'Next up',mx+mw/2,my+mh*.3,m0*.06,'#fff'); text(mv.em+' '+mv.name,mx+mw/2,my+mh*.43,m0*.1,'#ffd23f');
         text('Watch Coach Kiwi, then copy!',mx+mw/2,my+mh*.56,m0*.045,'#fff'); text(String(Math.max(1,Math.ceil(3-s.mt))),mx+mw/2,my+mh*.72,m0*.12,'#3ce0b4') }
@@ -1836,7 +1845,7 @@ function showDetail(k){
   $('dChips').innerHTML=chips.map(c=>`<span>${T(c)}</span>`).join('');
   $('dSteps').innerHTML=m.steps.map((t,i)=>`<li><b>${i+1}</b><span>${T(t)}</span></li>`).join('');
   $('dWatch').textContent=T(VIDS[k]?'🎬 Watch how to play':'🎬 New here? Watch how it works');
-  speedUI(); $('home').style.display='none'; $('detail').style.display='block'; $('detail').scrollTop=0;
+  speedUI(); $('dHow').style.display=''; $('dPlan').style.display='none'; $('home').style.display='none'; $('detail').style.display='block'; $('detail').scrollTop=0;
 }
 function speedUI(){ $('dSpeed').style.display=GAMES[dKey].speed?'':'none'; const now=speedOf(dKey)[0], box=$('dSpeed').querySelector('.speeds');
   box.innerHTML=SPEEDS.map(([k,n,e])=>`<button data-v="${k}" aria-pressed="${k===now}"><span>${e}</span>${T(n)}</button>`).join('');
@@ -1847,10 +1856,35 @@ $('dWatch').onclick=openVid; $('vidX').onclick=closeVid; $('vidPlay').onclick=()
 $('vidM').onclick=e=>{ if(e.target===$('vidM')) closeVid() }; addEventListener('keydown',e=>{ if(e.code==='Escape'&&$('vidM').style.display==='grid') closeVid() });
 $('dBack').onclick=()=>{ $('detail').style.display='none'; $('home').style.display='block'; renderHome() };
 async function camKnown(){ if(sessionStorage.getItem('moveArcade.camOk')) return true; try{ return (await navigator.permissions.query({name:'camera'})).state==='granted' }catch{ return false } }
-$('dPlay').onclick=async()=>{ unlockAudio(); if(!navigator.mediaDevices?.getUserMedia){ useCam=false; return play(dKey) } if(await camKnown()){ useCam=true; play(dKey) } else $('camAsk').style.display='grid' };
-$('dNoCam').onclick=()=>{ unlockAudio(); useCam=false; play(dKey) };
-$('camGo').onclick=()=>{ unlockAudio(); $('camAsk').style.display='none'; useCam=true; play(dKey) };
+$('dPlay').onclick=async()=>{ unlockAudio(); if(!navigator.mediaDevices?.getUserMedia){ useCam=false; return go(dKey) } if(await camKnown()){ useCam=true; go(dKey) } else $('camAsk').style.display='grid' };
+$('dNoCam').onclick=()=>{ unlockAudio(); useCam=false; go(dKey) };
+$('camGo').onclick=()=>{ unlockAudio(); $('camAsk').style.display='none'; useCam=true; go(dKey) };
 $('camBack').onclick=()=>{ $('camAsk').style.display='none' };
+
+/* ---------- routines: a few games in a row, with a short rest in between ---------- */
+// g: the game. secs: a shorter round. moves: only these moves of a coach game. name: shown in place of the game's name.
+const ROUTINES={
+  desk:{mins:2,em:'🪑',col:'#59c3ff',name:'Chair Stretch',blurb:'Neck, shoulders and arms, sitting down',sit:true,steps:[{g:'coachDesk',moves:['tilt','shrug','side']},{g:'kite',secs:30}]},
+  express:{mins:5,em:'⚡',col:'#ff9a3d',name:'Zoom Zoom',blurb:'Squats, skips and quick feet',steps:[{g:'coachWarm',name:'Warm-up',moves:['march','side']},{g:'rocket',secs:45},{g:'rope',secs:35},{g:'coachPower',name:'Jumping jacks',em:'⭐',moves:['jacks']},{g:'ninja',secs:40},{g:'coachWarm',name:'Cool-down',em:'😌',moves:['reach','side']}]},
+  full:{mins:10,em:'🏆',col:'#3ce0b4',name:'Big Adventure',blurb:'Warm-up, jumps, dance and a cool-down',steps:[{g:'coachWarm',name:'Warm-up',moves:['march','reach','side','squat']},{g:'rocket',secs:60},{g:'bunny',secs:40},{g:'posep',secs:40},{g:'dance'},{g:'rope',secs:45},{g:'coachPower',moves:['jacks','star','squat']},{g:'coachWarm',name:'Cool-down',em:'😌',moves:['reach','plane','side']}]}
+};
+let RT=null;   // the routine being played: {id,r,i,step,secs,reps}
+const stepName=st=>(st.em||GAMES[st.g].em)+' '+T(st.name||GAMES[st.g].name);
+const stepSecs=st=>st.secs||(st.moves?st.moves.reduce((a,m)=>a+MOVES[m].secs+3.5,0)+(st.moves.length-1)*5:75);
+function startRoutine(id){ const r=ROUTINES[id]; if(!me()) return openWho(); gcEvent('routine-'+id,'Routine: '+r.name); RT={id,r,i:0,step:r.steps[0],secs:0,reps:0}; play(RT.step.g,RT.step) }
+function nextStep(){ RT.i++; RT.step=RT.r.steps[RT.i]; const was=relaxed; play(RT.step.g,RT.step); relaxed=was }
+function showRoutine(id){ if(!me()) return openWho(); const r=ROUTINES[id]; dKey='routine:'+id;
+  $('dHero').style.setProperty('--c',r.col); $('dHero').innerHTML=`<span class="tag">${T('Routine')}</span><span class="big">${r.em}</span>`;
+  $('dName').textContent=T(r.name); $('dGoal').textContent=T(r.blurb); $('dWatch').textContent=T('🎬 New here? Watch how it works');
+  $('dChips').innerHTML=['⏱ About '+r.mins+' min',r.sit?'🪑 Play sitting down':'🧍 Play standing up','😌 Short rests in between'].map(c=>`<span>${T(c)}</span>`).join('');
+  $('dSteps').innerHTML=r.steps.map((st,i)=>`<li><b>${i+1}</b><span>${stepName(st)} <span class="note">· ${fmt(Math.round(stepSecs(st)/5)*5)}</span></span></li>`).join('');
+  $('dSpeed').style.display='none'; $('dHow').style.display='none'; $('dPlan').style.display=''; $('home').style.display='none'; $('detail').style.display='block'; $('detail').scrollTop=0 }
+function routineDone(log){ const r=RT.r, id=RT.id; gcEvent('routine-done-'+id,'Finished routine: '+r.name); RT.over=true; stopCamera();
+  if(MD.adult) $('resStars').innerHTML=dayRing(minsOf(todayOf(log))); else $('resStars').textContent='🏅';
+  $('resTitle').textContent=T('Routine complete!'); $('resNote').textContent=r.em+' '+T(r.name);
+  $('resStats').innerHTML=[['Active time',fmt(RT.secs)],['Reps',RT.reps],['Games',r.steps.length]].map(([l,v])=>`<div><b>${v}</b><span>${T(l)}</span></div>`).join('');
+  $('result').style.display='grid'; sfx('win'); say('Routine complete! You did it all. Now drink some water.',{now:true}) }
+const go=k=>k.startsWith('routine:')?startRoutine(k.slice(8)):play(k);
 
 /* ---------- home ---------- */
 const dayKey=d=>{ const x=new Date(d); return x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate() };
@@ -1863,6 +1897,8 @@ function renderHome(){
   const p=me(), best=bestOf(), all=Object.entries(GAMES);
   $('meName').textContent=p?p.name:T('Add player'); $('meAv').outerHTML=initial(p).replace('<i','<i id="meAv"');
   $('hello').textContent=T(p?`Hi ${p.name}! Ready to move?`:'Hi! Ready to move?');
+  $('routs').innerHTML=Object.entries(ROUTINES).map(([id,r])=>`<button class="rout" data-r="${id}" style="--c:${r.col}"><span class="min">${r.mins}<small>${T('min')}</small></span><h4>${T(r.name)}</h4><small>${T(r.blurb)}</small><span class="chain" aria-hidden="true">${r.steps.map(st=>st.em||GAMES[st.g].em).join('')}</span></button>`).join('');
+  $('routs').querySelectorAll('button').forEach(b=>b.onclick=()=>showRoutine(b.dataset.r));
   $('tCoach').innerHTML=all.filter(([,G])=>G.coach).map(([k,G])=>tileHTML(k,G,best)).join('');
   $('tParty').innerHTML=all.filter(([,G])=>G.party).map(([k,G])=>tileHTML(k,G,best)).join('');
   $('tMove').innerHTML=all.filter(([,G])=>!G.coach&&!G.party&&G.tag!=='sit').map(([k,G])=>tileHTML(k,G,best)).join('');
@@ -1892,10 +1928,10 @@ function smallRoom(dt,wait){ if(relaxed||!camOn||game.tag!=='move'||!M.upper||M.
 let greeted=false, lastNum=-1, hintT=0;
 let game=null, key='', state=null, phase='', phaseT=0, prev=0, raf=0, hudCache='', relaxed=false, fitOK=0, lostT=0, backT=0, pauseWhy='';
 function gcEvent(path,title){ try{ window.goatcounter?.count?.({path,title,event:true}) }catch{} }
-function play(k){
-  if(!me()) return openWho();
+function play(k,step=null){
+  if(!me()) return openWho(); if(!step) RT=null;
   gcEvent('play-'+k,'Play: '+(GAMES[k]?.name||k));
-  key=k; game=GAMES[k]; SPD=speedOf(k)[3]; state=game.init(); state.sp=SPD; if(state.song!=null) BGM.song(state.song,state.bpm); if(game.secs) state.t=game.secs; if(game.lives) state.lives=game.lives;
+  key=k; game=GAMES[k]; SPD=speedOf(k)[3]; state=game.init(); state.sp=SPD; if(state.song!=null) BGM.song(state.song,state.bpm); if(game.secs) state.t=game.secs; if(game.lives) state.lives=game.lives; if(step){ if(step.secs) state.t=step.secs; state._rested=true }   // in a routine the rests come between the games
   M.reset(); M.jumpThr=game.jumpThr; M.neckBase=null; SH.length=0; FX.length=0; simX=null;
   M.near=game.tag==='move'; F.k=0; F.box=null; smallT=0; FAR.raw=1; setFar(1);
   Object.assign(toon,{hop:0,trip:0,phase:0,arms:'down',duck:0,tilt:0});
@@ -1904,7 +1940,8 @@ function play(k){
   hush(); greeted=false;
   ['home','detail','result','pauseM','leaveSheet'].forEach(i=>$(i).style.display='none'); $('play').style.display='block'; $('play').classList.toggle('split',!!game.split); fit();
   relaxed=false; lostT=0; prev=performance.now(); cancelAnimationFrame(raf); raf=requestAnimationFrame(loop);
-  if(useCam){ startCamera(); toFit() } else { stopCamera(); toCount() }
+  if(RT?.i){ greeted=true; state._pre=true; startRest(8,`Good work! Next: ${RT.step.name||game.name}! Breathe in, and breathe out.`) }   // next game of a routine: the camera is already on
+  else if(useCam){ startCamera(); toFit() } else { stopCamera(); toCount() }
 }
 function toCount(talk=true){ phase='count'; phaseT=3.99; lastNum=-1; $('play').classList.remove('fit'); M.reset(); if(!talk) return;
   if(!greeted){ greeted=true; say(`Hi ${me()?.name||'friend'}! Let's play ${game.name}. ${game.how}`,{now:true}) } else say(game.how,{now:true}) }
@@ -1932,19 +1969,20 @@ function loop(now){
     if(phaseT<=0){ phase='play'; big('') }
   } else if(phase==='rest'){
     restT-=dt; const n=Math.ceil(restT); if(n!==restLast){ restLast=n; if(n>0&&n<=3){ sfx('tick'); say(String(n),{now:true}) } }
-    if(restT<=0){ phase='play'; sfx('go'); say("Let's go!",{now:true}) }
+    if(restT<=0&&state._pre){ state._pre=false; toCount() }
+    else if(restT<=0){ phase='play'; sfx('go'); say("Let's go!",{now:true}) }
   } else if(phase==='paused'&&pauseWhy==='lost'){
     if(camOn&&ready){ backT+=dt; if(backT>1) resume() } else backT=0;
   } else if(phase==='play'){
     if(state.t!=null) state.t-=dt; state._dur=(state._dur||0)+dt;
     game.update(state,dt,now);
-    if(MD.adult&&game.secs&&state.t<=15&&!state._cued){ state._cued=true; say(`15 seconds left. ${MD.cue(key)}.`,{queue:true}) }
+    if(MD.adult&&game.secs&&state.t<=15&&state._dur>10&&!state._cued){ state._cued=true; say(`15 seconds left. ${MD.cue(key)}.`,{queue:true}) }
     if(game.secs>=45&&state.t!=null&&!state._rested&&state.t<=game.secs/2&&state.t>3){ state._rested=true; startRest(8,'Half time! Take a little rest. Breathe in, and breathe out.') }
     if(camOn&&!ready){ lostT+=dt; big('',sit?'Sit back a little so I can see you':'Step back so I can see all of you'); if(lostT>2.5) pause('lost') } else { lostT=0; if($('bigS').textContent&&!$('bigT').textContent) big('') }
     if((state.t!=null&&state.t<=0)||(state.lives!=null&&state.lives<=0)||game.done?.(state)){ game.fx(state); g.restore(); finish(); return }
   }
   game.fx(state); drawJuice(dt);
-  if(phase==='rest'){ g.fillStyle='#1d1450b0'; g.fillRect(0,0,W,H); drawBreath(W/2,H*.5,U*.22,restT,'',8) }
+  if(phase==='rest'){ g.fillStyle='#1d1450b0'; g.fillRect(0,0,W,H); drawBreath(W/2,H*.5,U*.22,restT,state._pre?(RT.step.em||game.em)+' '+(RT.step.name||game.name):'',8); if(state._pre) text(`Part ${RT.i+1} of ${RT.r.steps.length}`,W/2,H*.5-U*.39,U*.045,'#fff') }
   g.restore();
   const info=game.hud(state).filter(x=>x&&!String(x).startsWith('⏱')).map(x=>T(x)).join('  ·  '), tm=fmt(state.t!=null?state.t:(state._dur||0)), sc=String(state.score??0), hk=info+'|'+tm+'|'+sc;
   if(hk!==hudCache){ hudCache=hk; $('hudInfo').textContent=info; $('hTime').textContent=tm; $('score').textContent=sc }
@@ -2036,15 +2074,16 @@ $('pQuit').onclick=()=>{ $('leaveSheet').style.display='block' };
 $('leaveStay').onclick=()=>{ $('leaveSheet').style.display='none' };
 $('leaveGo').onclick=()=>endGame();
 document.addEventListener('visibilitychange',()=>{ if(document.hidden&&game) pause() });
-function endGame(){ hush(); cancelAnimationFrame(raf); stopCamera(); game=null; phase=''; $('play').classList.remove('fit'); ['play','result','veil','pauseM','leaveSheet','detail'].forEach(i=>$(i).style.display='none'); $('home').style.display='block'; renderHome() }
+function endGame(){ RT=null; hush(); cancelAnimationFrame(raf); stopCamera(); game=null; phase=''; $('play').classList.remove('fit'); ['play','result','veil','pauseM','leaveSheet','detail'].forEach(i=>$(i).style.display='none'); $('home').style.display='block'; renderHome() }
 // Grown-up results show today's active minutes in place of stars
 const dayRing=m=>`<svg viewBox="0 0 120 120" role="img" aria-label="${Math.floor(m)} / ${GOAL} min"><circle cx="60" cy="60" r="50"/><circle class="v" cx="60" cy="60" r="50" pathLength="100" stroke-dasharray="${Math.round(clamp(m/GOAL,0,1)*100)} 100"/><text x="60" y="64">${m<10?m.toFixed(1):Math.floor(m)}</text><text class="s" x="60" y="82">${T('of '+GOAL+' min')}</text></svg>`;
 function finish(){
   gcEvent('finish-'+key,'Finished: '+game.name);
-  phase='done'; big(''); stopCamera();
+  phase='done'; big(''); if(!RT) stopCamera();
   const score=Number(state.score)||0, best=bestOf(), bk=bestKey(key), isBest=best[bk]==null||score>best[bk], st=game.stars(state);
   if(isBest){ best[bk]=score; store.set('best.'+cur,best) }
   const log=logOf(); log.push({game:key,speed:speedOf(key)[0],score,secs:Math.round(state._dur||0),kcal:game.kcal(state),reps:game.reps(state),stars:st,date:new Date().toISOString()}); store.set('log.'+cur,log.slice(-1000));
+  if(RT){ const e=log.at(-1); RT.secs+=e.secs; RT.reps+=Object.values(e.reps).reduce((a,b)=>a+b,0); return RT.i<RT.r.steps.length-1?nextStep():routineDone(log) }
   if(MD.adult) $('resStars').innerHTML=dayRing(minsOf(todayOf(log))); else $('resStars').textContent='⭐'.repeat(st)+'☆'.repeat(3-st);
   const title=['','Good try!','Great job!','Super star!'][st]; $('resTitle').textContent=T(title);
   $('resNote').textContent=T(MD.adult?`${isBest?`New personal best, ${me().name}.`:`Your best: ${best[bk]}.`} ${fmt(state._dur||0)} of active time.`:(isBest?'New best, '+me().name+'! ':'Your best: '+best[bk]+'. ')+'About '+game.kcal(state)+' calories.');
@@ -2052,7 +2091,7 @@ function finish(){
   $('result').style.display='grid';
   sfx('win'); say(`${title} You got ${score} points! ${isBest?'That is your best ever!':''}`,{now:true});
 }
-$('again').onclick=()=>{ unlockAudio(); play(key) };
+$('again').onclick=()=>{ unlockAudio(); if(RT) startRoutine(RT.id); else play(key) };
 $('bSnd').onclick=()=>{ unlockAudio(); const on=!(AU.sfx||AU.voice||AU.music); setSnd('sfx',on); setSnd('voice',on); setSnd('music',on); if(on) sfx('click') }; $('toHome').onclick=endGame;
 
 
@@ -2080,7 +2119,7 @@ $('home').style.display='block'; renderHome(); if(!me()) openWho();
 L.onChange(()=>{ sndUI(); renderHome(); if($('who').style.display==='grid') openWho(); unlockAudio(); say('Hi! I am Coach Kiwi!',{now:true}) });
 fetch('https://fitmasti.goatcounter.com/counter/'+encodeURIComponent('/fitmasti/')+'.json').then(r=>r.ok?r.json():null).then(d=>{ const n=parseInt(String(d?.count||'0').replace(/\D/g,''))||0; if(n>=10){ const show=()=>{ $('visits').textContent=T('👀 '+n.toLocaleString('en-IN')+' visits so far. Thank you for playing!') }; show(); L.onChange(show); $('visits').style.display='block' } }).catch(()=>{});
 if(q.has('autoplay')) play(q.get('autoplay'));
-if(q.has('debug')) window.__dbg={GAMES,MD,T,setMode,M,CHK,setLm(l){ dbgLm=l },S:()=>state,P:()=>phase,L,say,text,BGM,AU,showDetail,play,startRest,pause,endGame,setSnd,openWho,cam:v=>{useCam=v},inv:(sx,sy)=>{const {s,ox,oy}=cover();return [(W-sx-ox)/(vw()*s),(sy-oy)/(vh()*s)]}};
+if(q.has('debug')) window.__dbg={ROUTINES,startRoutine,showRoutine,RT:()=>RT,GAMES,MD,T,setMode,M,CHK,setLm(l){ dbgLm=l },S:()=>state,P:()=>phase,L,say,text,BGM,AU,showDetail,play,startRest,pause,endGame,setSnd,openWho,cam:v=>{useCam=v},inv:(sx,sy)=>{const {s,ox,oy}=cover();return [(W-sx-ox)/(vw()*s),(sy-oy)/(vh()*s)]}};
 </script>
 <script data-goatcounter="https://fitmasti.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
