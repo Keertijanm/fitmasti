@@ -458,6 +458,7 @@ html:not([data-mode=adult]) #coachSw{display:none}
 
 <script src="modes.js"></script>
 <script src="coach.js"></script>
+<script src="trainer.js"></script>
 <script src="hinglish.js"></script>
 <script type="module">
 // English is written in this file; hinglish.js swaps in the Hinglish line when that mode is on
@@ -1559,7 +1560,10 @@ const MOVES={
   shrug:{name:'Shoulder shrugs',em:'🤷',type:'rep',secs:20,per:2,target:10,steps:['Arms relaxed','Shoulders to ears','Drop them down'],cue:'Up!',
     a:()=>!D.shrug(),b:()=>D.shrug(), anim:u=>({shrug:wave(u)})},
 };
-function coachFig(x,y,s,P={},seated=false){
+for(const k in MOVES) MOVES[k].id=k;
+function coachFig(x,y,s,P={},seated=false,ghost=false){   // ghost: only find the joints
+  if(MD.adult&&window.FMTrainer) return FMTrainer.draw(g,coachId(),x,y,s*.94,P,seated,{ghost,rope:(a,b,top,bot,th,k)=>drawRope(a,b,top,bot,th,'#e4574f',k*.022)});
+  if(ghost) g.globalAlpha=0;
   const {al=.2,ar=.2,eb=0,ls=0,c=0,kl=0,kr=0,jump=0,tilt=0,shrug=0,lean=0,rope=null,fa=null,hip=0}=P, wr=[], J=[];
   g.save(); g.lineCap='round'; g.lineJoin='round';
   const fy=y-jump*s, hipY=fy-s*.52*(1-c*.38), hx=x+lean*s*.5+hip*s, shY=hipY-s*.44+shrug*s*.02, shx=x+lean*s+hip*s*.35, sh=s*.17;
@@ -1663,7 +1667,7 @@ function coachGame(k,o){
       const far=isFar(), topPad=R.land?u0*.2:u0*(far?.4:.36), botPad=u0*.2, figH=h-topPad-botPad, cs=Math.min(figH*(seated?.78:.62),w*.5);
       const fy=y+topPad+figH*(seated?1.05:.98), cx=x+w/2;
       if(!seated){ g.fillStyle='#ffffff66'; g.beginPath(); g.ellipse(cx,fy+cs*.02,cs*.45,cs*.06,0,0,7); g.fill() }
-      const pose=s.rest>0?{al:.2+breathK()*1.4,ar:.2+breathK()*1.4,shrug:breathK()*.3}:mv.anim((s.ct/mv.per)%1);
+      const pose=s.rest>0?{al:.2+breathK()*1.4,ar:.2+breathK()*1.4,shrug:breathK()*.3,id:'rest'}:MD.adult&&window.FMTrainer?.MOVES[mv.id]?{id:mv.id,...FMTrainer.MOVES[mv.id]((s.ct/mv.per)%1)}:mv.anim((s.ct/mv.per)%1);
       if(seated){ coachFig(cx,fy+cs*.3,cs,pose,true); g.fillStyle='#b9784f'; g.beginPath(); g.roundRect(x+w*.12,fy-cs*.08,w*.76,cs*.14,cs*.04); g.fill(); g.fillStyle='#8a5a3c'; g.fillRect(x+w*.12,fy+cs*.06,w*.76,h) }
       else coachFig(cx,fy,cs,pose);
       text(mv.em+' '+mv.name,cx,y+(R.land?topPad*.62:topPad*.76),u0*.075,'#fff'); if(!far) text('Move '+Math.min(s.i+1,s.list.length)+' of '+s.list.length,cx,y+(R.land?topPad*.62:topPad*.76)+u0*.065,u0*.035,'#2b1d6b','#fff');
@@ -1797,7 +1801,7 @@ def('dance',{name:'Dance Party',em:'💃',col:'#c79bff',blurb:'Dance with Coach 
     const topPad=R.land?u0*.27:u0*(isFar()?.46:.4), botPad=u0*.13, figH=h-topPad-botPad, cs=Math.min(figH*.68,w*.5), fy=y+topPad+figH*.99, cx=x+w/2, ty=y+(R.land?u0*.16:u0*(isFar()?.34:.29));
     danceFloor(x,y,w,h,fy,b,hue);
     const P={...dPose(dKeyPose(s,n),dKeyPose(s,n+1),b-n),...D_LOOK};   // an invisible first pass finds the joints, so the glow can sit behind the coach
-    g.globalAlpha=0; const joints=coachFig(cx,fy,cs,P); g.globalAlpha=1; neon(joints,cs*.075,hue,b,{core:false}); coachFig(cx,fy,cs,P);
+    const joints=coachFig(cx,fy,cs,P,false,true); neon(joints,cs*.075,hue,b,{core:false}); coachFig(cx,fy,cs,P);
     text(mv.em+' '+mv.name,cx,ty,u0*.075,'#fff');
     for(let k=0;k<4;k++){ const on=((n%4)+4)%4===k; g.fillStyle=on?'#ffd23f':'#ffffff44'; g.beginPath(); g.arc(cx+(k-1.5)*u0*.05,ty+u0*.065,u0*(on?.016:.011),0,7); g.fill() }
     text(mv.tip,cx,y+h-botPad*.5,u0*.05,'#fff');
