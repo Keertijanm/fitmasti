@@ -210,6 +210,7 @@ const H={
 'Fun fitness games you play with your body!':'Fitness bhi, masti bhi! Body se khelo.',
 'Your body is the controller. Just you and your camera.':'Tumhari body hi controller hai. Bas tum aur tumhara camera.',
 'Jump, squat, dodge and dance: your camera sees your moves in real time and the game moves with you. Free exercise games for kids and quick home workouts for grown-ups.':'Koodo, baitho, bacho, naacho: camera tumhare moves turant dekhta hai aur game tumhare saath chalta hai. Bachon ke liye free exercise games, badon ke liye chhote home workouts.',
+'Exercise games for kids':'Bacchon ke exercise games','Workout games for adults':'Badon ke workout games','Desk stretches':'Desk stretches',
 '🧒 Kid mode':'🧒 Bachche','🧑 Grown-up mode':'🧑 Bade',
 '▶ Start playing':'▶ Khelna shuru karo',
 '🎬 Watch the FitMasti film &amp; meet the developer':'🎬 FitMasti ki film dekho aur developer se milo',
