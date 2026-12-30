@@ -163,7 +163,7 @@ footer{text-align:center;font-size:14px;color:#47625f;padding:28px 0 20px}footer
   <button class="btn soft" id="fpause">⏸ Pause</button>
   <button class="btn soft" id="freplay">↺ Replay</button>
   <button class="btn soft" id="fsound">🔊 Sound on</button>
-  <a class="btn soft" href="fitmasti-intro.mp4" download>⬇ Download MP4</a>
+  <a class="btn soft" href="fitmasti-intro.mp4?v=3" download>⬇ Download MP4</a>
  </div>
  </div>
 
@@ -383,8 +383,8 @@ const SC=[
    const p=eo(t/.9), cx=FW*.27, cy=FH*.5, r=150*p;
    g.save(); g.translate(cx,cy); g.fillStyle=COL.mint; g.shadowColor=COL.mint; g.shadowBlur=40; g.beginPath(); g.moveTo(0,-r); g.quadraticCurveTo(r*.9,-r*.8,r*.85,-r*.5); g.quadraticCurveTo(r*.8,r*.5,0,r); g.quadraticCurveTo(-r*.8,r*.5,-r*.85,-r*.5); g.quadraticCurveTo(-r*.9,-r*.8,0,-r); g.fill(); g.restore();
    emo('🔒',cx,cy,110*p);
-   [['For kids and grown-ups',.5],['No equipment needed',1],['Camera video stays on your device',1.5],['100% free for everyone',2]].forEach(([s,d],i)=>{ const a=eo((t-d)/.5), x=FW*.45+(1-a)*60;
-     txt('✓',x,FH*(.3+i*.13),44,COL.mint,{al:'left',a}); txt(s,x+52,FH*(.3+i*.13),34,'#fff',{al:'left',a}) });
+   [['Works on mobile, tablet and laptop',.4],['Install it like an app',.8],['No equipment needed',1.2],['Camera video stays on your device',1.6],['100% free for everyone',2]].forEach(([s,d],i)=>{ const a=eo((t-d)/.5), x=FW*.45+(1-a)*60;
+     txt('✓',x,FH*(.27+i*.115),44,COL.mint,{al:'left',a}); txt(s,x+52,FH*(.27+i*.115),34,'#fff',{al:'left',a}) });
  }],
  [30.6,35,(t)=>{ // end card
    bg('#5b2fa8','#2b1d6b','#0b0726'); bokeh(t,30,[COL.pop,COL.sun,COL.mint,COL.sky],21);
