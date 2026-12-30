@@ -1,7 +1,7 @@
 {
-  "name": "FitMasti – Fun Motion Games",
+  "name": "FitMasti – Fun Fitness Games",
   "short_name": "FitMasti",
-  "description": "Move. Play. Get fit! Fun camera games for kids and families.",
+  "description": "Fun fitness games you play with your body. Motion games for kids, home workouts for adults.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
