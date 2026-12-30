@@ -204,7 +204,8 @@ const NM={Hop:'हॉप',Zoom:'ज़ूम'}; // the friends you race
 /* page HTML (index.html and about.html) */
 const H={
 'ℹ️ About':'ℹ️ About',
-'<b>Add FitMasti to your home screen</b><small>One tap and you are playing!</small>':'<b>FitMasti ko home screen par lagao</b><small>Ek tap, aur khel shuru!</small>',
+'<b>Install FitMasti on your device</b><small>It works like an app. One tap and you are playing!</small>':'<b>FitMasti ko apne device par install karo</b><small>Bilkul app jaisa chalta hai. Ek tap, aur khel shuru!</small>',
+'📱💻 Works on mobile, tablet and laptop':'📱💻 Mobile, tablet aur laptop, sab par chalta hai',
 'Your body is the controller!':'Tumhari body hi controller hai!',
 'Fun fitness games you play with your body!':'Fitness bhi, masti bhi! Body se khelo.',
 'Your body is the controller. Just you and your camera.':'Tumhari body hi controller hai. Bas tum aur tumhara camera.',

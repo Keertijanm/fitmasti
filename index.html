@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-IN">
+<html lang="en-IN" data-mode="kid">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -80,7 +80,7 @@ button.soft{background:#ffffff1f;color:#fff}
 .langSel option{color:#2b1d6b;background:#fff}.langSel:focus-visible{outline:3px solid #fff}
 .box .lang{margin-bottom:10px}
 @media(max-width:620px){.top{flex-wrap:wrap}.top .logo{flex:1 0 auto}.top .lang{order:3}}
-.brand .film{margin:12px 0 0}.brand .film a{color:#fff;font-weight:800}
+.brand .dev{width:max-content;max-width:100%;margin:0 auto 12px;padding:6px 14px;border-radius:999px;background:#ffffff1c;font-size:15px}.brand .film{margin:12px 0 0}.brand .film a{color:#fff;font-weight:800}
 .foot{margin:26px 0 0;padding:18px;border-radius:24px;background:#1d1450;text-align:center}
 .foot p{margin:6px 0;font-size:15px}
 .foot a{color:var(--sun);font-weight:800}
@@ -309,6 +309,66 @@ html:not([data-mode=adult]) #coachSw{display:none}
 [data-mode=adult] #bigT{font-family:Manrope,sans-serif;text-shadow:0 2px 24px #000a}[data-mode=adult] #bigS{font-family:Manrope,sans-serif}
 #resStars svg{width:148px;height:148px}#resStars circle{fill:none;stroke:var(--soft);stroke-width:10}#resStars .v{stroke:var(--teal);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
 #resStars text{fill:var(--ink);text-anchor:middle;font:800 30px Manrope,sans-serif;letter-spacing:-.02em}#resStars .s{font:600 12px Manrope,sans-serif;letter-spacing:0}
+/* ---------- Kid mode home: a bright picture-book look (the pictures are drawn by kidart.js) ---------- */
+.kidOnly{display:none}
+html[data-mode=kid] .kidOnly{display:block}
+html[data-mode=kid] #home{background:radial-gradient(90% 420px at 100% 0,#ff5d8f66,transparent 70%),radial-gradient(80% 420px at 0 100%,#3ce0b440,transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' fill='none' stroke='%23fff' stroke-opacity='.07' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='38' cy='40' r='15'/%3E%3Cpath d='M140 22l6 13 14 2-10 10 2 14-12-7-13 7 3-14-10-10 14-2zM28 150q14-22 28 0t28 0M176 120v32M160 136h32M112 176l22 26M134 176l-22 26'/%3E%3C/svg%3E") 0 0/220px,var(--bg)}
+html[data-mode=kid] #home>.wrap{display:flex;flex-direction:column}
+html[data-mode=kid] #home>.wrap>*{flex:none}
+html[data-mode=kid] :is(.top,.brand){order:-2}html[data-mode=kid] #install{order:-1}
+html[data-mode=kid] .why{order:1;margin-top:26px}html[data-mode=kid] .seo{order:2}html[data-mode=kid] .foot{order:3}
+html[data-mode=kid] :is(.logo,.flogo){font-size:0;text-shadow:none}html[data-mode=kid] :is(.logo img,.flogo img){display:none}
+html[data-mode=kid] :is(.logo,.flogo)::before{content:"";width:150px;aspect-ratio:3660/970;background:url(logo.svg) center/contain no-repeat}
+html[data-mode=kid] .flogo::before{width:210px}
+html[data-mode=kid] .brand{padding:0;margin:12px 0 0;border:5px solid #fff;border-radius:34px;background:#4a2fb5;box-shadow:0 8px 0 #0004}
+html[data-mode=kid] .floaty{display:none}
+#scene{position:absolute;left:0;top:0;width:100%;height:290px}
+html[data-mode=kid] .brand h1{position:relative;height:290px;margin:0;font-size:0;text-shadow:none;background:url(logo.svg) center 12px/min(92%,340px) auto no-repeat}
+html[data-mode=kid] .brand h1 span{text-shadow:none}
+html[data-mode=kid] .pan{position:relative;display:flex;flex-direction:column;align-items:center;padding:16px 16px 18px;background:linear-gradient(#5a35c4,#3d249c)}
+html[data-mode=kid] .brand .tag{color:#ffd23f;font-size:clamp(25px,6.6vw,38px);margin:0 0 6px;max-width:20em;text-wrap:balance}
+html[data-mode=kid] .brand .sub{margin-bottom:14px}
+html[data-mode=kid] #goPlay{order:1;font:800 clamp(24px,6vw,30px)/1 "Baloo 2",sans-serif;min-height:68px;padding:12px clamp(20px,8vw,40px) 10px;white-space:nowrap;background:linear-gradient(#ffe45c,#ffc21a);border:4px solid #fff;box-shadow:0 7px 0 #d98a00;animation:pulse 2.2s ease-in-out infinite}
+html[data-mode=kid] #goPlay:active{translate:0 5px;box-shadow:0 2px 0 #d98a00}
+@keyframes pulse{50%{transform:scale(1.045)}}
+html[data-mode=kid] .brand .dev{order:2;margin:24px auto 0;padding:6px 12px}html[data-mode=kid] .brand .modes{order:2;margin:14px auto 12px}html[data-mode=kid] .brand .lead{order:3;margin-bottom:6px}html[data-mode=kid] .brand .film{order:4;margin:4px 0 0}
+html[data-mode=kid] #install{margin-top:18px;border-radius:24px;box-shadow:0 5px 0 #0003}
+html[data-mode=kid] .hero{grid-template-columns:auto 1fr auto;border:4px solid #fff;padding:12px 14px;box-shadow:0 6px 0 #0003;margin-top:18px}
+#hiPic{width:92px;height:92px;border-radius:50%;border:4px solid #fff}html[data-mode=kid] .hero p{margin-bottom:0}
+@media(max-width:520px){html[data-mode=kid] .hero h2{font-size:23px}html[data-mode=kid] .hero p{font-size:14px}#hiPic{width:72px;height:72px}html[data-mode=kid] #goalRing{width:72px;height:72px}}
+html[data-mode=kid] .sec{align-items:center;margin:30px 0 14px;scroll-margin-top:12px}
+html[data-mode=kid] .sec::before{content:attr(data-ic);display:grid;place-items:center;width:52px;height:52px;margin-right:4px;border-radius:18px;background:#fff;font-size:30px;line-height:1;rotate:-6deg;box-shadow:0 4px 0 #0003}
+html[data-mode=kid] .sec h3{font-size:clamp(27px,7vw,34px)}html[data-mode=kid] .sec span{font-size:16px;opacity:.9}
+@media(max-width:520px){html[data-mode=kid] .sec{display:grid;grid-template-columns:auto 1fr;gap:0 10px}html[data-mode=kid] .sec::before{grid-row:span 2}html[data-mode=kid] .weekSec h3{grid-row:span 2}}
+html[data-mode=kid] .tile.pic{padding:0;gap:0;border:4px solid #fff;border-radius:28px;justify-content:flex-start;background:var(--c);box-shadow:0 7px 0 #0004;transition:transform .15s}
+.pic .art,.rout .art{position:relative;display:block;width:100%;overflow:hidden}.pic .art{aspect-ratio:4/3}.pic .art canvas,.rout .art canvas{display:block;width:100%;height:100%}
+.pic .txt{position:relative;display:block;flex:1;padding:12px 12px 13px}
+html[data-mode=kid] .pic h4{font-size:clamp(20px,5.4vw,25px);line-height:1}html[data-mode=kid] .pic small{display:block;margin-top:4px;font-size:14px;line-height:1.25;opacity:1}
+html[data-mode=kid] .pic .em{right:auto;left:8px;top:8px;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#fff;font-size:24px;line-height:1;filter:none;box-shadow:0 3px 0 #0003}
+html[data-mode=kid] .pic .best{left:auto;right:8px;top:8px;background:#fff}
+.pic .pl{position:absolute;right:8px;top:-34px;width:46px;height:46px;border-radius:50%;background:#ff3f7d;border:4px solid #fff;box-shadow:0 3px 0 #0003}
+.pic .pl::after{content:"";position:absolute;left:14px;top:10px;border:9px solid transparent;border-left:14px solid #fff;border-right:0}
+@media(hover:hover){html[data-mode=kid] :is(.tile.pic,.rout):hover{transform:translateY(-5px) rotate(-.8deg)}}
+html[data-mode=kid] .rout{position:relative;border:4px solid #fff;padding:0;gap:0 12px;overflow:hidden;border-radius:28px;box-shadow:0 7px 0 #0004;grid-template-columns:44% 1fr;align-content:center;transition:transform .15s}
+html[data-mode=kid] .rout .art{grid-row:span 3;height:100%;min-height:142px}html[data-mode=kid] .rout .art canvas{position:absolute;inset:0}
+html[data-mode=kid] .rout .min{position:absolute;left:8px;top:8px;width:56px;height:56px;font-size:26px;box-shadow:0 3px 0 #0003}
+html[data-mode=kid] .rout h4{font-size:25px;align-self:end;padding:10px 10px 0 0}html[data-mode=kid] .rout>small{font-size:14.5px;opacity:1;padding-right:10px;line-height:1.3}html[data-mode=kid] .rout .chain{align-self:start;padding:4px 10px 10px 0}
+html[data-mode=kid] #tapNote{font-size:16px;opacity:.95;margin:18px 0 -8px!important}
+html[data-mode=kid] .why div{background:#fff;color:#2b1d6b;border-radius:24px}html[data-mode=kid] .why p{opacity:1;font-size:14px}html[data-mode=kid] .why h4{font-size:19px}html[data-mode=kid] .why b{font-size:36px}
+html[data-mode=kid] .stats div{color:#2b1d6b;border-radius:22px;background:#ffd23f}html[data-mode=kid] .stats div:nth-child(2){background:#3ce0b4}html[data-mode=kid] .stats div:nth-child(3){background:#ff9ac0}html[data-mode=kid] .stats div:nth-child(4){background:#7fd2ff}
+html[data-mode=kid] .stats b{color:inherit;font-size:30px}html[data-mode=kid] .stats span{font-size:13px;opacity:1}html[data-mode=kid] .stats div::before{content:"🎮";font-size:26px;line-height:1.2}html[data-mode=kid] .stats div:nth-child(2)::before{content:"⏱️"}html[data-mode=kid] .stats div:nth-child(3)::before{content:"🦘"}html[data-mode=kid] .stats div:nth-child(4)::before{content:"💪"}
+@media(min-width:700px){
+ #scene{height:370px}html[data-mode=kid] .brand h1{height:370px;background-size:470px auto;background-position:center 14px}
+ html[data-mode=kid] .tiles{gap:18px}html[data-mode=kid] #tParty{grid-template-columns:repeat(2,minmax(0,1fr))}html[data-mode=kid] :is(#tMove,#tSit){grid-template-columns:repeat(3,minmax(0,1fr))}
+ html[data-mode=kid] .routs{gap:18px}html[data-mode=kid] .rout{display:flex;flex-direction:column;align-items:stretch}html[data-mode=kid] .rout .art{flex:none;height:auto;min-height:0;aspect-ratio:3/2}html[data-mode=kid] .rout h4{align-self:auto;padding:12px 14px 2px}html[data-mode=kid] .rout>small{padding:0 14px}html[data-mode=kid] .rout .chain{padding:4px 14px 12px;font-size:21px}
+ #tParty .art{aspect-ratio:3/2}html[data-mode=kid] .pic small{font-size:15px}html[data-mode=kid] .pic h4{font-size:24px}html[data-mode=kid] :is(#tMove,#tSit,#tParty) h4{font-size:27px}
+}
+@media(max-width:699px){
+ html[data-mode=kid] .pic .em{width:34px;height:34px;left:6px;top:6px;font-size:19px}.pic .pl{width:40px;height:40px;top:-28px}.pic .pl::after{left:12px;top:8px;border-width:8px;border-left-width:12px}
+ html[data-mode=kid] .rout .min{top:auto;bottom:6px;left:6px;width:50px;height:50px;font-size:23px}html[data-mode=kid] .rout .min small{font-size:12px}
+ html[data-mode=kid] .tile.pic:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row}.pic:last-child:nth-child(odd) .art{width:50%;flex:none}.pic:last-child:nth-child(odd) .txt{display:flex;flex-direction:column;justify-content:center;padding-left:16px}.pic:last-child:nth-child(odd) .pl{top:auto;bottom:10px;right:10px}
+}
+@media(prefers-reduced-motion:reduce){html[data-mode=kid] #goPlay{animation:none}}
 </style>
 </head>
 <body>
@@ -316,19 +376,24 @@ html:not([data-mode=adult]) #coachSw{display:none}
 <section id="home" class="screen">
  <div class="wrap">
   <div class="top"><div class="logo fun"><img src="icons/icon-192.png" alt="">FitMasti</div><label class="lang">🌐<select class="langSel" aria-label="Language"><option value="en">English</option><option value="hinglish">Hinglish</option></select></label><a class="aboutLink" href="about.html">ℹ️ About</a><button id="meChip"><i id="meAv">?</i><span id="meName">Player</span></button></div>
-  <button id="install"><img src="icons/icon-192.png" alt=""><span><b>Add FitMasti to your home screen</b><small>One tap and you are playing!</small></span></button>
+  <button id="install"><img src="icons/icon-192.png" alt=""><span><b>Install FitMasti on your device</b><small>It works like an app. One tap and you are playing!</small></span></button>
   <header class="brand">
+   <canvas class="kidOnly" id="scene" data-art="hero" aria-hidden="true"></canvas>
    <div class="floaty" aria-hidden="true"><span>🤸</span><span>🐰</span><span>⭐</span><span>🪢</span><span>🦸</span></div>
    <h1>Fit<span>Masti</span></h1>
+   <div class="pan">
    <p class="tag">Fun fitness games you play with your body!</p>
    <h2 class="sub">Your body is the controller. Just you and your camera.</h2>
+   <p class="dev">📱💻 Works on mobile, tablet and laptop</p>
    <p class="lead">Jump, squat, dodge and dance: your camera sees your moves in real time and the game moves with you. Free exercise games for kids and quick home workouts for grown-ups.</p>
    <div class="modes" id="modeSw" role="group" aria-label="Choose a mode"><button type="button" data-mode="kid">🧒 Kid mode</button><button type="button" data-mode="adult">🧑 Grown-up mode</button></div>
    <div class="modes" id="coachSw" role="group" aria-label="Choose your coach"><button type="button" data-coach="vyomika"><canvas width="132" height="132" aria-hidden="true"></canvas><span>Coach Vyomika</span></button><button type="button" data-coach="neil"><canvas width="132" height="132" aria-hidden="true"></canvas><span>Coach Neil</span></button></div>
    <button id="goPlay">▶ Start playing</button>
    <p class="film"><a href="about.html">🎬 Watch the FitMasti film &amp; meet the developer</a></p>
+   </div>
   </header>
   <div class="hero" id="me">
+   <canvas class="kidOnly" id="hiPic" data-art="hi" aria-hidden="true"></canvas>
    <div><h2 id="hello">Hi! Ready to move?</h2><p id="heroSub">Pick a game. Your camera sees you move!</p></div>
    <canvas id="goalRing" width="184" height="184" aria-label="Today's active minutes"></canvas>
   </div>
@@ -337,21 +402,21 @@ html:not([data-mode=adult]) #coachSw{display:none}
    <div><b>💪</b><h4>Fit with masti</h4><p>Short, silly games that work your heart, legs and arms.</p></div>
    <div><b>🔒</b><h4>Safe and private</h4><p>Camera video stays on your device. It is never recorded or sent.</p></div>
   </div>
-  <div class="sec" id="games"><h3>Play a routine</h3><span>a few games in a row, the coach leads the way</span></div>
+  <div class="sec" id="games" data-ic="🏆"><h3>Play a routine</h3><span>a few games in a row, the coach leads the way</span></div>
   <div class="routs" id="routs"></div>
   <p class="note" id="tapNote" style="margin-top:22px">Tap a game to see how to play.</p>
-  <div class="sec" id="coachSec"><h3>Follow the coach</h3><span>copy the moves, side by side</span></div>
+  <div class="sec" id="coachSec" data-ic="🧢"><h3>Follow the coach</h3><span>copy the moves, side by side</span></div>
   <div class="tiles" id="tCoach"></div>
-  <div class="sec"><h3>Party games</h3><span>quick, silly and super fun</span></div>
+  <div class="sec" data-ic="🎉"><h3>Party games</h3><span>quick, silly and super fun</span></div>
   <div class="tiles" id="tParty"></div>
-  <div class="sec"><h3>Get up &amp; play</h3><span>stand where the camera sees you</span></div>
+  <div class="sec" data-ic="🤸"><h3>Get up &amp; play</h3><span>stand where the camera sees you</span></div>
   <div class="tiles" id="tMove"></div>
-  <div class="sec"><h3>Sit &amp; play</h3><span>at your desk or on the sofa</span></div>
+  <div class="sec" data-ic="🛋️"><h3>Sit &amp; play</h3><span>at your desk or on the sofa</span></div>
   <div class="tiles" id="tSit"></div>
-  <div class="sec"><h3 id="weekTitle">My week</h3></div>
+  <div class="sec weekSec" data-ic="📅"><h3 id="weekTitle">My week</h3></div>
   <div class="stats" id="stats"></div>
   <div class="week" id="week"></div>
-  <details><summary>My last games</summary><div class="hist" id="hist"></div></details>
+  <details class="last"><summary>My last games</summary><div class="hist" id="hist"></div></details>
   <section class="seo" aria-labelledby="seoH">
    <h2 id="seoH">Motion games that make fitness fun, for kids and grown-ups</h2>
    <p>FitMasti turns any phone, tablet or laptop into a <b>motion game console</b>. Using <b>real-time body tracking</b> through the camera, kids skip a virtual rope, copy a coach, strike superhero poses and play <b>Rock Paper Scissors with real hand signs</b>. It is free and needs no equipment. Looking for <b>exercise games for kids at home</b>, <b>workout games for adults</b>, a <b>home workout with no equipment</b> or <b>PE games for school</b>? You are in the right place!</p>
@@ -463,6 +528,7 @@ html:not([data-mode=adult]) #coachSw{display:none}
 <script src="coach.js"></script>
 <script src="trainer.js"></script>
 <script src="music.js"></script>
+<script src="kidart.js"></script>
 <script src="hinglish.js"></script>
 <script type="module">
 // English is written in this file; hinglish.js swaps in the Hinglish line when that mode is on
@@ -1944,8 +2010,10 @@ function routineDone(log){ const r=RT.r, id=RT.id; gcEvent('routine-done-'+id,'F
 const go=k=>k.startsWith('routine:')?startRoutine(k.slice(8)):play(k);
 
 /* ---------- home ---------- */
+const KA=window.FMKidArt;   // the Kid mode pictures, see kidart.js
 const dayKey=d=>{ const x=new Date(d); return x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate() };
-function tileHTML(k,G,best){ const b=best[bestKey(k)]; return `<button class="tile" data-g="${k}" style="--c:${G.col}"><span class="em">${G.em}</span>${b!=null?`<span class="best">${T('Best '+b)}</span>`:''}${MD.adult?`<span class="bt">${T(MD.tag(k)).replace('&','&amp;')}</span>`:''}<h4>${T(G.name)}</h4><small>${T(G.blurb)}</small></button>` }
+function tileHTML(k,G,best,sit){ const b=best[bestKey(k)]; if(!MD.adult&&KA?.has(k)) return `<button class="tile pic" data-g="${k}" style="--c:${G.col}"><span class="art"><canvas data-art="${k}"${sit?' data-sit="1"':''} aria-hidden="true"></canvas><span class="em" aria-hidden="true">${G.em}</span>${b!=null?`<span class="best">⭐ ${T('Best '+b)}</span>`:''}</span><span class="txt"><span class="pl" aria-hidden="true"></span><h4>${T(G.name)}</h4><small>${T(G.blurb)}</small></span></button>`;
+  return `<button class="tile" data-g="${k}" style="--c:${G.col}"><span class="em">${G.em}</span>${b!=null?`<span class="best">${T('Best '+b)}</span>`:''}${MD.adult?`<span class="bt">${T(MD.tag(k)).replace('&','&amp;')}</span>`:''}<h4>${T(G.name)}</h4><small>${T(G.blurb)}</small></button>` }
 // Grown-up mode: a big card for each coach workout. The chosen coach shows one of its moves.
 const THUMB={coachWarm:'march',coachPower:'squat',coachDesk:'side'};
 function coachCard(k,G,best){ const b=best[bestKey(k)]; return `<button class="tile main" data-g="${k}" style="--c:${G.col}"><canvas width="240" height="240" data-m="${k}" aria-hidden="true"></canvas><span class="txt"><span class="bt">${T(MD.tag(k)).replace('&','&amp;')}</span><h4>${T(G.name)}</h4><small>${moveNames(G.moves)}</small><span class="go">${T('▶ START')} · ${T(META[k].len)}</span></span>${b!=null?`<span class="best">${T('Best '+b)}</span>`:''}</button>` }
@@ -1962,13 +2030,13 @@ function renderHome(){
   const p=me(), best=bestOf(), all=Object.entries(GAMES);
   $('meName').textContent=p?p.name:T('Add player'); $('meAv').outerHTML=initial(p).replace('<i','<i id="meAv"');
   $('hello').textContent=T(p?`Hi ${p.name}! Ready to move?`:'Hi! Ready to move?');
-  $('routs').innerHTML=Object.keys(ROUTINES).map(id=>[id,routine(id)]).map(([id,r])=>`<button class="rout" data-r="${id}" style="--c:${r.col}"><span class="min">${r.mins}<small>${T('min')}</small></span><h4>${T(r.name)}</h4><small>${T(r.blurb)}</small><span class="chain" aria-hidden="true">${r.steps.map(st=>st.em||GAMES[st.g].em).join('')}</span></button>`).join('');
+  $('routs').innerHTML=Object.keys(ROUTINES).map(id=>[id,routine(id)]).map(([id,r])=>`<button class="rout" data-r="${id}" style="--c:${r.col}">${MD.adult||!KA?'':`<span class="art"><canvas data-art="r-${id}" aria-hidden="true"></canvas></span>`}<span class="min">${r.mins}<small>${T('min')}</small></span><h4>${T(r.name)}</h4><small>${T(r.blurb)}</small><span class="chain" aria-hidden="true">${r.steps.map(st=>st.em||GAMES[st.g].em).join('')}</span></button>`).join('');
   $('routs').querySelectorAll('button').forEach(b=>b.onclick=()=>showRoutine(b.dataset.r));
   $('tCoach').innerHTML=all.filter(([,G])=>G.coach).sort(([,a],[,b])=>MD.adult?!!b.moves-!!a.moves:0).map(([k,G])=>MD.adult&&G.moves?coachCard(k,G,best):tileHTML(k,G,best)).join('');
   $(MD.adult?'games':'tapNote')[MD.adult?'before':'after']($('coachSec'),$('tCoach')); thumbs();   // Grown-up mode: the coach workouts come first
   $('tParty').innerHTML=all.filter(([,G])=>G.party).map(([k,G])=>tileHTML(k,G,best)).join('');
   $('tMove').innerHTML=all.filter(([,G])=>!G.coach&&!G.party&&G.tag!=='sit').map(([k,G])=>tileHTML(k,G,best)).join('');
-  $('tSit').innerHTML=all.filter(([,G])=>!G.coach&&!G.party&&G.tag!=='move').map(([k,G])=>tileHTML(k,G,best)).join('');
+  $('tSit').innerHTML=all.filter(([,G])=>!G.coach&&!G.party&&G.tag!=='move').map(([k,G])=>tileHTML(k,G,best,true)).join('');
   document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>showDetail(b.dataset.g));
   const log=p?logOf():[], mins=minsOf(todayOf(log)), streak=streakOf(log);
   $('heroSub').textContent=T(streak>1?`🔥 ${streak} days in a row! Keep it going.`:'Pick a game. Your camera sees you move!');
@@ -1983,6 +2051,7 @@ function renderHome(){
   const top=Math.max(1,...week.map(w=>w.m));
   $('week').innerHTML=week.map(w=>`<div><span>${w.m||''}</span><i style="height:${w.m/top*70}%"></i><span>${w.l}</span></div>`).join('');
   $('hist').innerHTML=log.length?log.slice(-12).reverse().map(e=>{ const G=GAMES[e.game]; return `<div><span>${G?G.em+' '+T(G.name):T('Game')}</span><span>${Number(e.score)||0} · ${new Date(e.date).toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span></div>` }).join(''):`<div>${T('No games yet. Pick one above!')}</div>`;
+  KA?.start($('home'),()=>!MD.adult&&$('home').style.display!=='none');
 }
 
 /* ---------- play loop ---------- */
