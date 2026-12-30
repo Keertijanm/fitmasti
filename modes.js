@@ -180,7 +180,8 @@ const pal=(n,t)=>n==='friend'?t(n):n;
 
 /* page HTML of index.html: 'Kid block': ['Grown-up block, or '' to keep it', 'Hinglish'] */
 const PAGE={
-'<b>Add FitMasti to your home screen</b><small>One tap and you are playing!</small>':['<b>Add FitMasti to your home screen</b><small>One tap to your next break.</small>','<b>FitMasti ko home screen par lagao</b><small>Agla break bas ek tap door.</small>'],
+'<b>Install FitMasti on your device</b><small>It works like an app. One tap and you are playing!</small>':['<b>Install FitMasti on your device</b><small>It works like an app. One tap to your next break.</small>','<b>FitMasti ko apne device par install karein</b><small>Bilkul app jaisa chalta hai. Agla break bas ek tap door.</small>'],
+'📱💻 Works on mobile, tablet and laptop':['','📱💻 Mobile, tablet aur laptop, sab par chalta hai'],
 'Your body is the controller!':['Your body is the controller.','Aapki body hi controller hai.'],
 'Fun fitness games you play with your body!':['Fun fitness games you play with your body.','Fitness bhi, masti bhi. Body se kheliye.'],
 'Your body is the controller. Just you and your camera.':['Home workouts with no equipment. Just you and your camera.','Bina equipment ka home workout. Bas aap aur aapka camera.'],
