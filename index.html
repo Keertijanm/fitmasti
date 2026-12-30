@@ -72,6 +72,7 @@ button.soft{background:#ffffff1f;color:#fff}
 .seo .aud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}.seo .aud div{background:var(--bg2);border-radius:18px;padding:12px}
 .seo .aud h3{font-size:18px;margin:0 0 4px}.seo .aud p{margin:0;font-size:14px;opacity:.85}
 @media(max-width:520px){.seo .aud{grid-template-columns:1fr}}
+.seo .find{display:flex;flex-wrap:wrap;gap:4px 20px}.seo .find a{color:inherit;font-weight:800;padding:8px 0}
 .seo .hi{background:#ffffff14;border-radius:16px;padding:10px 14px;font-size:15px}
 .faq details{background:var(--bg2);border-radius:16px;padding:10px 14px;margin:0 0 8px}.faq summary{cursor:pointer;font-weight:800}.faq p{margin:8px 0 0;font-size:14px;opacity:.88}
 .aboutLink{color:#fff;text-decoration:none;background:#ffffff1f;border-radius:999px;padding:8px 14px;font-weight:800;white-space:nowrap}
@@ -427,6 +428,7 @@ html[data-mode=kid] .stats b{color:inherit;font-size:30px}html[data-mode=kid] .s
     <div><h3>💪 For grown-ups</h3><p>Fun <b>workout games for adults</b>: home workouts, dance and desk stretches. Start with just a few minutes.</p></div>
    </div>
    <p class="hi" lang="hi">बच्चों के लिए मज़ेदार एक्सरसाइज़ गेम: मोबाइल कैमरे से खेलो, खेल-खेल में एक्सरसाइज़! बड़ों के लिए होम वर्कआउट: घर पर, बिना जिम के। <span lang="hi-Latn">Bacchon ki exercise khel khel mein, aur badon ke liye ghar par workout. Bilkul free.</span></p>
+   <p class="find"><a href="exercise-games-for-kids.html">Exercise games for kids</a><a href="workout-games-for-adults.html">Workout games for adults</a><a href="desk-stretches.html">Desk stretches</a></p>
    <h2>Questions parents and teachers ask</h2>
    <div class="faq"><details><summary>What is FitMasti?</summary><p>FitMasti (some people write it as Fit Masti) is a free website of fun fitness games: exercise games for kids and home workouts for grown-ups. It uses your phone, tablet or laptop camera to track your body movements in real time, so you play by jumping, squatting, dancing and posing instead of pressing buttons.</p></details><details><summary>How does the real-time motion tracking work?</summary><p>When a game starts, FitMasti turns on your camera and an on-device AI model finds your head, arms and legs many times a second. The game reacts to your moves instantly. The video is processed only on your device and is never recorded or uploaded.</p></details><details><summary>What do I need to play?</summary><p>A phone, tablet or laptop with a camera, and a little space to move. You do not need any equipment. You can also add FitMasti to your home screen to open it in one tap.</p></details><details><summary>Which age is FitMasti for?</summary><p>Children in classes 2 to 8 (about 7 to 14 years old) and grown-ups. Each player picks Kid mode or Grown-up mode: the games are the same, and the look, words and coach voice change to suit. There are standing games, sit-and-play desk stretches and follow-the-coach workouts.</p></details><details><summary>Can schools and teachers use FitMasti in PE class?</summary><p>Yes. Teachers can put FitMasti on a classroom screen or laptop for PE periods, brain breaks and rainy-day indoor activity. It is free, needs no sign-up and keeps the camera video private.</p></details><details><summary>FitMasti bachon ke liye kaise madad karta hai?</summary><p>FitMasti bachon ke liye exercise ko khel bana deta hai. Mobile ya laptop camera se bachche ghar par hi kood kar, naach kar aur pose bana kar khelte hain, aur fit rehte hain. Yeh bilkul free hai.</p></details><details><summary>Is my child's camera video safe?</summary><p>Yes. The camera turns on only inside a game, and the video stays on the device: it is never recorded or sent anywhere. No account or personal details are needed. We only count visits and plays, without names.</p></details></div>
   </section>
@@ -1475,7 +1477,7 @@ function openWho(){
 }
 const closeWho=()=>{ $('who').style.display='none' };
 $('newForm').onsubmit=e=>{ e.preventDefault(); const n=$('newName').value.trim().slice(0,12); if(!n) return;
-  players.push({id:'p'+Date.now().toString(36),name:n,color:COLORS[players.length%COLORS.length],mode:newM,created:new Date().toISOString()}); cur=players.at(-1).id; savePlayers(); $('newName').value=''; closeWho(); renderHome() };
+  players.push({id:'p'+Date.now().toString(36),name:n,color:COLORS[players.length%COLORS.length],mode:newM,created:new Date().toISOString()}); cur=players.at(-1).id; savePlayers(); $('newName').value=''; closeWho(); renderHome(); openLink() };
 $('whoClose').onclick=closeWho; $('meChip').onclick=openWho;
 $('whoDel').onclick=()=>{ const b=$('whoDel'), p=me(); if(!p) return;
   if(!b.dataset.sure){ b.dataset.sure=1; b.textContent=T('Tap again to remove '+p.name); return }
@@ -2250,7 +2252,10 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 installUI();
 
 if(!players.length&&q.has('mode')) store.set('mode',asMode(q.get('mode')));   // a shared ?mode=grownup link opens in that mode for a new visitor
-$('home').style.display='block'; renderHome(); if(!me()) openWho();
+// A link from one of our own pages: ?game=rope or ?routine=express opens that game's page. A new visitor adds a name first.
+let linkG=q.get('game'), linkR=q.get('routine'); if(!Object.hasOwn(GAMES,linkG||'')) linkG=null; if(!Object.hasOwn(ROUTINES,linkR||'')) linkR=null;
+function openLink(){ if(!me()||!(linkG||linkR)) return; const g=linkG, r=linkR; linkG=linkR=null; history.replaceState(null,'',location.pathname); g?showDetail(g):showRoutine(r) }
+$('home').style.display='block'; renderHome(); if(!me()) openWho(); else openLink();
 L.onChange(()=>{ sndUI(); renderHome(); if($('who').style.display==='grid') openWho(); unlockAudio(); say('Hi! I am Coach Kiwi!',{now:true}) });
 fetch('https://fitmasti.goatcounter.com/counter/'+encodeURIComponent('/fitmasti/')+'.json').then(r=>r.ok?r.json():null).then(d=>{ const n=parseInt(String(d?.count||'0').replace(/\D/g,''))||0; if(n>=10){ const show=()=>{ $('visits').textContent=T('👀 '+n.toLocaleString('en-IN')+' visits so far. Thank you for playing!') }; show(); L.onChange(show); $('visits').style.display='block' } }).catch(()=>{});
 if(q.has('autoplay')) play(q.get('autoplay'));
