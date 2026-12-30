@@ -334,7 +334,7 @@ const SC=[
      // light sweep across the word
      const sx=lerp(-300,FW+300,cl((t-2.4)/1.2)); const gr=g.createLinearGradient(sx-120,0,sx+120,0); gr.addColorStop(0,'#fff0'); gr.addColorStop(.5,'#fff7'); gr.addColorStop(1,'#fff0');
      g.save(); g.globalCompositeOperation='lighter'; g.fillStyle=gr; g.fillRect(sx-120,FH*.3,240,FH*.3); g.restore() }
-   txt('MOVE · PLAY · GET FIT',FW/2,FH*.66,34,COL.mint,{sp:lerp(30,10,eo((t-2.8)/1.5)),a:eo((t-2.8)/.8)});
+   txt('FUN FITNESS GAMES',FW/2,FH*.66,34,COL.mint,{sp:lerp(30,10,eo((t-2.8)/1.5)),a:eo((t-2.8)/.8)});
  }],
  [5.2,10.8,(t)=>{ // real-time motion tracking
    bg('#24186a','#140d45','#05030f'); g.strokeStyle='#ffffff10'; g.lineWidth=1; for(let x=0;x<FW;x+=40){ g.beginPath(); g.moveTo(x,0); g.lineTo(x,FH); g.stroke() } for(let y=0;y<FH;y+=40){ g.beginPath(); g.moveTo(0,y); g.lineTo(FW,y); g.stroke() }
@@ -383,14 +383,14 @@ const SC=[
    const p=eo(t/.9), cx=FW*.27, cy=FH*.5, r=150*p;
    g.save(); g.translate(cx,cy); g.fillStyle=COL.mint; g.shadowColor=COL.mint; g.shadowBlur=40; g.beginPath(); g.moveTo(0,-r); g.quadraticCurveTo(r*.9,-r*.8,r*.85,-r*.5); g.quadraticCurveTo(r*.8,r*.5,0,r); g.quadraticCurveTo(-r*.8,r*.5,-r*.85,-r*.5); g.quadraticCurveTo(-r*.9,-r*.8,0,-r); g.fill(); g.restore();
    emo('🔒',cx,cy,110*p);
-   [['No app to download',.5],['No equipment needed',1],['Camera video stays on your device',1.5],['100% free for everyone',2]].forEach(([s,d],i)=>{ const a=eo((t-d)/.5), x=FW*.45+(1-a)*60;
+   [['For kids and grown-ups',.5],['No equipment needed',1],['Camera video stays on your device',1.5],['100% free for everyone',2]].forEach(([s,d],i)=>{ const a=eo((t-d)/.5), x=FW*.45+(1-a)*60;
      txt('✓',x,FH*(.3+i*.13),44,COL.mint,{al:'left',a}); txt(s,x+52,FH*(.3+i*.13),34,'#fff',{al:'left',a}) });
  }],
  [30.6,35,(t)=>{ // end card
    bg('#5b2fa8','#2b1d6b','#0b0726'); bokeh(t,30,[COL.pop,COL.sun,COL.mint,COL.sky],21);
    for(let i=0;i<24;i++){ const fall=(t*120+hash(i)*FH)%(FH+100)-50; star(hash(i+3)*FW,fall,8+hash(i+7)*10,[COL.sun,COL.pop,COL.mint][i%3],t*2+i,.7) }
    const s=back(t/.8); g.save(); g.translate(FW/2,FH*.38); g.scale(s,s); txt('Fit',-2,0,140,COL.sun,{glow:30,al:'right'}); txt('Masti',2,0,140,'#fff',{glow:20,al:'left'}); g.restore();
-   txt('Move. Play. Get fit!',FW/2,FH*.56,44,COL.mint,{a:eo((t-.5)/.6)});
+   txt('Fun fitness games you play with your body!',FW/2,FH*.56,44,COL.mint,{a:eo((t-.5)/.6)});
    const a=eo((t-1)/.6); g.save(); g.globalAlpha=a; g.fillStyle=COL.sun; g.beginPath(); g.roundRect(FW/2-300,FH*.66,600,72,36); g.fill(); g.restore();
    txt('▶ Play free: keertijanm.github.io/fitmasti',FW/2,FH*.66+37,28,COL.ink,{a});
    txt('Developed by Keerti Gupta · Sponsored by R.B. Gupta Public School',FW/2,FH*.88,22,'#fffc',{a:eo((t-1.5)/.6),w:700,font:'Nunito,sans-serif'});
