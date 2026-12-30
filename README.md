@@ -1,6 +1,6 @@
 # FitMasti
 
-Move. Play. Get fit! Fun camera motion games for kids and families.
+**Fun fitness games you play with your body!** Free motion games and exercise games for kids, home workouts and desk stretches for adults.
 
 **Play FitMasti (Fit Masti) free: https://keertijanm.github.io/fitmasti/**
 
