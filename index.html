@@ -939,7 +939,7 @@ const TR=[
  {bpm:112,sw:.1,ch:['C','Ad7','Dd7','Gd7'],bass:'stride',dr:{h:'..x...x.'},keys:{i:'piano',st:[2,6],len:.2},lead:{i:'piano',rh:'xxx.x.xx',oct:2}},
  {bpm:112,sw:0,ch:['F','C','Gd7','C'],bass:'calypso',dr:{k:'x..x..x.',x:'..x..x..',h:'xxxxxxxx'},keys:{i:'pluck',st:[1,3,5,7],len:.15},lead:{i:'steel',rh:'x.xx.xx.',oct:2}},
 ];
-const GM=window.FMMusic; let noMusic=false, gameTune='';   // Grown-up mode's recorded music (music.js). noMusic: it can't be loaded, so use the simple tunes
+const GM=window.FMMusic; let noMusic=false, gameTune='', pageKey='', pageTune='';   // Grown-up mode's recorded music (music.js). noMusic: it can't be loaded, so use the simple tunes. pageKey, pageTune: the game whose page is open, and its music
 const VOL=.07; // very low: sits under the coach voice and sound effects
 let ac,out,nb,timer=0,cur=-1,t0=0,src=null;
 function env(g,t,a,p,d,s,r,l){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(p,t+a);g.gain.setTargetAtTime(p*s,t+a,d);g.gain.setTargetAtTime(0,t+l,r)}
@@ -1036,9 +1036,9 @@ function record(k,bpm){
     for(let i=0;i<N;i++) o[i]=Math.tanh(o[i]*1.1)*.85; // round off the loudest peaks
     return {b,len:N/sr} })().catch(()=>null);
   rec={k,bpm,p}; return p }
-function playSong(i){ const bpm=songBpm; record(i-SONG0,bpm).then(r=>{ if(!r||cur!==i||src) return;
+function playSong(i){ const bpm=songBpm; record(i-SONG0,bpm).then(r=>{ if(!r||cur!==i||src||bpm!==songBpm) return;
   src=ac.createBufferSource(); src.buffer=r.b; src.loop=true; src.loopEnd=r.len; src.connect(out); t0=ac.currentTime+.05; src.start(t0);
-  timer=setInterval(()=>{ const ad=MD.adult, talk=ad?CV.loud||speechSynthesisOn():talking(); out.gain.setTargetAtTime(ad?talk?talk===1?.45:.36:.7:talk?.13:.3,ac.currentTime,ad?talk?.04:.16:.12) },80) }) }
+  timer=setInterval(()=>{ const ad=MD.adult, talk=ad?CV.loud||speechSynthesisOn():talking(); out.gain.setTargetAtTime(ad?talk?talk===1?.45:.36:vis('play')&&phase!=='fit'?.7:.5:talk?.13:.3,ac.currentTime,ad?talk?.04:.16:.12) },80) }) }
 function stop(){ GM?.stop(phase==='paused'); if(src){ src.stop(ac.currentTime+.2); src=null } clearInterval(timer); timer=0; cur=-1; if(out&&ac){ out.gain.cancelScheduledValues(ac.currentTime); out.gain.setTargetAtTime(0,ac.currentTime,.08) } }
 // which tune fits the screen we are on right now (numbers match the music box page, minus 1)
 const TUNE={wash:11,ninja:7,rope:2,race:2,bunny:2,rps:3,says:4,puddle:4,posep:5,coachPower:7,rocket:7,coachWarm:8,gates:8,coachDesk:10};
@@ -1046,9 +1046,10 @@ const vis=id=>{const e=document.getElementById(id); return !!e&&e.style.display!
 function want(){
   if(!AU.music||document.hidden) return -1;
   if(vis('vidM')) return -1;   // the how-to-play video has its own sound
-  if(MD.adult&&GM&&!noMusic){ if(!vis('play')||vis('result')||!game) return 'menu';
+  if(MD.adult&&GM&&!noMusic){ if(vis('detail')) return pageTune||'menu';   // a game's page already plays that game's music
+    if(!vis('play')||vis('result')||!game) return 'menu';
     if(phase==='paused') return -1;
-    return state?.song==null?gameTune:phase==='fit'||phase==='rest'?'menu':SONG0+state.song }   // Dance Party keeps its songs, because its scoring follows them
+    return state?.song==null?gameTune:phase==='rest'?'menu':SONG0+state.song }   // Dance Party keeps its songs, because its scoring follows them
   if(MD.adult&&state?.song==null) return vis('play')&&phase==='paused'?-1:vis('play')&&!vis('result')&&phase!=='fit'&&phase!=='rest'&&game&&game.tag!=='sit'?key==='coachWarm'?1:7:6;   // Grown-up mode: one easy tune, and a steady beat for moving
   if(vis('result')) return 9;
   if(vis('who')||vis('installM')) return 11;
@@ -1066,11 +1067,13 @@ setInterval(tick,300);
 const duck=n=>GM?.speak(n);
 if(GM) setInterval(()=>{ if(MD.adult) GM.speak(CV.loud||(speechSynthesisOn()?2:0)) },60);   // the music makes room for the coach
 // Grown-up mode: choose the track for a game and get it ready
-const tune=(k,step)=>{ if(!MD.adult||!GM) return; noMusic=false; gameTune=GM.pick(k,step); if(AU.music) GM.load(gameTune) };
+const tune=(k,step)=>{ if(!MD.adult||!GM) return; noMusic=false; gameTune=pageKey===k&&!step?pageTune:GM.pick(k,step); pageKey=''; if(AU.music) GM.load(gameTune) };   // the track from the game's page plays on into the game
+// Grown-up mode: a game's page is open, so play that game's music. s: its dance song {song,bpm}. No game (a routine's page): the general music
+const page=(k='',s=null)=>{ if(!MD.adult||!GM) return; noMusic=false; pageKey=k; if(s){ pageTune=SONG0+s.song; song(s.song,s.bpm) } else { pageTune=k&&GM.pick(k); if(k&&AU.music) GM.load(pageTune) } };
 // how many beats of the dance song you have heard so far (null when it is not playing)
 const beat=()=>src&&ac?.state==='running'?(ac.currentTime-(ac.outputLatency||0)-t0)*songBpm/60:null;
-const song=(k,bpm)=>{ songBpm=bpm; if(AU.music) record(k,bpm) }; // get a song ready before it is needed
-return {tick,stop,beat,song,record,duck,tune,songs:SONGS.length,get cur(){return cur},get t0(){return t0}} })();
+const song=(k,bpm)=>{ if(cur===SONG0+k&&bpm!==songBpm) stop(); songBpm=bpm; if(AU.music) record(k,bpm) }; // get a song ready before it is needed
+return {tick,stop,beat,song,record,duck,tune,page,songs:SONGS.length,get cur(){return cur},get t0(){return t0}} })();
 document.addEventListener('pointerdown',()=>unlockAudio(),{capture:true});
 
 function shout(t,col='#ffd23f',x=W/2,y=H*.3){ SH.push({t,col,x,y,life:1}); if(col==='#ff5d8f') sfx('oops'); say(t) }
@@ -2081,6 +2084,8 @@ const META={
 // how-to-play videos. A game without its own video shows the new-user one.
 const VIDS={dance:'dance',posep:'pose-party',rope:'rope-skip',rps:'rock-paper-scissors',coachDesk:'desk-stretch',coachPower:'power-moves',ninja:'ninja-spots',race:'turbo-feet',coachWarm:'warm-up'};
 let dKey='';
+// the music for a game's page. Dance Party: the song of the next round, at the chosen speed
+const pageMusic=k=>BGM.page(k,k==='dance'?{song:D_NEXT%BGM.songs,bpm:D_BPM*speedOf(k)[3]}:null);
 function showDetail(k){
   if(!me()) return openWho();
   const G=GAMES[k], m=META[k]||{area:'Whole body',len:'1 minute',low:true,steps:[G.how]}; dKey=k;
@@ -2094,11 +2099,11 @@ function showDetail(k){
   $('dChips').innerHTML=chips.map(c=>`<span>${T(c)}</span>`).join('');
   $('dSteps').innerHTML=m.steps.map((t,i)=>`<li><b>${i+1}</b><span>${T(t)}${MD.adult&&G.moves&&i===1?`<br><small>${moveNames(G.moves)}</small>`:''}</span></li>`).join('');
   $('dWatch').textContent=T(VIDS[k]?'🎬 Watch how to play':'🎬 New here? Watch how it works');
-  speedUI(); $('dHow').style.display=''; $('dPlan').style.display='none'; $('home').style.display='none'; $('detail').style.display='block'; $('detail').scrollTop=0; pics();
+  pageMusic(k); speedUI(); $('dHow').style.display=''; $('dPlan').style.display='none'; $('home').style.display='none'; $('detail').style.display='block'; $('detail').scrollTop=0; pics();
 }
 function speedUI(){ $('dSpeed').style.display=GAMES[dKey].speed?'':'none'; const now=speedOf(dKey)[0], box=$('dSpeed').querySelector('.speeds');
   box.innerHTML=SPEEDS.map(([k,n,e])=>`<button data-v="${k}" aria-pressed="${k===now}"><span>${e}</span>${T(n)}</button>`).join('');
-  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{ unlockAudio(); sfx('click'); store.set('speed',{...store.get('speed',{}),[dKey]:b.dataset.v}); speedUI(); box.querySelector('[aria-pressed=true]').focus() }) }
+  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{ unlockAudio(); sfx('click'); store.set('speed',{...store.get('speed',{}),[dKey]:b.dataset.v}); if(dKey==='dance') pageMusic(dKey); speedUI(); box.querySelector('[aria-pressed=true]').focus() }) }
 function openVid(){ const k=VIDS[dKey], v=$('vidEl'); hush(); BGM.stop(); $('vidT').textContent=T(k?GAMES[dKey].name:'How to play FitMasti'); v.poster=`videos/${k||'new-user'}.jpg`; v.src=`videos/${k||'new-user'}.mp4`; $('vidM').style.display='grid'; v.play().catch(()=>{}); $('vidX').focus({preventScroll:true}) }
 function closeVid(){ const v=$('vidEl'); v.pause(); v.removeAttribute('src'); v.load(); $('vidM').style.display='none'; $('dWatch').focus({preventScroll:true}) }
 $('dWatch').onclick=openVid; $('vidX').onclick=closeVid; $('vidPlay').onclick=()=>{ closeVid(); $('dPlay').click() };
@@ -2126,7 +2131,7 @@ const stepSecs=st=>{ const m=stepMoves(st); return st.secs||(m?m.reduce((a,k)=>a
 const moveNames=ms=>[...new Set(ms)].map(m=>T(MOVES[m].name)).join(' · ');
 function startRoutine(id){ const r=routine(id); if(!me()) return openWho(); gcEvent('routine-'+id,'Routine: '+r.name); RT={id,r,i:0,step:r.steps[0],secs:0,reps:0}; play(RT.step.g,RT.step) }
 function nextStep(){ RT.i++; RT.step=RT.r.steps[RT.i]; const was=relaxed; play(RT.step.g,RT.step); relaxed=was }
-function showRoutine(id){ if(!me()) return openWho(); const r=routine(id); dKey='routine:'+id;
+function showRoutine(id){ if(!me()) return openWho(); const r=routine(id); dKey='routine:'+id; BGM.page();
   $('dHero').style.setProperty('--c',r.col); $('dHero').innerHTML=`<span class="tag">${T('Routine')}</span>${kidArt("r-"+id)?artOf("r-"+id):`<span class="big">${r.em}</span>`}`;
   $('dName').textContent=T(r.name); $('dGoal').textContent=T(r.blurb); $('dWatch').textContent=T('🎬 New here? Watch how it works');
   $('dChips').innerHTML=['⏱ About '+r.mins+' min',r.sit?'🪑 Play sitting down':'🧍 Play standing up','😌 Short rests in between'].map(c=>`<span>${T(c)}</span>`).join('');
