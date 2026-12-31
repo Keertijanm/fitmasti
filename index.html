@@ -806,6 +806,11 @@ const cv=$('cv'), g=cv.getContext('2d');
 // every color and font drawn on the game canvas goes through modes.js, so Grown-up mode can be calmer without touching the games
 for(const [k,f] of [['fillStyle',MD.tint],['strokeStyle',MD.tint],['shadowColor',MD.tint],['font',MD.font]]){ const d=Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype,k); Object.defineProperty(g,k,{get(){ return d.get.call(this) },set(v){ d.set.call(this,f(v)) }}) }
 let W=0,H=0,U=0, shake=0;
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+/* A hit knocks the whole picture: it jumps the way the punch went and zooms in on the spot, then springs back. */
+const jolt={x:0,y:0,dx:0,dy:0,k:0};
+function hitJolt(x,y,dx,dy,p){ if(!calm.matches) Object.assign(jolt,{x,y,dx,dy,k:p*(MD.adult?.4:1)}) }
+function drawJolt(dt){ if(jolt.k<=.01) return; const k=jolt.k, z=1+.06*k, m=U*.035*k, at=(p,d,S)=>clamp(p*(1-z)+d*m,S*(1-z),0); g.translate(at(jolt.x,jolt.dx,W),at(jolt.y,jolt.dy,H)); g.scale(z,z); jolt.k*=Math.exp(-dt*11) }
 function fit(){ const r=Math.min(devicePixelRatio||1,2); W=cv.clientWidth; H=cv.clientHeight; U=Math.min(W,H); cv.width=W*r; cv.height=H*r; g.setTransform(r,0,0,r,0,0) }
 addEventListener('resize',()=>{ if(game) fit() });
 /* Auto framing. The whole height of the camera picture is always kept on screen, and when the player is far away the picture zooms in on them.
@@ -894,9 +899,17 @@ const SFX={
   go:()=>{ tone(659,659,.1,'triangle',.15); tone(988,988,.22,'triangle',.15,.1) },
   win:()=>[523,659,784,1047,1319].forEach((fr,i)=>tone(fr,fr,.24,'triangle',.13,i*.11)),
   click:()=>tone(900,650,.05,'sine',.07),
-  whoosh:()=>tone(300,1200,.25,'sine',.06)
+  whoosh:()=>tone(300,1200,.25,'sine',.06),
+  // a punch landing on a pad: a slap, a body and a low thump. p: how hard, 0 to 1. n: hits in a row, each one rings a little higher
+  punch:(p=.6,n=0)=>{ const v=.6+.4*p; hiss(2600,.05,.34*v,.8); hiss(700,.11,.4*v,1.1); tone(330-90*p,80,.11,'triangle',.34*v); tone(170,42,.2+.12*p,'sine',.5*v);
+    const f=523*2**([0,2,4,7,9,12,14,16][Math.min(n,7)]/12); if(!MD.adult) tone(f,f,.16,'triangle',.07,.05); if(p>.75) hiss(260,.3,.3,.6) }
 };
-function sfx(n){ if(!AU.sfx||!AU.ctx) return; if(n==='ding'){ const t=performance.now(); if(t-AU.lastDing<90) return; AU.lastDing=t } try{ SFX[n]?.() }catch{} }
+let nzB=null;   // a short piece of noise, for slaps and thuds
+function hiss(f,dur,vol,q=1){ const c=AU.ctx; if(!c) return; if(nzB?.sampleRate!==c.sampleRate){ nzB=c.createBuffer(1,c.sampleRate*.5,c.sampleRate); const d=nzB.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1 }
+  if(MD.adult&&CV.on) vol*=.5; const t=c.currentTime, s=c.createBufferSource(), b=c.createBiquadFilter(), v=c.createGain(); s.buffer=nzB; b.type='bandpass'; b.frequency.value=f; b.Q.value=q; v.gain.setValueAtTime(vol,t); v.gain.exponentialRampToValueAtTime(.0001,t+dur); s.connect(b).connect(v).connect(c.destination); s.start(t); s.stop(t+dur+.02) }
+// a short buzz on phones that can (Android). It goes with the sounds, so 'Sounds: off' also stops it
+function buzz(ms){ if(AU.sfx) try{ navigator.vibrate?.(ms) }catch{} }
+function sfx(n,...a){ if(!AU.sfx||!AU.ctx) return; if(n==='ding'){ const t=performance.now(); if(t-AU.lastDing<90) return; AU.lastDing=t } try{ SFX[n]?.(...a) }catch{} }
 let VOICE=null;
 function pickVoice(){ try{ const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
   const pref=['Samantha','Google UK English Female','Google US English','Microsoft Aria','Microsoft Jenny','Karen','Moira','Tessa','Microsoft Zira','Fiona','Victoria','Female'];
@@ -1477,9 +1490,9 @@ def('bubbles',{name:'Bubble Pop',em:'🫧',col:'#59c3ff',blurb:'Pop pop pop!',ta
 
 /* Ninja Spots: glowing spots pop up around you. Hit each with the body part it shows. Duck the log, dodge the wall.
    The more of your body the camera sees, the more parts join in: hands and head, then elbows, knees, kicks and jumps. */
-const NSP={hand:{em:'✋',col:'#ffd23f',ids:[15,16,19,20],word:'Hand!'},head:{em:'🙂',col:'#59c3ff',ids:[0],word:'Head!'},
-  elbow:{em:'💪',col:'#b28cff',ids:[13,14],word:'Elbow!'},knee:{em:'🦵',col:'#3ce0b4',ids:[25,26],word:'Knee up!'},
-  foot:{em:'🦶',col:'#ff9a3d',ids:[27,28,31,32],word:'Kick!'},jump:{em:'⭐',col:'#ff5d8f',ids:[],word:'Jump!'}};
+const NSP={hand:{em:'👊',col:'#ffd23f',ids:[15,16,19,20],fast:9,word:'Hand!'},head:{em:'🙂',col:'#59c3ff',ids:[0],fast:3,word:'Head!'},
+  elbow:{em:'💪',col:'#b28cff',ids:[13,14],fast:6,word:'Elbow!'},knee:{em:'🦵',col:'#3ce0b4',ids:[25,26],fast:6,word:'Knee up!'},
+  foot:{em:'🦶',col:'#ff9a3d',ids:[27,28,31,32],fast:9,word:'Kick!'},jump:{em:'⭐',col:'#ff5d8f',ids:[],word:'Jump!'}};
 const NLV=[['hand','head'],['hand','head','elbow'],['hand','head','elbow','knee'],['hand','head','elbow','knee','foot','jump']];
 const NLV_MSG=['','Elbows join in!','Knees join in!','Kicks join in!'];
 function nBody(){ if(!(camOn&&M.lms)) return null; const lm=M.lms, v=i=>(lm[i].visibility??1)>.5&&lm[i].y>0&&lm[i].y<1&&lm[i].x>0&&lm[i].x<1, P=i=>map(lm[i].x,lm[i].y);
@@ -1508,11 +1521,44 @@ function nSpawn(s){
   s.spot={type,x,y,t:life,life,r:U*(type==='knee'||type==='foot'?.09:.075),pop:0};
   say(NSP[type].word);
 }
+/* How a hit feels. The game watches how fast each hand, foot, knee, elbow and the head move, so a hard punch lands harder than a soft touch.
+   It changes only what you see, hear and feel: the points are the same. */
+const NJ=[0,13,14,15,16,19,20,25,26,27,28,31,32];
+function nSpeed(s,B,now){ // s.mv: for each body part its place and its top speed a moment ago (v, in shoulder widths a second) with the direction it had
+  if(B&&s.lm===M.lms) return; s.lm=M.lms; const mv=s.mv||(s.mv={}), see=(i,p,w)=>{ const o=mv[i], dt=o?(now-o.t)/1000:0; if(!o||dt>.4){ mv[i]={x:p[0],y:p[1],t:now,v:0,dx:0,dy:0}; return } if(dt<=0) return;
+    const dx=p[0]-o.x, dy=p[1]-o.y, d=Math.hypot(dx,dy), v=d/dt/w, old=o.v*Math.exp(-dt*7); if(v>old&&d>0){ o.v=v; o.dx=dx/d; o.dy=dy/d } else o.v=old; o.x=p[0]; o.y=p[1]; o.t=now };
+  if(B){ for(const i of NJ) if(B.v(i)) see(i,B.P(i),B.sw); else delete mv[i] } else if(!camOn&&ptr) see('ptr',ptr,U*.25) }
+function nImpact(s,sp,B,pts){ const now=performance.now(), N=NSP[sp.type], ids=B?N.ids:['ptr'], out=B&&sp.type==='head'?Math.sign(sp.x-B.cx)*sp.r*1.3:0; let m=null, dx=0, dy=-1, p=.9;
+  if(sp.type!=='jump'){ for(const i of ids){ const o=s.mv?.[i]; if(o&&Math.hypot(o.x-sp.x,o.y-sp.y)<sp.r*3&&(!m||o.v>m.v)) m=o } p=clamp((m?.v||0)/N.fast,.3,1); if(m?.v>.3){ dx=m.dx; dy=m.dy } }
+  s.hit={x:sp.x,y:sp.y,at:now}; (s.booms||(s.booms=[])).push({...sp,dx,dy,p,pts,at:now,sx:clamp(sp.x+out,U*.15,W-U*.15),   // sx: the star stays on the screen and off your face
+    rot:rnd(-.25,.25),word:p>.72?pick(['BOOM!','KAPOW!']):p>.42?pick(['POW!','BAM!','WHAM!']):'POP!'});
+  sfx('punch',p,s.combo); buzz(Math.round(25+45*p)); hitJolt(sp.x,sp.y,dx,dy,.55+.45*p);
+  // bits of the pad fly on the way the punch went
+  const a=Math.atan2(dy,dx), n=Math.round((MD.adult?5:12)*(.7+.6*p)); for(let i=0;i<n;i++){ const b=a+rnd(-1.1,1.1), q=U*rnd(.35,1.15)*(.6+.4*p); FX.push({x:sp.x,y:sp.y,vx:Math.cos(b)*q,vy:Math.sin(b)*q-U*.15,t:1,col:pick([N.col,N.col,'#fff','#ffd23f']),r:U*rnd(.008,.02),sq:Math.random()<.6}) }
+  if(!calm.matches) $('score').animate?.([{transform:'scale(1)'},{transform:'scale(1.35)'},{transform:'scale(1)'}],{duration:240,easing:'ease-out'}) }
+function nBooms(s,T){ // hits (and pads that ran out of time) play out here. t: seconds since it happened
+  const now=performance.now(), K=artUI(); s.booms=(s.booms||[]).filter(b=>now-b.at<(b.gone?220:750));
+  for(const b of s.booms){ const t=(now-b.at)/1000, c=NSP[b.type].col, em=NSP[b.type].em, still=calm.matches;
+    if(b.gone){ g.save(); g.globalAlpha=1-t/.22; if(K) ART().toy.pad(g,b.x,b.y+t*U*.2,b.r*(1-t*2.5),c,0,T,em,{k:.3,a:Math.PI/2,spin:.001}); g.restore(); continue }
+    const big=b.r*(1.7+.8*b.p), stop=.075;   // stop: the pad is held flat for a moment, which is what makes a hit feel heavy
+    for(let i=0;i<2;i++){ const u=(t-i*.06)/.42; if(u<=0||u>=1) continue; const e=1-(1-u)**3; g.globalAlpha=(1-u)*.9; g.strokeStyle=i?c:'#fff'; g.lineWidth=b.r*.42*(1-u)+1; g.beginPath(); g.arc(b.x,b.y,b.r*1.2+e*big*(1.1+.5*b.p),0,7); g.stroke() } g.globalAlpha=1;
+    if(!still&&t<.24){ const u=t/.24, a0=Math.atan2(b.dy,b.dx); g.save(); g.lineCap='round'; g.strokeStyle='#fff'; g.globalAlpha=1-u; for(let i=0;i<14;i++){ const a=a0+(i-6.5)*.45, q=big*(1.05+u*.9+(i%3)*.12); g.lineWidth=U*.012*(1-u)+1; g.beginPath(); g.moveTo(b.x+Math.cos(a)*q,b.y+Math.sin(a)*q); g.lineTo(b.x+Math.cos(a)*(q+big*.45),b.y+Math.sin(a)*(q+big*.45)); g.stroke() } g.restore() }
+    if(K&&t<.62) ART().toy.pow(g,b.sx,b.y,big,c,t/.62,b.rot);
+    if(K&&t<.5){ const f=Math.max(0,t-stop)/(.5-stop), e=1-(1-f)**2, far=still?0:U*(.3+.45*b.p)*e, a=Math.atan2(b.dy,b.dx);   // then it is knocked away, spinning
+      g.save(); g.globalAlpha=1-f*f; ART().toy.pad(g,b.x+b.dx*(far+b.r*.25),b.y+b.dy*(far+b.r*.25)+f*f*U*.12,b.r*(1-.55*f),c,b.t/b.life,T,em,{a,k:f?Math.cos(f*14)*(1-f)*.5:(.7+.3*b.p),spin:f?(b.dx<0?-1:1)*f*(3+4*b.p):.001,hot:f?0:.75*(1-t/stop)}); g.restore() }
+    if(t>.05&&t<.62){ const u=(t-.05)/.57, z=u<.15?.5+u*4.3:1.15-Math.min(.15,(u-.15)*.8); g.save(); g.globalAlpha=Math.min(1,(1-u)*3); g.translate(b.sx,b.y); g.rotate(b.rot); if(!MD.adult) text(b.word,0,0,big*.6*z,b.p>.72?'#ff5d8f':'#ffffff'); else if(b.p>.72) banner('Strong!',0,0,U*.05,{col:'#ffd23f'}); g.restore() }
+    { const u=t/.75; g.save(); g.globalAlpha=Math.min(1,(1-u)*2.5); text('+'+b.pts,b.sx,Math.max(U*.05,b.y-big*1.05-u*U*.08),U*.07,'#ffd23f'); g.restore() } } }
+// boxing gloves on your hands, with a streak behind a fast punch
+function nGloves(s,B){ const now=performance.now(), k=s.hit?clamp(1-(now-s.hit.at)/160,0,1):0, G=(id,x,y,a,z,up)=>{ const o=s.mv?.[id], h=k&&Math.hypot(x-s.hit.x,y-s.hit.y)<z*4?k:0;
+    if(o?.v>3.5&&now-o.t<150){ const l=z*Math.min(4,o.v*.4); g.save(); g.lineCap='round'; const q=g.createLinearGradient(x,y,x-o.dx*l,y-o.dy*l); q.addColorStop(0,'#ffffffaa'); q.addColorStop(1,'#ffffff00'); g.strokeStyle=q; g.lineWidth=z*1.1; g.beginPath(); g.moveTo(x,y); g.lineTo(x-o.dx*l,y-o.dy*l); g.stroke(); g.restore() }
+    ART().toy.glove(g,x,y,z,a,up,h) };
+  if(!camOn){ if(ptr) G('ptr',ptr[0],ptr[1],-Math.PI/2,U*.055,1); return } if(!B) return;
+  for(const [w,f,e] of [[15,19,13],[16,20,14]]) if(B.v(w)){ const p=B.P(w), q=B.v(f)?B.P(f):p, o=B.v(e)?B.P(e):null, a=o?Math.atan2(p[1]-o[1],p[0]-o[0]):-Math.PI/2; G(w,(p[0]+q[0])/2,(p[1]+q[1])/2,a,clamp(B.sw*.24,U*.035,U*.085),(p[0]<B.cx?1:-1)*(Math.sin(a)<0?-1:1)) } }
 def('ninja',{name:'Ninja Spots',em:'🥷',col:'#b28cff',blurb:'Hit the glowing spots!',tag:'both',secs:60,speed:true,
   how:'Hit each glowing spot with the body part it shows. Duck the log and dodge the wall!',
   init:()=>({score:0,hits:0,combo:0,best:0,miss:0,spot:null,gap:1.2,obs:null,nextObs:12,baseY:0,lvl:0,lvlT:0,lastType:'',el:0,ducks:0}),
   onJump(s){ if(s.spot?.type==='jump') s.jumpHit=true },
-  update(s,dt){ s.el+=dt; const B=nBody();
+  update(s,dt,now){ s.el+=dt; const B=nBody(); nSpeed(s,B,now);
     // level grows with how much of you the camera sees
     const lv=nLevel(B); if(lv>s.lvl){ s.lvlT+=dt; if(s.lvlT>1.5){ s.lvl=lv; s.lvlT=0; shout(NLV_MSG[lv],'#3ce0b4') } } else s.lvlT=0;
     const h=B&&B.v(0)?B.P(0):null;
@@ -1532,13 +1578,15 @@ def('ninja',{name:'Ninja Spots',em:'🥷',col:'#b28cff',blurb:'Hit the glowing s
     const sp=s.spot; sp.t-=dt*s.sp; sp.pop=Math.min(1,sp.pop+dt*6);
     const hit=sp.type==='jump'?s.jumpHit:nNear(B,NSP[sp.type].ids,sp.x,sp.y,sp.r+U*.03); s.jumpHit=false;
     if(hit){ s.hits++; s.combo++; s.best=Math.max(s.best,s.combo); const mult=Math.min(5,1+Math.floor(s.combo/4)); s.score+=10*mult;
-      burst(sp.x,sp.y,[NSP[sp.type].col,'#fff','#ffd23f'],14); (s.pops||(s.pops=[])).push({x:sp.x,y:sp.y,t:'+'+10*mult,life:1});
+      nImpact(s,sp,B,10*mult);
       if(s.combo%8===0) shout('Combo x'+mult+'!','#ffd23f'); s.spot=null; s.gap=rnd(.15,.4) }
-    else if(sp.t<=0){ s.miss++; s.combo=0; s.spot=null; s.gap=.5 } },
+    else if(sp.t<=0){ s.miss++; s.combo=0; (s.booms||(s.booms=[])).push({...sp,gone:true,at:performance.now()}); s.spot=null; s.gap=.5 } },
   world(){ sky('#3a1f7a','#7a4dd8'); blobs(['#ffffff18','#ffd23f18','#3ce0b418']) },
   fx(s){ const B=nBody(), T=performance.now()/1000;
-    if(s.spot){ const sp=s.spot, c=NSP[sp.type].col, r=sp.r*(.6+.4*sp.pop)*(1+Math.sin(T*8)*.05), kid=artUI();
-      if(kid){ ART().toy.spot(g,sp.x,sp.y,r*1.05,c,sp.t/sp.life,T); g.fillStyle='#000'; emoji(NSP[sp.type].em,sp.x,sp.y+r*.06,r*1.05); if(B) for(const i of NSP[sp.type].ids) if(B.v(i)) ART().toy.joint(g,...B.P(i),U*.022,c) } else {
+    if(s.spot){ const sp=s.spot, N=NSP[sp.type], c=N.col, q=sp.pop-1, kid=artUI(), low=sp.t/sp.life<.3;
+      const d=Math.min(U,...(B?N.ids.filter(B.v).map(B.P):hands()).map(([x,y])=>Math.hypot(x-sp.x,y-sp.y))), near=clamp(1-(d-sp.r)/(U*.22),0,1);   // it swells up as you get close
+      const r=sp.r*Math.max(.05,1+2.7*q*q*q+1.7*q*q)*(1+Math.sin(T*(low?20:8))*(low?.05:.03)+near*.12);
+      if(kid){ ART().toy.pad(g,sp.x,sp.y,r,c,sp.t/sp.life,T,N.em,{near}); if(B&&sp.type!=='hand') for(const i of NSP[sp.type].ids) if(B.v(i)) ART().toy.joint(g,...B.P(i),U*.022,c) } else {
       const gr=g.createRadialGradient(sp.x,sp.y,r*.2,sp.x,sp.y,r*1.6); gr.addColorStop(0,c+'cc'); gr.addColorStop(.55,c+'55'); gr.addColorStop(1,c+'00');
       g.fillStyle=gr; g.beginPath(); g.arc(sp.x,sp.y,r*1.6,0,7); g.fill();
       g.fillStyle='#ffffffdd'; g.beginPath(); g.arc(sp.x,sp.y,r*.8,0,7); g.fill();
@@ -1554,8 +1602,8 @@ def('ninja',{name:'Ninja Spots',em:'🥷',col:'#b28cff',blurb:'Hit the glowing s
         const bh=U*.06; for(let y=0,row=0;y<H;y+=bh,row++) for(let x=x0-(row%2)*bh;x<x0+W*.5;x+=bh*2){ g.strokeRect(x,y,bh*2,bh) } } g.restore();
         if(proUI()) banner(L?'⬅ Lean left!':'Lean right! ➡',L?W*.25:W*.75,Math.max(H*.2,130),U*.06,{col:'#ffd23f',maxW:W*.44}); else text(L?'⬅ Lean left!':'Lean right! ➡',L?W*.25:W*.75,H*.3,U*.085,'#ffd23f') }
       g.fillStyle='#ffffff44'; g.fillRect(0,H-U*.02,W*(1-p),U*.02) }
-    if(!camOn) for(const [x,y] of hands()){ if(artUI()){ ART().toy.hand(g,x,y,U*.04,T); continue } g.fillStyle='#ffffff55'; g.beginPath(); g.arc(x,y,U*.035,0,7); g.fill() }
-    if(s.pops){ for(const p of s.pops){ p.life-=1/60; p.y-=U*.004; text(p.t,p.x,p.y-U*.08,U*.06,'#ffd23f') } s.pops=s.pops.filter(p=>p.life>0) }
+    if(!artUI()&&!camOn) for(const [x,y] of hands()){ g.fillStyle='#ffffff55'; g.beginPath(); g.arc(x,y,U*.035,0,7); g.fill() }
+    nBooms(s,T); if(artUI()) nGloves(s,B);
     if(s.combo>=4&&artUI()) banner('x'+Math.min(5,1+Math.floor(s.combo/4))+' combo',W/2,H*.945,U*.055,{col:'#ffd23f'}); else if(s.combo>=4) text('x'+Math.min(5,1+Math.floor(s.combo/4))+' combo',W/2,H-U*.08,U*.06,'#ffd23f') },
   hud:s=>['🥷 Level '+(s.lvl+1)+' of 4',''],
   stars:s=>s.score>=350?3:s.score>=160?2:1, kcal:s=>Math.round(s.hits*.25+s.ducks*.5+3), reps:s=>({hits:s.hits}),
@@ -2356,7 +2404,7 @@ function play(k,step=null){
   if(!me()) return openWho(); if(!step) RT=null;
   gcEvent('play-'+k,'Play: '+(GAMES[k]?.name||k));
   key=k; game=GAMES[k]; if(MD.adult) CV.ready(CO?.need(k,step?.moves||game.moves)||[]); SPD=speedOf(k)[3]; state=game.init(); state.sp=SPD; if(state.song==null) BGM.tune(k,step); if(state.song!=null) BGM.song(state.song,state.bpm); if(game.secs) state.t=game.secs; if(game.lives) state.lives=game.lives; if(step){ if(step.secs) state.t=step.secs; state._rested=true }   // in a routine the rests come between the games
-  M.reset(); M.jumpThr=game.jumpThr; M.neckBase=null; SH.length=0; FX.length=0; simX=null;
+  M.reset(); M.jumpThr=game.jumpThr; M.neckBase=null; SH.length=0; FX.length=0; jolt.k=0; simX=null;
   M.near=game.tag==='move'; F.k=0; F.box=null; smallT=0; doll=null; FAR.raw=1; setFar(1);
   Object.assign(toon,{hop:0,trip:0,phase:0,arms:'down',duck:0,tilt:0});
   M.onJump=n=>{ toon.hop=1; if(phase==='play'){ if(!game.quietJump) sfx('boing'); game.onJump?.(state,n) } };
@@ -2378,6 +2426,7 @@ function loop(now){
   const sit=game.tag==='sit', ready=!camOn||(game.hands?phase!=='paused'||!!M.hand:relaxed||sit||game.tag==='both'?M.upper:M.inView);
   M.calib=phase==='count'&&sit;
   g.save(); if(shake>0){ shake=Math.max(0,shake-dt*3); const j=U*(MD.adult?.008:.03)*shake; g.translate((Math.random()-.5)*j,(Math.random()-.5)*j) }
+  drawJolt(dt);
   if(phase==='fit'){ g.restore(); fitStep(dt,now); raf=requestAnimationFrame(loop); return }
   if(game.split||game.full) game.draw(state);
   else if(camOn&&video.readyState>=2){ drawCamera(); if(artUI()) ART().world(g,key,0,0,W,H,true) }
