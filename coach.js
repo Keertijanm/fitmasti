@@ -54,6 +54,7 @@ small:[['Small room? No problem. We will do it right here.','स्मॉल र
 h_bunny:[['Keep jumping at one steady pace.','एक ही स्पीड में जंप करते रहो।']],
 h_rope:[['Jump when the rope reaches your feet. Small jumps are enough.','रोप पैरों के पास आए, तो जंप करो। स्मॉल जंप भी चलेगा।']],
 h_race:[['Run on the spot. Three short races, with rest in between.','अपनी जगह पर रन करना है। टोटल थ्री रेस, बीच में ब्रेक मिलेगा।']],
+h_run:[['Run on the spot. Jump over the hurdles, and step aside when the road is blocked.','अपनी जगह पर रन करो। हर्डल आए तो जंप, रोड ब्लॉक हो तो साइड स्टेप।']],
 h_rocket:[['Feet open. Go down, then stand up straight. Six squats make one set.','फ़ीट ओपन। डाउन जाओ, फिर स्टैंड अप। सिक्स स्क्वॉट्स का एक सेट है।']],
 h_puddle:[['Go to the glowing pad, and jump on it.','जो पैड ग्लो कर रहा है, वहाँ जाओ और जंप करो।']],
 h_gates:[['A gate will come. Make the same shape before it reaches you.','सामने से गेट आएगा। उससे पहले, बॉडी से वही शेप बनाओ।']],
@@ -92,6 +93,7 @@ d_clap:[['Open wide, then clap.','हाथ ओपन, फिर क्लैप
 d_bhangra:[['Hands up, lift your knees. Bhangra!','हैंड्स अप, नीज़ अप। भांगरा!']],d_twist:[['Swing your arms, left and right.','हाथ स्विंग करो, लेफ़्ट, राइट।']],d_flex:[['Show your muscles, then open wide.','मसल्स दिखाओ, फिर हाथ ओपन।']],d_punch:[['Punch up high. Swap arms.','पंच अप। अब हाथ चेंज।']],d_star:[['Clap, open, up high, clap.','क्लैप, ओपन, अप, क्लैप।']],
 /* ---- games ---- */
 sprint:[['Next race!','नेक्स्ट रेस!']],win:[['You win!','यू विन! जीत गए!'],['First place! Well done!','फ़र्स्ट प्लेस! शाबाश!']],raceloss:[['So close! Faster next time.','सो क्लोज़! नेक्स्ट टाइम और फ़ास्ट।'],['No problem. Move your feet faster.','नो प्रॉब्लम। फ़ीट और फ़ास्ट मूव करो।']],
+runl:[['Step left!','लेफ़्ट स्टेप!']],runr:[['Step right!','राइट स्टेप!']],runfast:[['Sprint! Top speed!','स्प्रिंट! फ़ुल स्पीड!']],runnew:[['Next stretch. Keep running.','नेक्स्ट रोड। रन करते रहो।']],runlift:[['Run on the spot. Lift your knees.','अपनी जगह पर रन करो। नीज़ अप।']],
 set:[['One set done!','वन सेट डन!'],['Set complete. Very good!','सेट कम्प्लीट। वेरी गुड!']],
 hopl:[['Hop left.','लेफ़्ट में जंप।']],hopm:[['Middle.','सेंटर में।']],hopr:[['Hop right.','राइट में जंप।']],
 g_up:[['Arms up.','हैंड्स अप।']],g_out:[['Arms out.','आर्म्स आउट।']],g_duck:[['Duck down.','डक डाउन।']],g_star:[['Star jump.','स्टार जंप।']],
@@ -115,6 +117,7 @@ const SAY={
 'go':'go',"let's go":'up2','hold it':'hold','great job! rest time. breathe in, and breathe out':'rest breathe','half time! take a little rest. breathe in, and breathe out':'half breathe','rest a little before the next race':'sprintrest',
 'routine complete! you did it all. now drink some water':'alldone',
 'boing':'praise','yay':'praise','higher':'power','skip skip':'praise','so fast':'praise','wow':'praise','keep going':'more','oops':'miss','trip':'miss','try again':'miss','you win':'win',
+'step left':'runl','step right':'runr','sprint! run as fast as you can':'runfast','new place! keep running':'runnew','run on the spot! lift your knees':'runlift','green valley':'','sunny beach':'','night city':'','star land':'',
 'up':'q_up','good':'power','yes':'praise','strong':'power','blast off':'set','splash':'praise','hop':'praise','ribbit':'praise','hop left':'hopl','hop to the middle':'hopm','hop right':'hopr',
 'arms up':'g_up','arms out':'g_out','duck down':'g_duck','star jump':'g_star','perfect':'gate','whoosh':'gate','magic':'gate','bonk':'miss','+3 rainbow':'air',
 'hand':'n_hand','head':'n_head','elbow':'n_elbow','knee up':'n_knee','kick':'n_kick','jump':'n_jump','elbows join in':'n_l1','knees join in':'n_l2','kicks join in':'n_l3','great duck':'dodge','super dodge':'dodge','duck':'duck','lean to the left':'leanl','lean to the right':'leanr',
@@ -134,7 +137,7 @@ const SAY={
 'land softly':'c_land','stay light on your feet':'c_light','keep your chest up':'c_chest','bend your knees as you land':'c_bend','reach with both arms':'c_reach','use your whole arm':'c_arm','relax your shoulders':'c_should','slow and easy':'c_slow','stand tall':'c_tall'
 };
 // what each game's instructions become
-const HOW={bunny:'h_bunny',rope:'h_rope',race:'h_race',rocket:'h_rocket',puddle:'h_puddle',gates:'h_gates',bubbles:'h_bubbles',ninja:'h_ninja',wash:'h_wash',kite:'h_kite',garden:'h_garden',posep:'h_posep',rps:'h_rps',says:'h_says',dance:'h_dance',coachWarm:'h_warm',coachPower:'h_power',coachDesk:'h_desk'};
+const HOW={bunny:'h_bunny',rope:'h_rope',race:'h_race',run:'h_run',rocket:'h_rocket',puddle:'h_puddle',gates:'h_gates',bubbles:'h_bubbles',ninja:'h_ninja',wash:'h_wash',kite:'h_kite',garden:'h_garden',posep:'h_posep',rps:'h_rps',says:'h_says',dance:'h_dance',coachWarm:'h_warm',coachPower:'h_power',coachDesk:'h_desk'};
 const key=s=>s.toLowerCase().replace(/[.!…]+$/,'').trim();
 // lines with changing parts
 const RX=[
@@ -157,7 +160,7 @@ const VOICES={vyomika:{name:'Vyomika',hi:'व्योमिका',f:true},neil
 const line=(id,i,v,hindi)=>fill(POOL[id][i][hindi?1:0],{dev:hindi?VOICES[v].hi:VOICES[v].name,f:VOICES[v].f});
 // what to fetch before a game starts, so the coach is never late
 const CORE='greet go num1 num2 num3 up2 left15 rest half breathe miss more streak lost nextpart end1 end2 end3 best',
- FIT='fit3 fit2 fits head feet hips shoulders still nosee', NEED={bunny:'praise power c_land',rope:'praise c_light',race:'sprint win raceloss sprintrest',rocket:'power set c_chest',puddle:'praise hopl hopm hopr c_bend',gates:'g_up g_out g_duck g_star gate',
+ FIT='fit3 fit2 fits head feet hips shoulders still nosee', NEED={bunny:'praise power c_land',rope:'praise c_light',run:'n_jump duck runl runr runfast runnew runlift miss streak c_land',race:'sprint win raceloss sprintrest',rocket:'power set c_chest',puddle:'praise hopl hopm hopr c_bend',gates:'g_up g_out g_duck g_star gate',
  bubbles:'air c_reach',ninja:'n_hand n_head n_elbow n_knee n_kick n_jump n_l1 n_l2 n_l3 duck leanl leanr dodge c_light',wash:'w_mud w_ice w_slime w_paint w_left w_right w_mid w_done c_arm',kite:'air c_should',garden:'calm c_slow',
  posep:'p_fly p_flex p_knee p_over p_robot p_tree p_star p_plane p_squat pose late c_tall',rps:'hand1 hand2 handok losthand r_rock r_paper r_sci r_shoot r_win r_lose r_tie r_none r_tap',says:'says s_up s_out s_frog s_one s_star trick listen late praise',
  dance:'first next fivesix danceend groove watchme d_clap d_fly d_point d_wave d_robot d_bhangra d_twist d_flex d_punch d_star streak'},

@@ -6,6 +6,12 @@
 (()=>{
 const W={
 /* games */
+'Masti Run':['Masti Run','मस्ती रन'],'New game':'Naya game','Only on FitMasti':'Sirf FitMasti par','90 seconds':'90 second',
+'Run, jump and dodge down the road':'Road par daudo, koodo aur bacho','Run on the spot. Jump the hurdles and step sideways to dodge':['Apni jagah par daudo. Hurdle aaye toh koodo, aur side mein hatkar bacho','अपनी जगह पर दौड़ो। हर्डल आए तो कूदो, और साइड में हटकर बचो'],
+'Run on the spot. The faster your feet, the faster you go':'Apni jagah par daudo. Pair jitne tez, speed utni zyada','Jump over the hurdles with both feet':'Hurdle aaye toh dono pairon se koodo','Step or lean to the side to change lane. Come back to the middle after':'Lane badalne ke liye side mein ek kadam lo ya jhuko. Phir beech mein wapas aao','Duck under the banners, and sprint when the road is clear':'Banner ke neeche jhuko, aur road khaali ho toh full speed mein bhaago',
+'Step left':['Left mein hato','लेफ़्ट में हटो'],'Step right':['Right mein hato','राइट में हटो'],'⬅ Step left':'⬅ Left mein','Step right ➜':'Right mein ➜','Get ready to jump':'Koodne ke liye ready','Get ready to duck':'Jhukne ke liye ready','Good! Stay there':'Badhiya! Yahin raho',
+'Sprint':['Full speed','फ़ुल स्पीड'],'Sprint! Run as fast as you can':['Full speed! Jitna tez ho sake bhaago','फ़ुल स्पीड! जितना तेज़ हो सके भागो'],'New place! Keep running':['Nayi jagah! Bhaagte raho','नई जगह! भागते रहो'],'Run on the spot':'Apni jagah par daudo','Run on the spot! Lift your knees':['Apni jagah par daudo! Ghutne upar','अपनी जगह पर दौड़ो! घुटने ऊपर'],
+'Green Valley':['Green Valley','ग्रीन वैली'],'Sunny Beach':['Sunny Beach','सनी बीच'],'Night City':['Night City','नाइट सिटी'],'Star Land':['Star Land','स्टार लैंड'],'Meters':'Meter','Dodged':'Kitne bache',
 'Bunny Bounce':['Bunny Bounce','बनी बाउंस'],'Rope Skip':['Rope Skip','रोप स्किप'],'Turbo Feet':['Turbo Feet','टर्बो फ़ीट'],'Rocket Squat':['Rocket Squat','रॉकेट स्क्वॉट'],
 'Puddle Hop':['Puddle Hop','पडल हॉप'],'Magic Gates':['Magic Gates','मैजिक गेट्स'],'Bubble Pop':['Bubble Pop','बबल पॉप'],'Ninja Spots':['Ninja Spots','निंजा स्पॉट्स'],
 'Window Wash':['Window Wash','विंडो वॉश'],'Kite Flyer':['Kite Flyer','काइट फ़्लायर'],'Tilt Garden':['Tilt Garden','टिल्ट गार्डन'],'Pose Party':['Pose Party','पोज़ पार्टी'],
@@ -178,6 +184,7 @@ const P=[
  [/^Both (\w+)! It's a tie!$/i,(m,t)=>[`Dono ${t(m[1])}! Barabar!`,`दोनों ${t(m[1])}! बराबर!`]],
  [/^You missed a spot (.+)!$/i,(m,t)=>[`Arre, ${t(m[1])} thoda reh gaya!`,`अरे, ${t(m[1])} थोड़ा रह गया!`]],
  [/^(\d+) streak$/i,m=>[`${m[1]} lagataar`]],
+ [/^\d+ m$/,m=>[m[0]]],
  [/^(\d+) in a row!$/i,m=>[`Lagataar ${m[1]}!`,`लगातार ${m[1]}!`]],
  [/^(\d+) bubbles!$/i,m=>[`${m[1]} bubbles!`,`${m[1]} बबल्स!`]],
  [/^Combo x(\d+)!$/i,m=>[`Combo x${m[1]}!`,`कॉम्बो ${m[1]} गुना!`]],
@@ -242,6 +249,7 @@ const H={
 'Score':'Score','Time':'Time','Paused':'Game ruka hai','Take a breather.':'Thoda saans le lo.','Resume':'Resume','Check my spot':'Meri jagah check karo','Leave game':'Game chhodo',
 'Leave this game?':'Game chhodna hai?',"Your points from this game won't be saved.":'Is game ke points save nahi honge.','Keep playing':'Khelte raho','Leave':'Chhodo',
 'How to play':'Kaise khelna hai','What is in it':'Isme kya kya hai',
+'<h3>New game</h3><span>only on FitMasti</span>':'<h3>Naya game</h3><span>sirf FitMasti par</span>',
 '<h3>Play a routine</h3><span>a few games in a row, the coach leads the way</span>':'<h3>Routine khelo</h3><span>ek ke baad ek games, coach saath rahega</span>','▶ PLAY':'▶ KHELO','No camera? Play with taps':'Camera nahi hai? Tap karke khelo',
 'Add to Home screen':'Home screen par lagao','Got it!':'Samajh gaye!',
 'Let the camera see you move':'Camera ko tumhare moves dekhne do','The video stays on this device. It is never saved or sent anywhere. Your browser will ask you next.':'Video isi device par rehta hai. Na save hota hai, na kahin jaata hai. Ab browser tumse permission maangega.',"Okay, let's go!":'Theek hai, chalo!','Back':'Wapas',

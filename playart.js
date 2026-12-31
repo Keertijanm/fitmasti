@@ -80,6 +80,40 @@ const TOYS={
   // a white card in the middle of the picture, on a soft shade
   card(x,y,w,h,cw,ch){ c.fillStyle='#0d2a2e8c'; c.fillRect(x,y,w,h); tile(x+(w-cw)/2,y+(h-ch)/2,cw,ch,min(cw,ch)*.08) }
 };
+/* ---------- Masti Run: the road and the things on it. Same parts as in kidart.js, in calm colors ---------- */
+const LANDS=[
+  {sky:['#bfe0ea','#eef7f4'],g:['#b9dcc4','#aed4ba'],road:['#f3f6f4','#e9efec'],hill:['#a7d0b4','#8fc2a4'],leaf:'#3e9b6f'},
+  {sky:['#f3cbb0','#fdf1e0'],g:['#f1dfbd','#ebd6ae'],road:['#faf6ee','#f3ebdd'],hill:['#8fc3cf','#e6cb9d'],leaf:'#4f9d8a'},
+  {sky:['#33566b','#e8b9a0'],g:['#7f9fa3','#76969b'],road:['#dfe8e8','#d3dfe0'],hill:['#45667a','#2f4f62'],leaf:'#f4c65a'},
+  {sky:['#8fb7cf','#f4f8fa'],g:['#e8f0f3','#dce8ed'],road:['#ffffff','#f1f5f6'],hill:['#c4d8e2','#9dbccb'],leaf:'#2f7f76'}];
+const dk=z=>5/(5+z);
+Object.assign(TOYS,{
+  dsky(w,h,hy,n,t,turn){ const L=LANDS[n], z=min(w/200,h/200), X=-turn*w*.12; c.fillStyle=down(0,hy,...L.sky); c.fillRect(0,0,w,hy+2);
+    circ(w*(n===1?.5:.22)+X*.3,hy*(n===1?.8:.5),(n===1?22:14)*z,n===2?'#fbe9c8':'#ffffffb3'); if(n===2) for(let i=0;i<18;i++) circ((i*.7549%1)*w,(i*.5698%1)*hy*.6,1.2,'#ffffffb3');
+    for(let i=0;i<3;i++){ const q=((i*.37+.15+t*.006)%1.2-.1)*w, y=hy*(.3+i*.14); box(q,y,(34+i*8)*z,5*z,2.5*z,'#ffffff99'); box(q+8*z,y-3.4*z,(16+i*4)*z,6*z,3*z,'#ffffff99') }
+    if(n===1){ c.fillStyle=L.hill[0]; c.fillRect(0,hy-9*z,w,12*z); for(let i=0;i<6;i++) box((i*.618%1)*w,hy-(7-i%3*2.4)*z,18*z,1.2*z,z,'#ffffff80') }
+    else if(n===2) for(let i=-2;i*20*z<w+60*z;i++){ const b=(14+((i+9)*37%26))*z; box(i*20*z+X,hy-b,17*z,b+3,2*z,L.hill[i&1]); for(let a=0;a<b/(7*z)-1;a++) if((a+i)&1) box(i*20*z+X+4*z,hy-b+(4+a*7)*z,9*z,2.4*z,z,'#fbe9c899') }
+    else if(n===3) for(const [q,a,b] of [[.08,.24,34],[.4,.2,24],[.68,.26,38],[.98,.2,26]]){ const x=w*q+X; c.fillStyle=L.hill[1]; c.beginPath(); c.moveTo(x-w*a,hy+2); c.lineTo(x,hy-b*z); c.lineTo(x+w*a,hy+2); c.fill(); c.fillStyle='#fff'; c.beginPath(); c.moveTo(x-w*a*.28,hy-b*z*.72); c.lineTo(x,hy-b*z); c.lineTo(x+w*a*.28,hy-b*z*.72); c.lineTo(x+w*a*.08,hy-b*z*.78); c.lineTo(x-w*a*.06,hy-b*z*.7); c.fill() }
+    if(n!==2) for(const [q,a,b,f] of n===1?[[0,.3,14,1],[1,.34,16,1]]:n===3?[[.2,.5,7,0],[.8,.5,8,0]]:[[.2,.4,20,0],[.8,.42,24,0],[.02,.3,14,1],[.5,.3,10,1],[.95,.3,15,1]]) oval(w*q+X*(1+f*.6),hy+4*z,w*a,b*z,L.hill[f]) },
+  droad(w,h,hy,fy,lw,d,n,turn,cx){ const L=LANDS[n], X=(o,k)=>w/2+(o-cx)*lw*k+turn*(1-k)**2*w*.34, Y=k=>hy+(fy-hy)*k, far=76, near=5/((h-hy)/(fy-hy))-5-.4, st=4; c.fillStyle=L.g[0]; c.fillRect(0,hy,w,h-hy);
+    const band=(a,b,k0,k1,f)=>{ c.fillStyle=f; c.beginPath(); c.moveTo(X(a,k0),Y(k0)-.8); c.lineTo(X(b,k0),Y(k0)-.8); c.lineTo(X(b,k1),Y(k1)+.7); c.lineTo(X(a,k1),Y(k1)+.7); c.fill() };
+    for(let i=Math.floor((d+far)/st);(i+1)*st>d+near;i--){ const k0=dk(min(far,(i+1)*st-d)), k1=dk(max(near,i*st-d)), e=i&1; if(e){ c.fillStyle=L.g[1]; c.fillRect(0,Y(k0),w,Y(k1)-Y(k0)+.7) }
+      band(-1.66,1.66,k0,k1,'#ffffff'); band(-1.6,1.6,k0,k1,MID); band(-1.54,1.54,k0,k1,L.road[e]); if(e) for(const q of [-.5,.5]) band(q-.02,q+.02,k0,k1,'#9fbdb5') } },
+  dprop(x,y,s,i,n){ const L=LANDS[n]; oval(x,y,s*.42,s*.08,'#12302f1f');
+    if(n===2){ box(x-s*.035,y-s*1.4,s*.07,s*1.4,s*.03,TEAL); circ(x,y-s*1.45,s*.42,'#f4c65a2e'); circ(x,y-s*1.45,s*.16,'#fbe3a6') }
+    else if(n===3){ box(x-s*.05,y-s*.3,s*.1,s*.3,s*.02,'#8a6a50'); for(const [b,a] of [[.2,.42],[.55,.33],[.88,.23]]){ c.fillStyle=i%2?L.leaf:'#3b8f84'; c.beginPath(); c.moveTo(x-a*s,y-b*s); c.lineTo(x,y-(b+.55)*s); c.lineTo(x+a*s,y-b*s); c.fill() } c.fillStyle='#fff'; c.beginPath(); c.moveTo(x-s*.09,y-s*1.22); c.lineTo(x,y-s*1.43); c.lineTo(x+s*.09,y-s*1.22); c.fill() }
+    else if(n===1){ line([[x,y],[x+s*.07,y-s*.6],[x+s*.18,y-s*1.15]],s*.09,'#b08a68'); for(const [a,q] of [[-.65,.12],[-.45,-.3],[.1,-.42],[.55,-.25],[.7,.15]]){ const p=[x+s*.18,y-s*1.15]; c.fillStyle=q<0?L.leaf:'#3b8573'; c.beginPath(); c.moveTo(...p); c.quadraticCurveTo(p[0]+a*s*.5,p[1]+(q-.36)*s,p[0]+a*s,p[1]+q*s); c.quadraticCurveTo(p[0]+a*s*.45,p[1]+(q-.12)*s,...p); c.fill() } }
+    else { box(x-s*.05,y-s*.6,s*.1,s*.6,s*.03,'#9a7860'); oval(x,y-s*1.02,s*.36,s*.52,i%2?L.leaf:'#57b487'); oval(x-s*.1,y-s*1.16,s*.15,s*.24,'#ffffff26') } },
+  dhurdle(x,y,w,s,hit){ if(hit){ c.globalAlpha=.5; c.translate(x,y); c.rotate(.12); c.translate(-x,-y+s*.1) } for(const q of [-.46,-.155,.155,.46]) box(x+w*q-s*.04,y-s*.42,s*.08,s*.42,s*.02,TEAL); tile(x-w/2,y-s*.5,w,s*.19,s*.05); const m=w/12; c.save(); c.beginPath(); c.roundRect(x-w/2,y-s*.5,w,s*.19,s*.05); c.clip(); for(let i=0;i<12;i+=2){ c.fillStyle=CORAL; c.beginPath(); c.moveTo(x-w/2+i*m,y-s*.5); c.lineTo(x-w/2+(i+1)*m,y-s*.5); c.lineTo(x-w/2+(i+1.5)*m,y-s*.31); c.lineTo(x-w/2+(i+.5)*m,y-s*.31); c.fill() } c.restore() },
+  dblock(x,y,s,i,n,hit){ if(hit) c.globalAlpha=.5; oval(x,y,s*.5,s*.09,'#12302f26'); box(x-s*.42,y-s*.86,s*.84,s*.88,s*.1,TEAL); box(x-s*.42,y-s*.86,s*.84,s*.12,s*.06,'#2b6f6a'); c.save(); c.beginPath(); c.roundRect(x-s*.32,y-s*.62,s*.64,s*.4,s*.06); c.clip(); c.fillStyle='#fff'; c.fillRect(x-s*.32,y-s*.62,s*.64,s*.4); c.fillStyle=SUN; for(let q=-.5;q<.5;q+=.24){ c.beginPath(); c.moveTo(x+q*s,y-s*.22); c.lineTo(x+(q+.12)*s,y-s*.22); c.lineTo(x+(q+.32)*s,y-s*.62); c.lineTo(x+(q+.2)*s,y-s*.62); c.fill() } c.restore() },
+  dbar(x,y,w,s,t,hit){ if(hit) c.globalAlpha=.5; for(const d of [-1,1]) box(x+d*w/2-s*.05,y-s*1.75,s*.1,s*1.75,s*.03,TEAL); tile(x-w/2,y-s*1.62,w,s*.48,s*.08); box(x-w/2+3,y-s*1.23,w-6,s*.08,s*.03,CORAL); for(const q of [-.3,0,.3]){ const X=x+w*q, Y=y-s*(1.5-Math.abs(sin(t*4))*.05); line([[X-s*.13,Y],[X,Y+s*.13],[X+s*.13,Y]],s*.06,MID) } },
+  darch(x,y,w,s,n,t){ c.lineCap='butt'; for(const [l,f] of [[.5,'#ffffff'],[.36,MID],[.12,SUN]]){ c.strokeStyle=f; c.lineWidth=s*l; c.beginPath(); c.ellipse(x,y,w*.5+s*.2,s*2.5,0,PI,T2); c.stroke() } },
+  dgo(x,y,s,t){ for(let i=0;i<2;i++){ const Y=y-s*(.9+i*.32)-Math.abs(sin(t*5))*s*.08, p=[[x-s*.2,Y-s*.1],[x,Y+s*.1],[x+s*.2,Y-s*.1]]; line(p,s*.19,'#fff'); line(p,s*.1,MID) } },
+  dlines(w,h,x,y,p,t){ for(let i=0;i<10;i++){ const a=i*2.4+Math.floor(t*12)*.7, u=(t*2+i*.37)%1, r=min(w,h)*(.32+u*.6); line([[x+cos(a)*r,y+sin(a)*r],[x+cos(a)*r*1.15,y+sin(a)*r*1.15]],1.5+u*2.5,'#ffffff80') } },
+  // your coach from behind. s: as in Kid mode
+  runner3(x,y,s,P,t){ const f=s*.82, A=(a,up)=>up?arm(2.2,2.7,.1,.1):{a:.2,b:-.06,az:a*.75,bz:1.35+a*.5,hold:0}, up=P.jump>.05; oval(x,y,f*(.3-min(.12,P.jump*.3)),f*.04,'#12302f26');
+    window.FMTrainer.draw(c,who(),x,y,f,{back:1,fist:1,jump:P.jump*1.1,c:P.c?P.c*.95:.05,ls:P.c?.45:.05,out:.12,kl:up?.55:P.kl*.95,kr:up?.75:P.kr*.95,lean:P.lean*.8,tilt:P.trip?sin(t*30)*6:0,L:A(P.al,up),R:A(P.ar,up)},false,{key:'run'}) }
+});
 const on=(ctx,f)=>{ const was=c; c=ctx; c.save(); c.lineCap=c.lineJoin='round'; try{ return f() }finally{ c.restore(); c=was } };
 const toy=Object.fromEntries(Object.entries(TOYS).map(([k,f])=>[k,(ctx,...a)=>on(ctx,()=>f(...a))]));
 // what a pill looks like: ready (white), do it now (yellow), well done (teal), missed (coral)
