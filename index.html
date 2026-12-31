@@ -282,10 +282,21 @@ html:not([data-mode=adult]) #coachSw{display:none}
 [data-mode=adult] .week i{border-radius:5px 5px 2px 2px}
 [data-mode=adult] .hist div{border-color:var(--line)}
 [data-mode=adult] .foot{background:var(--teal);color:#fff;border-radius:20px}[data-mode=adult] :is(.foot a,.flogo){color:#f4c65a}
-[data-mode=adult] .dhero{max-height:26vh;border-radius:20px;box-shadow:none;background:var(--soft);background:color-mix(in srgb,var(--c) 26%,#fff)}
-[data-mode=adult] .dhero .dot{display:none}[data-mode=adult] .dhero .big{font-size:min(22vw,92px);filter:none;animation:none}
-[data-mode=adult] .dhero .tag{background:var(--teal)}
-[data-mode=adult] #dName{font-size:32px}[data-mode=adult] #dGoal{font-size:17px}
+/* a game's page is its card, opened up: the same white card, picture, body area, name and line of text */
+html:not([data-mode=adult]) .adultOnly{display:none}
+[data-mode=adult] .dL{margin-top:12px;padding:12px 14px 16px;background:#fff;border:1px solid var(--line);border-radius:20px}
+[data-mode=adult] .dhero{height:clamp(200px,32vh,300px);max-height:none;aspect-ratio:auto;margin:0 0 14px;border-radius:14px;box-shadow:none;background:var(--soft);background:linear-gradient(color-mix(in srgb,var(--c) 14%,#fff),color-mix(in srgb,var(--c) 46%,#fff))}
+[data-mode=adult] .dhero:is([data-kind=coach],[data-kind=routine]){background:linear-gradient(#eef5f1,#b9d8cf)}
+[data-mode=adult] .dhero .act{position:absolute;left:50%;bottom:0;height:100%;aspect-ratio:1;transform:translateX(-50%)}
+[data-mode=adult] .dhero .em{position:absolute;left:12px;top:12px;display:grid;place-items:center;width:46px;height:46px;font-size:24px;border-radius:12px;background:#fff}
+[data-mode=adult] .dhero .best{position:absolute;right:12px;top:12px;padding:3px 10px;border-radius:999px;background:#fff;color:var(--ink);font-size:13px;font-weight:700}
+[data-mode=adult] .dhero .min{position:absolute;left:12px;top:12px;display:grid;place-items:center;align-content:center;width:72px;height:72px;border-radius:14px;background:var(--teal);color:#fff;font:800 30px/1 Manrope,sans-serif}.dhero .min small{font-size:13px}
+[data-mode=adult] #dTag{margin:0;font-size:13.5px;font-weight:700;color:#0f6d67}[data-mode=adult] #dBlurb{margin:4px 0 0;font-size:16px;font-weight:700}[data-mode=adult] #dBlurb:empty{display:none}
+#dMoves{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 14px}#dMoves:empty{display:none!important}#dMoves div{text-align:center;font-size:12px;font-weight:700;line-height:1.25;overflow-wrap:break-word}#dMoves canvas{display:block;width:100%;aspect-ratio:1;margin-bottom:5px;border-radius:12px;background:linear-gradient(#eef5f1,#b9d8cf)}@media(max-width:359px){#dMoves{gap:5px}#dMoves div{font-size:10.5px}}
+[data-mode=adult] #detail .sndrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}[data-mode=adult] #detail .sndrow .tog{padding:8px 6px;font-size:13.5px;line-height:1.3}
+[data-mode=adult] .steps li.withPic{position:relative;grid-template-columns:84px 1fr}[data-mode=adult] .steps .act{width:84px;height:84px;border-radius:14px;background:linear-gradient(#eef5f1,#b9d8cf)}[data-mode=adult] .steps li.withPic b{position:absolute;left:-6px;top:-6px;width:28px;height:28px;border-radius:9px;font-size:15px}
+@media(min-width:900px){[data-mode=adult] #detail .wrap{max-width:1000px}[data-mode=adult] .dcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px;align-items:start}[data-mode=adult] .dhero{height:300px}[data-mode=adult] #detail .dfoot .wrap{max-width:480px}}
+[data-mode=adult] #dName{font-size:30px;margin:2px 0}[data-mode=adult] #dGoal{font-size:16px;margin:6px 0 14px}[data-mode=adult] #dWatch{margin-bottom:12px}
 [data-mode=adult] .chips span{border:1px solid var(--line);border-radius:10px;background:#fff}
 [data-mode=adult] .speeds button{background:#fff;border:1px solid var(--line);color:var(--ink)}[data-mode=adult] .speeds button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
 [data-mode=adult] .steps li b{background:#fff;border:1px solid var(--line);font-family:Manrope,sans-serif}
@@ -543,7 +554,7 @@ html[data-mode=kid] #fitHint{margin:0;text-align:left;background:#fff;color:#2b1
   <button class="back" id="dBack" aria-label="Back">←</button>
   <div class="dcols"><div class="dL">
   <div class="dhero" id="dHero"></div>
-  <h2 id="dName"></h2><p id="dGoal"></p><button id="dWatch"></button>
+  <p id="dTag" class="adultOnly"></p><h2 id="dName"></h2><p id="dBlurb" class="adultOnly"></p><p id="dGoal"></p><div id="dMoves" class="adultOnly"></div><button id="dWatch"></button>
   <div class="chips" id="dChips"></div>
   </div><div class="dR">
   <div class="sndrow" style="margin-top:12px"><button class="tog" data-snd="sfx"></button><button class="tog" data-snd="voice"></button><button class="tog" data-snd="music"></button></div>
@@ -939,7 +950,7 @@ const TR=[
  {bpm:112,sw:.1,ch:['C','Ad7','Dd7','Gd7'],bass:'stride',dr:{h:'..x...x.'},keys:{i:'piano',st:[2,6],len:.2},lead:{i:'piano',rh:'xxx.x.xx',oct:2}},
  {bpm:112,sw:0,ch:['F','C','Gd7','C'],bass:'calypso',dr:{k:'x..x..x.',x:'..x..x..',h:'xxxxxxxx'},keys:{i:'pluck',st:[1,3,5,7],len:.15},lead:{i:'steel',rh:'x.xx.xx.',oct:2}},
 ];
-const GM=window.FMMusic; let noMusic=false, gameTune='';   // Grown-up mode's recorded music (music.js). noMusic: it can't be loaded, so use the simple tunes
+const GM=window.FMMusic; let noMusic=false, gameTune='', pageKey='', pageTune='';   // Grown-up mode's recorded music (music.js). noMusic: it can't be loaded, so use the simple tunes. pageKey, pageTune: the game whose page is open, and its music
 const VOL=.07; // very low: sits under the coach voice and sound effects
 let ac,out,nb,timer=0,cur=-1,t0=0,src=null;
 function env(g,t,a,p,d,s,r,l){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(p,t+a);g.gain.setTargetAtTime(p*s,t+a,d);g.gain.setTargetAtTime(0,t+l,r)}
@@ -1036,9 +1047,9 @@ function record(k,bpm){
     for(let i=0;i<N;i++) o[i]=Math.tanh(o[i]*1.1)*.85; // round off the loudest peaks
     return {b,len:N/sr} })().catch(()=>null);
   rec={k,bpm,p}; return p }
-function playSong(i){ const bpm=songBpm; record(i-SONG0,bpm).then(r=>{ if(!r||cur!==i||src) return;
+function playSong(i){ const bpm=songBpm; record(i-SONG0,bpm).then(r=>{ if(!r||cur!==i||src||bpm!==songBpm) return;
   src=ac.createBufferSource(); src.buffer=r.b; src.loop=true; src.loopEnd=r.len; src.connect(out); t0=ac.currentTime+.05; src.start(t0);
-  timer=setInterval(()=>{ const ad=MD.adult, talk=ad?CV.loud||speechSynthesisOn():talking(); out.gain.setTargetAtTime(ad?talk?talk===1?.45:.36:.7:talk?.13:.3,ac.currentTime,ad?talk?.04:.16:.12) },80) }) }
+  timer=setInterval(()=>{ const ad=MD.adult, talk=ad?CV.loud||speechSynthesisOn():talking(); out.gain.setTargetAtTime(ad?talk?talk===1?.45:.36:vis('play')&&phase!=='fit'?.7:.5:talk?.13:.3,ac.currentTime,ad?talk?.04:.16:.12) },80) }) }
 function stop(){ GM?.stop(phase==='paused'); if(src){ src.stop(ac.currentTime+.2); src=null } clearInterval(timer); timer=0; cur=-1; if(out&&ac){ out.gain.cancelScheduledValues(ac.currentTime); out.gain.setTargetAtTime(0,ac.currentTime,.08) } }
 // which tune fits the screen we are on right now (numbers match the music box page, minus 1)
 const TUNE={wash:11,ninja:7,rope:2,race:2,bunny:2,rps:3,says:4,puddle:4,posep:5,coachPower:7,rocket:7,coachWarm:8,gates:8,coachDesk:10};
@@ -1046,9 +1057,10 @@ const vis=id=>{const e=document.getElementById(id); return !!e&&e.style.display!
 function want(){
   if(!AU.music||document.hidden) return -1;
   if(vis('vidM')) return -1;   // the how-to-play video has its own sound
-  if(MD.adult&&GM&&!noMusic){ if(!vis('play')||vis('result')||!game) return 'menu';
+  if(MD.adult&&GM&&!noMusic){ if(vis('detail')) return pageTune||'menu';   // a game's page already plays that game's music
+    if(!vis('play')||vis('result')||!game) return 'menu';
     if(phase==='paused') return -1;
-    return state?.song==null?gameTune:phase==='fit'||phase==='rest'?'menu':SONG0+state.song }   // Dance Party keeps its songs, because its scoring follows them
+    return state?.song==null?gameTune:phase==='rest'?'menu':SONG0+state.song }   // Dance Party keeps its songs, because its scoring follows them
   if(MD.adult&&state?.song==null) return vis('play')&&phase==='paused'?-1:vis('play')&&!vis('result')&&phase!=='fit'&&phase!=='rest'&&game&&game.tag!=='sit'?key==='coachWarm'?1:7:6;   // Grown-up mode: one easy tune, and a steady beat for moving
   if(vis('result')) return 9;
   if(vis('who')||vis('installM')) return 11;
@@ -1066,11 +1078,13 @@ setInterval(tick,300);
 const duck=n=>GM?.speak(n);
 if(GM) setInterval(()=>{ if(MD.adult) GM.speak(CV.loud||(speechSynthesisOn()?2:0)) },60);   // the music makes room for the coach
 // Grown-up mode: choose the track for a game and get it ready
-const tune=(k,step)=>{ if(!MD.adult||!GM) return; noMusic=false; gameTune=GM.pick(k,step); if(AU.music) GM.load(gameTune) };
+const tune=(k,step)=>{ if(!MD.adult||!GM) return; noMusic=false; gameTune=pageKey===k&&!step?pageTune:GM.pick(k,step); pageKey=''; if(AU.music) GM.load(gameTune) };   // the track from the game's page plays on into the game
+// Grown-up mode: a game's page is open, so play that game's music. s: its dance song {song,bpm}. No game (a routine's page): the general music
+const page=(k='',s=null)=>{ if(!MD.adult||!GM) return; noMusic=false; pageKey=k; if(s){ pageTune=SONG0+s.song; song(s.song,s.bpm) } else { pageTune=k&&GM.pick(k); if(k&&AU.music) GM.load(pageTune) } };
 // how many beats of the dance song you have heard so far (null when it is not playing)
 const beat=()=>src&&ac?.state==='running'?(ac.currentTime-(ac.outputLatency||0)-t0)*songBpm/60:null;
-const song=(k,bpm)=>{ songBpm=bpm; if(AU.music) record(k,bpm) }; // get a song ready before it is needed
-return {tick,stop,beat,song,record,duck,tune,songs:SONGS.length,get cur(){return cur},get t0(){return t0}} })();
+const song=(k,bpm)=>{ if(cur===SONG0+k&&bpm!==songBpm) stop(); songBpm=bpm; if(AU.music) record(k,bpm) }; // get a song ready before it is needed
+return {tick,stop,beat,song,record,duck,tune,page,songs:SONGS.length,get cur(){return cur},get t0(){return t0}} })();
 document.addEventListener('pointerdown',()=>unlockAudio(),{capture:true});
 
 function shout(t,col='#ffd23f',x=W/2,y=H*.3){ SH.push({t,col,x,y,life:1}); if(col==='#ff5d8f') sfx('oops'); say(t) }
@@ -2081,6 +2095,8 @@ const META={
 // how-to-play videos. A game without its own video shows the new-user one.
 const VIDS={dance:'dance',posep:'pose-party',rope:'rope-skip',rps:'rock-paper-scissors',coachDesk:'desk-stretch',coachPower:'power-moves',ninja:'ninja-spots',race:'turbo-feet',coachWarm:'warm-up'};
 let dKey='';
+// the music for a game's page. Dance Party: the song of the next round, at the chosen speed
+const pageMusic=k=>BGM.page(k,k==='dance'?{song:D_NEXT%BGM.songs,bpm:D_BPM*speedOf(k)[3]}:null);
 function showDetail(k){
   if(!me()) return openWho();
   const G=GAMES[k], m=META[k]||{area:'Whole body',len:'1 minute',low:true,steps:[G.how]}; dKey=k;
@@ -2088,17 +2104,19 @@ function showDetail(k){
   $('dHero').style.setProperty('--c',G.col);
   $('dHero').innerHTML=dots+(G.coach?`<span class="tag">${T('Follow the coach')}</span>`:G.tag==='sit'?`<span class="tag">${T('Sit & play').replace('&','&amp;')}</span>`:`<span class="tag">${T('Get up & play').replace('&','&amp;')}</span>`)+(kidArt(k)?artOf(k,G.tag==='sit'):`<span class="big">${G.em}</span>`);
   $('dName').textContent=T(G.name); $('dGoal').textContent=T(G.how);
-  const chips=['💪 '+(MD.adult?MD.tag(k):'Works your '+m.area.toLowerCase()),'⏱ '+m.len];
+  if(MD.adult){ const b=bestOf()[bestKey(k)]; $('dHero').dataset.kind=G.coach?'coach':'game'; $('dHero').innerHTML=(window.FMTrainer?actPic(k):'')+(G.coach&&window.FMTrainer?'':`<span class="em">${G.em}</span>`)+(b!=null?`<span class="best">${T('Best '+b)}</span>`:'');
+    $('dTag').textContent=T(MD.tag(k)); $('dBlurb').textContent=G.coach?'':T(G.blurb); $('dMoves').innerHTML=G.coach&&window.FMTrainer?movePics(k):'' }
+  const chips=['⏱ '+m.len]; if(!MD.adult) chips.unshift('💪 Works your '+m.area.toLowerCase());   // Grown-up mode has the body area above the name
   if(G.tag==='sit') chips.push('🪑 Play sitting down'); else if(G.tag==='both') chips.push('🪑 Seated version');
   if(m.low) chips.push('🌱 Easy on your body');
   $('dChips').innerHTML=chips.map(c=>`<span>${T(c)}</span>`).join('');
-  $('dSteps').innerHTML=m.steps.map((t,i)=>`<li><b>${i+1}</b><span>${T(t)}${MD.adult&&G.moves&&i===1?`<br><small>${moveNames(G.moves)}</small>`:''}</span></li>`).join('');
+  $('dSteps').innerHTML=m.steps.map((t,i)=>`<li><b>${i+1}</b><span>${T(t)}${MD.adult&&G.moves&&i===1&&!window.FMTrainer?`<br><small>${moveNames(G.moves)}</small>`:''}</span></li>`).join('');
   $('dWatch').textContent=T(VIDS[k]?'🎬 Watch how to play':'🎬 New here? Watch how it works');
-  speedUI(); $('dHow').style.display=''; $('dPlan').style.display='none'; $('home').style.display='none'; $('detail').style.display='block'; $('detail').scrollTop=0; pics();
+  pageMusic(k); speedUI(); $('dHow').style.display=''; $('dPlan').style.display='none'; $('home').style.display='none'; $('detail').style.display='block'; $('detail').scrollTop=0; pics(); thumbs();
 }
 function speedUI(){ $('dSpeed').style.display=GAMES[dKey].speed?'':'none'; const now=speedOf(dKey)[0], box=$('dSpeed').querySelector('.speeds');
   box.innerHTML=SPEEDS.map(([k,n,e])=>`<button data-v="${k}" aria-pressed="${k===now}"><span>${e}</span>${T(n)}</button>`).join('');
-  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{ unlockAudio(); sfx('click'); store.set('speed',{...store.get('speed',{}),[dKey]:b.dataset.v}); speedUI(); box.querySelector('[aria-pressed=true]').focus() }) }
+  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{ unlockAudio(); sfx('click'); store.set('speed',{...store.get('speed',{}),[dKey]:b.dataset.v}); if(dKey==='dance') pageMusic(dKey); speedUI(); box.querySelector('[aria-pressed=true]').focus() }) }
 function openVid(){ const k=VIDS[dKey], v=$('vidEl'); hush(); BGM.stop(); $('vidT').textContent=T(k?GAMES[dKey].name:'How to play FitMasti'); v.poster=`videos/${k||'new-user'}.jpg`; v.src=`videos/${k||'new-user'}.mp4`; $('vidM').style.display='grid'; v.play().catch(()=>{}); $('vidX').focus({preventScroll:true}) }
 function closeVid(){ const v=$('vidEl'); v.pause(); v.removeAttribute('src'); v.load(); $('vidM').style.display='none'; $('dWatch').focus({preventScroll:true}) }
 $('dWatch').onclick=openVid; $('vidX').onclick=closeVid; $('vidPlay').onclick=()=>{ closeVid(); $('dPlay').click() };
@@ -2126,12 +2144,13 @@ const stepSecs=st=>{ const m=stepMoves(st); return st.secs||(m?m.reduce((a,k)=>a
 const moveNames=ms=>[...new Set(ms)].map(m=>T(MOVES[m].name)).join(' · ');
 function startRoutine(id){ const r=routine(id); if(!me()) return openWho(); gcEvent('routine-'+id,'Routine: '+r.name); RT={id,r,i:0,step:r.steps[0],secs:0,reps:0}; play(RT.step.g,RT.step) }
 function nextStep(){ RT.i++; RT.step=RT.r.steps[RT.i]; const was=relaxed; play(RT.step.g,RT.step); relaxed=was }
-function showRoutine(id){ if(!me()) return openWho(); const r=routine(id); dKey='routine:'+id;
+function showRoutine(id){ if(!me()) return openWho(); const r=routine(id); dKey='routine:'+id; BGM.page();
   $('dHero').style.setProperty('--c',r.col); $('dHero').innerHTML=`<span class="tag">${T('Routine')}</span>${kidArt("r-"+id)?artOf("r-"+id):`<span class="big">${r.em}</span>`}`;
+  if(MD.adult){ $('dHero').dataset.kind='routine'; $('dHero').innerHTML=(window.FMTrainer?actPic(r.steps[0].g):'')+`<span class="min">${r.mins}<small>${T('min')}</small></span>`; $('dTag').textContent=T('Routine'); $('dBlurb').textContent=$('dMoves').innerHTML='' }
   $('dName').textContent=T(r.name); $('dGoal').textContent=T(r.blurb); $('dWatch').textContent=T('🎬 New here? Watch how it works');
   $('dChips').innerHTML=['⏱ About '+r.mins+' min',r.sit?'🪑 Play sitting down':'🧍 Play standing up','😌 Short rests in between'].map(c=>`<span>${T(c)}</span>`).join('');
-  $('dSteps').innerHTML=r.steps.map((st,i)=>`<li${kidArt(st.g)?' class="withPic"':''}><b>${i+1}</b>${kidArt(st.g)?artOf(st.g,r.sit):''}<span>${stepName(st)} <span class="note">· ${fmt(Math.round(stepSecs(st)/5)*5)}</span>${MD.adult&&stepMoves(st)?`<br><small>${moveNames(stepMoves(st))}</small>`:''}</span></li>`).join('');
-  $('dSpeed').style.display='none'; $('dHow').style.display='none'; $('dPlan').style.display=''; $('home').style.display='none'; $('detail').style.display='block'; $('detail').scrollTop=0; pics() }
+  $('dSteps').innerHTML=r.steps.map((st,i)=>`<li${kidArt(st.g)||MD.adult&&window.FMTrainer?' class="withPic"':''}><b>${i+1}</b>${kidArt(st.g)?artOf(st.g,r.sit):MD.adult&&window.FMTrainer?actPic(st.g,200):''}<span>${stepName(st)} <span class="note">· ${fmt(Math.round(stepSecs(st)/5)*5)}</span>${MD.adult&&stepMoves(st)?`<br><small>${moveNames(stepMoves(st))}</small>`:''}</span></li>`).join('');
+  $('dSpeed').style.display='none'; $('dHow').style.display='none'; $('dPlan').style.display=''; $('home').style.display='none'; $('detail').style.display='block'; $('detail').scrollTop=0; pics(); thumbs() }
 function routineDone(log){ const r=RT.r, id=RT.id; gcEvent('routine-done-'+id,'Finished routine: '+r.name); RT.over=true; stopCamera();
   if(MD.adult) $('resStars').innerHTML=dayRing(minsOf(todayOf(log))); else { setPic('resPic','win3'); $('resStars').textContent='🏅' }
   $('resTitle').textContent=T('Routine complete!'); $('resNote').textContent=r.em+' '+T(r.name);
@@ -2151,12 +2170,41 @@ function tileHTML(k,G,best,sit){ const b=best[bestKey(k)]; if(!MD.adult&&KA?.has
 const THUMB={coachWarm:'march',coachPower:'squat',coachDesk:'side'}, D_CARD=['Butterfly','Disco Point','Bhangra Bounce','Twist','Superstar'],   // the dance moves named on the Dance Party card, and a disco point with a lower arm so the hand stays in the picture
   D_THUMB=[K([128,118],[45,-45],{hip:.1}),K([-15,-35],[45,-45],{hip:-.1}),K([128,118],[45,-45],{hip:.1}),K([-15,-35],[45,-45],{hip:-.1}),K([45,-45],[128,118],{hip:-.1}),K([45,-45],[-15,-35],{hip:.1}),K([45,-45],[128,118],{hip:-.1}),K([45,-45],[-15,-35],{hip:.1})];
 function coachCard(k,G,best){ const b=best[bestKey(k)]; return `<button class="tile main" data-g="${k}" style="--c:${G.col}"><canvas width="240" height="240" data-m="${k}" aria-hidden="true"></canvas><span class="txt"><span class="bt">${T(MD.tag(k)).replace('&','&amp;')}</span><h4>${T(G.name)}</h4><small>${k==='dance'?D_CARD.map(n=>T(n)).join(' · '):moveNames(G.moves)}</small><span class="go">${T('▶ START')} · ${T(META[k].len)}</span></span>${b!=null?`<span class="best">${T('Best '+b)}</span>`:''}</button>` }
+// What the coach does in the picture on a game's card and page: ACT[game](t) gives the pose, t in seconds. Every game shows the move you make in it.
+const TM=window.FMTrainer?.MOVES, armTo=(a,b=a,az=.03,bz=.05)=>({a,b,az,bz,hold:0}), swing=(t,per)=>(1-Math.cos(t/per*Math.PI*2))/2, DOWN=armTo(.16,.06,.02,.28), GUARD=armTo(.3,1.9,.2,1.1),
+  takeTurns=(t,secs,...ps)=>{ const i=Math.floor(t/secs)%ps.length; return {id:'p'+i,...ps[i](t)} },   // the coach glides from one pose to the next
+  mv=(m,per=MOVES[m].per)=>t=>TM[m](t/per%1), steps=(q,b)=>{ const n=Math.floor(b); return dPose(q[n%q.length],q[(n+1)%q.length],b-n) };
+const ACT={
+  coachWarm:mv('march'), coachPower:mv('squat'), coachDesk:mv('side'), dance:t=>steps(D_THUMB,t*1.6),
+  bunny:t=>{ const p=TM.rope(t/.8%1); delete p.rope; const A=armTo(.45,1.9,.2,.9); return {...p,jump:p.jump*1.5,L:A,R:A} },
+  rope:mv('rope'), race:mv('march',.62), rocket:mv('squat'), garden:mv('tilt'),
+  puddle:t=>{ const u=t/1.1, k=u%1, side=Math.floor(u)%2?1:-1, go=Math.min(1,k/.6), A=armTo(.9,1.1); return {ls:.3,jump:Math.sin(go*Math.PI)*.11,c:go<1?.1:.35*Math.sin((k-.6)/.4*Math.PI),dx:side*(go-.5)*52,L:A,R:A} },
+  gates:t=>takeTurns(t,1.6,mv('star'),()=>({ls:.1,L:armTo(2.95,3.08),R:armTo(2.95,3.08)}),mv('plane'),()=>({ls:.5,c:.8,yaw:.4,L:armTo(.3,1.2,.9,1.1),R:armTo(.3,1.2,.9,1.1)})),
+  bubbles:t=>takeTurns(t,.95,()=>({ls:.4,hip:-.03,lean:.03,look:-.6,L:DOWN,R:armTo(2.5,2.6)}),()=>({ls:.4,hip:.03,lean:-.03,look:-.6,L:armTo(2.1,2.3),R:DOWN}),()=>({ls:.4,L:DOWN,R:armTo(1.6,1.7)}),()=>({ls:.4,hip:.03,look:-.6,L:armTo(2.7,2.8),R:DOWN})),
+  ninja:t=>takeTurns(t,.8,()=>({fist:1,ls:.7,c:.25,lean:.03,L:GUARD,R:armTo(1.6,1.6)}),()=>({fist:1,ls:.7,c:.3,L:GUARD,R:GUARD}),()=>({fist:1,ls:.7,c:.25,lean:-.03,L:armTo(1.6,1.6),R:GUARD}),()=>({fist:1,ls:.3,kr:.95,L:GUARD,R:GUARD})),
+  wash:t=>{ const w=Math.sin(t*3), v=Math.cos(t*1.5)*.25; return {ls:.45,hip:w*.02,lean:w*.02,look:-.4,L:DOWN,R:armTo(2.1+w*.35+v,2.75+w*.75)} },
+  kite:t=>{ const w=swing(t,3), A=armTo(1.25+w*1.3,1.75+w*1.15); return {look:-w*.6,L:A,R:A} },
+  posep:t=>takeTurns(t,1.7,()=>({...TM.side(0),lean:0,hip:0,tilt:0,fist:1}),()=>({kl:1,ls:.1,L:armTo(2.75,3.35),R:armTo(2.75,3.35)}),()=>({ls:.75,c:.2,fist:1,L:armTo(1.55,2.95),R:armTo(1.55,2.95)}),mv('star')),
+  rps:t=>{ const k=t%3, bob=k<1.5?Math.abs(Math.sin(k/1.5*Math.PI*3)):0; return {fist:k<1.5||Math.floor(t/3)%2?1:0,L:DOWN,R:armTo(.75,2.5+bob*.25,.1,.3)} },
+  says:t=>takeTurns(t,1.7,mv('reach'),mv('march'),mv('plane'),()=>({ls:.2,L:DOWN,R:armTo(1.2,2.75)}))
+};
+const ACT_SIT=new Set(['coachDesk','kite','garden','rps']), ACT_HIGH=new Set(['rope','bunny','puddle','gates','bubbles','posep','says','reach','jacks','star','side']),   // ACT_HIGH: the arms or a jump go right up, so the coach is drawn a bit smaller
+  STILL={coachPower:.9,rocket:.9,coachDesk:.5,rope:.05,bunny:.8,puddle:.3,kite:1.5,garden:.7,race:.15,rps:.3};   // STILL: the moment to show when the device asks for less motion
+// draws the coach into a square canvas that is 240 units wide. The desk hides the legs when you play sitting down
+function drawAct(c,pose,sit,key,high){ const c2=c.getContext('2d'), z=c.width/240, ropeOf=(a,b,top,bot,th,k)=>{ const m=(top+bot)/2+(bot-top)/2*Math.cos(th), front=Math.sin(th)<0; c2.save(); c2.strokeStyle='#e4574f'; c2.lineCap='round'; c2.globalAlpha=front?1:.55; c2.lineWidth=k*(front?.022:.014); c2.beginPath(); c2.moveTo(a[0],a[1]); c2.quadraticCurveTo((a[0]+b[0])/2,2*m-(a[1]+b[1])/2,b[0],b[1]); c2.stroke(); c2.restore() };
+  c2.setTransform(z,0,0,z,0,0); c2.clearRect(0,0,240,240); FMTrainer.draw(c2,coachId(),120+(pose.dx||0),sit?238:226,sit?high?138:156:high?122:148,pose,sit,{key,rope:ropeOf});
+  if(sit){ c2.fillStyle='#c9a27e'; c2.beginPath(); c2.roundRect(14,190,212,16,6); c2.fill(); c2.fillStyle='#e6d3bd'; c2.fillRect(24,206,192,34) } }
+// data-m: a game. data-v: one move, of a coach workout (its id) or of the dance (its number)
 let thumbT=0;
-function thumbs(){ clearTimeout(thumbT); if(!MD.adult||!window.FMTrainer||$('home').style.display==='none') return; const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  if(!document.hidden) document.querySelectorAll('.main canvas').forEach(c=>{ const b=c.getBoundingClientRect(); if(!still&&(b.bottom<0||b.top>innerHeight)) return; const k=c.dataset.m, m=THUMB[k], sit=k==='coachDesk', c2=c.getContext('2d'), t=performance.now()/1000, mv=MOVES[m];
-    c2.clearRect(0,0,240,240); if(k==='dance'){ const q=D_THUMB, b=still?0:t*1.6, n=Math.floor(b); FMTrainer.draw(c2,coachId(),120,226,146,dPose(q[n%q.length],q[(n+1)%q.length],b-n),false,{key:'thumb-dance'}); return }
-    FMTrainer.draw(c2,coachId(),120,sit?238:226,sit?156:148,FMTrainer.MOVES[m](still?(m==='squat'?.4:.2):t/mv.per%1),sit,{key:'thumb-'+k}); if(sit){ c2.fillStyle='#c9a27e'; c2.beginPath(); c2.roundRect(14,190,212,16,6); c2.fill(); c2.fillStyle='#e6d3bd'; c2.fillRect(24,206,192,34) } });
+function thumbs(){ clearTimeout(thumbT); if(!MD.adult||!window.FMTrainer) return; const at=['home','detail'].find(i=>$(i).style.display==='block'); if(!at) return; const still=matchMedia('(prefers-reduced-motion:reduce)').matches, t=performance.now()/1000;
+  if(!document.hidden&&$('vidM').style.display!=='grid') $(at).querySelectorAll('canvas[data-m],canvas[data-v]').forEach(c=>{ const b=c.getBoundingClientRect(); if(!still&&(b.bottom<0||b.top>innerHeight||b.right<0||b.left>innerWidth)) return; const {m,v}=c.dataset;
+    if(m) return drawAct(c,ACT[m](still?STILL[m]??.4:t),ACT_SIT.has(m),at+m,ACT_HIGH.has(m));
+    if(DANCE[v]) return drawAct(c,steps(DANCE[v].k,still?0:t*1.6),false,'mv'+v,true);
+    drawAct(c,TM[v]((still?(v==='squat'?.4:.2):t/MOVES[v].per)%1),dKey==='coachDesk'||dKey==='routine:desk',at+'mv'+v,ACT_HIGH.has(v)) });
   if(!still) thumbT=setTimeout(thumbs,50) }
+const actPic=(k,n=520)=>`<canvas class="act" width="${n}" height="${n}" data-m="${k}" aria-hidden="true"></canvas>`;
+// the pictures of the moves in a workout
+const movePics=k=>(k==='dance'?D_CARD.map(n=>[DANCE.findIndex(d=>d.name===n),n]):[...new Set(GAMES[k].moves||[])].map(m=>[m,MOVES[m].name])).filter(([v])=>v!==-1).map(([v,n])=>`<div><canvas width="160" height="160" data-v="${v}" aria-hidden="true"></canvas><span>${T(n)}</span></div>`).join('');
 const minsOf=log=>log.reduce((a,e)=>a+(e.secs||0),0)/60, todayOf=log=>{ const t=dayKey(new Date()); return log.filter(e=>dayKey(e.date)===t) };
 function streakOf(log){ const days=new Set(log.map(e=>dayKey(e.date))); let n=0; for(let d=new Date();days.has(dayKey(d));d.setDate(d.getDate()-1)) n++; return n }
 const GOAL=15;   // active minutes a day
