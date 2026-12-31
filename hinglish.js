@@ -42,6 +42,8 @@ const W={
 'Watch Coach Kiwi on one side and copy the move':['Ek side Coach Kiwi ko dekho aur waisa hi karo','एक साइड कोच कीवी को देखो और वैसा ही करो'],
 'Copy Coach Kiwi. Bigger moves, more stars':['Coach Kiwi ko copy karo. Jitne bade moves, utne zyada stars','कोच कीवी को कॉपी करो। जितने बड़े मूव्स, उतने ज़्यादा स्टार्स'],
 'Sit tall and copy Coach Kiwi, nice and slow':['Seedhe baitho aur aaram se Coach Kiwi ko copy karo','सीधे बैठो और आराम से कोच कीवी को कॉपी करो'],
+/* big screen */
+'Raise both hands to play again':['Phir se khelne ke liye dono haath upar karo','फिर से खेलने के लिए दोनों हाथ ऊपर करो'],
 /* speed */
 'Slow':'Dheere','Medium':'Medium','Normal':'Normal',
 /* dance party */
@@ -218,7 +220,9 @@ const H={
 'Fun fitness games you play with your body!':'Fitness bhi, masti bhi! Body se khelo.',
 'Your body is the controller. Just you and your camera.':'Tumhari body hi controller hai. Bas tum aur tumhara camera.',
 'Jump, squat, dodge and dance: your camera sees your moves in real time and the game moves with you. Free exercise games for kids and quick home workouts for grown-ups.':'Koodo, baitho, bacho, naacho: camera tumhare moves turant dekhta hai aur game tumhare saath chalta hai. Bachon ke liye free exercise games, badon ke liye chhote home workouts.',
-'Exercise games for kids':'Bacchon ke exercise games','Workout games for adults':'Badon ke workout games','Desk stretches':'Desk stretches',
+'Exercise games for kids':'Bacchon ke exercise games','Workout games for adults':'Badon ke workout games','Desk stretches':'Desk stretches','Play on TV or projector':'TV ya projector par khelo','📺 Play on TV or projector':'📺 TV ya projector par khelo',
+'<b>📺 Big screen is on</b><span>Pick a routine and the games play one after another, so you can stay in your spot.</span>':'<b>📺 Badi screen on hai</b><span>Routine chuno, games ek ke baad ek chalenge. Baar baar phone chhoone ki zaroorat nahi.</span>',
+'Turn off':'Band karo','🙌 Raise both hands to play again':'🙌 Phir se khelne ke liye dono haath upar karo','Turn your phone sideways':'Phone ko side se ghumao (landscape)','Then the game fills the whole TV.':'Phir game poore TV par dikhega.','Turn the picture for me':'Picture khud ghuma do','Keep it upright':'Seedha hi rehne do',
 '🧒 Kid mode':'🧒 Bachche','🧑 Grown-up mode':'🧑 Bade',
 '▶ Start playing':'▶ Khelna shuru karo',
 '🎬 Watch the FitMasti film &amp; meet the developer':'🎬 FitMasti ki film dekho aur developer se milo',
