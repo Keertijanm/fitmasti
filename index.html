@@ -687,7 +687,7 @@ const M={
     let c=(sy+hy)/2;
     if(src==='top'){ // move only when head and shoulders both do, so a nod or lifting the arms is not a jump
       const nk=sy-lm[0].y; this.neckAvg=this.neckAvg==null?nk:this.neckAvg+(nk-this.neckAvg)*.02; const n=lm[0].y+this.neckAvg; c=this.topC=clamp(this.topC??sy,Math.min(sy,n),Math.max(sy,n)) }
-    this.raw=src==='top'?(sy*2+lm[0].y)/3:c; this.c=this.c==null?c:this.c+(c-this.c)*.6;
+    this.c=this.c==null?c:this.c+(c-this.c)*.6;
     if(this.base==null){ this.base=this.c; this.stand=this.c }
     if(!this.air){ this.base+=(this.c-this.base)*(this.c>this.base?.3:.03); 
       // standing height: goes back up quickly and down slowly, so many squats in a row do not pull it down. Low for over 4 s means the player has moved, not squatted.
@@ -1224,10 +1224,11 @@ const hitHand=(x,y,r)=>hands().some(([hx,hy])=>Math.hypot(hx-x,hy-y)<r);
 const R_LAND=130, R_FAR=64, R_AIR=950, R_LATE=280, R_LANDS=['Green Valley','Sunny Beach','Night City','Star Land'];   // R_AIR: a jump clears a hurdle for this long, in ms. R_LATE: how late a move may come and still count
 def('run',{name:'Masti Run',em:'🏃',col:'#ff7a5c',blurb:'Run, jump and dodge down the road!',secs:90,jumpThr:.16,speed:true,full:true,star:true,quietJump:true,
   how:'Run on the spot. Jump the hurdles and step sideways to dodge!',
-  init:()=>({score:0,d:0,v:0,cad:0,next:26,rows:[],items:[],lane:0,lx:0,jt:-9e9,duckT:-9e9,ph:0,duck:0,trip:0,stars:0,clear:0,all:0,streak:0,best:0,jumps:0,sides:0,ducks:0,steps:0,land:0,flash:0,n:0,bag:[],bob:.06,pk:0,x0:null,u:.5,lazy:0,sprint:0,gap:400,chain:0,odd:0}),
+  init:()=>({score:0,d:0,v:0,cad:0,next:26,rows:[],items:[],lane:0,lx:0,jt:-9e9,duckT:-9e9,ph:0,duck:0,trip:0,stars:0,clear:0,all:0,streak:0,best:0,jumps:0,sides:0,ducks:0,steps:0,land:0,flash:0,n:0,bag:[],bob:.06,pk:0,x0:null,u:.5,lazy:0,sprint:0}),
+  onStep(s){ if(camOn) s.steps++ },
   onJump(s,now){ if(!camOn) this.leap(s,now) },
   leap(s,now){ if(now-s.jt<600||now-s.duckT<600) return; s.jt=now; s.jumps++; sfx('boing') },   // standing up from a duck is not a jump
-  go(s,l){ l=clamp(l,-1,1); if(l===s.lane) return; s.lane=l; s.gt=performance.now(); if(l) s.sides++; sfx('whoosh') },
+  go(s,l){ l=clamp(l,-1,1); if(l===s.lane) return; s.lane=l; if(l) s.sides++; sfx('whoosh') },
   onTap(s,x,y){ const n=performance.now(); if(camOn) return; if(y>H*.86) s.tapLow=n+900; else if(x<W*.33) this.go(s,s.lane-1); else if(x>W*.67) this.go(s,s.lane+1); else M.jump(n) },
   // read the body: which lane, and is this a jump or only the bounce of running?
   sense(s,dt,now){ if(!camOn){ if(D.low()||s.tapLow>now){ if(now-s.duckT>400) s.ducks++; s.duckT=now } s.cad=150; return }
@@ -1239,22 +1240,8 @@ def('run',{name:'Masti Run',em:'🏃',col:'#ff7a5c',blurb:'Run, jump and dodge d
     // learn how much this player bounces while running, and ask a jump to be clearly higher than that
     if(M.air) s.pk=0; else { s.pk=Math.max(s.pk,rise); if(s.pk>.02&&rise<s.pk*.5){ s.bob+=(s.pk-s.bob)*.3; s.pk=0 } } M.jumpThr=clamp(s.bob*1.4+.03,.14,.26);
     const up=M.air||rise>.34; if(up&&!s.up) this.leap(s,now); s.up=up;
-    if(M.low){ if(now-s.duckT>400){ s.ducks++; s.dt0=now } s.duckT=now }
-    this.feet(s,dt,now) },
-  // is the player running, and how fast? Only a steady left-right-left of the legs counts (or a steady bounce, when the legs are out of the picture).
-  // A camera picture always shakes a little, so small wobbles, one lifted foot or a shift of weight do not move the runner.
-  feet(s,dt,now){ const lm=M.lms, T=Math.max(M.torso,.05), v=i=>(lm[i].visibility??1)>.5; if(!lm||!M.upper||M.c==null) return void(now-(s.st??-9e9)>900&&(s.cad=s.chain=0));
-    const legs=v(25)&&v(26), low=legs&&v(27)&&v(28), mode=(low?'a':legs?'k':'b')+M.src, k=legs?(lm[25].y-lm[26].y)/T:0;
-    const x=low?k+(lm[27].y-lm[28].y)/T*.5:legs?k*1.8:-M.raw/T, G=legs?Math.max(.2,.022/T):Math.max(.028,.006/T)*(s.chain>=5?.75:1), need=legs?3:5;
-    if(mode!==s.fm){ s.fm=mode; s.fx=s.fa=x; s.fd=1 }   // fa: the last high or low point of the swing, fd: which way it is going
-    s.fx+=(x-s.fx)*(1-Math.exp(-dt*22)); let hit=false;
-    if((s.fx-s.fa)*s.fd>0) s.fa=s.fx; else if(Math.abs(s.fx-s.fa)>G){ s.fd=-s.fd; s.fa=s.fx; hit=legs||s.fd<0 }
-    // a jump, a squat or a side step is a move too, so the runner keeps going until the feet can start again
-    const on=s.chain>=need, last=on?Math.max(s.st,s.jt+650,(s.dt0??-9e9)+900,(s.gt??-9e9)+400):s.st??-9e9;
-    const acted=last>s.st;
-    if(hit&&now-(s.st??-9e9)>130){ const gap=now-last, g=now-s.st, odd=!legs&&!acted&&s.chain>1&&Math.abs(g-s.gap)>s.gap*.35;   // a bounce must also keep a beat, a shaky picture does not
-      if(gap>1000||odd&&(!on||++s.odd>2)) s.chain=1; else { s.chain++; if(!odd) s.odd=0; if(g<1000) s.gap=s.chain<3?g:s.gap+(g-s.gap)*.35 } s.st=now; s.steps++; if(s.chain<need) s.cad=0; else s.cad=clamp(60000/s.gap,40,220), sfx('tap') }
-    else if(now-last>Math.max(520,s.gap*(legs?1.6:2.2))) s.cad=s.chain=0 },
+    if(M.low){ if(now-s.duckT>400) s.ducks++; s.duckT=now }
+    s.cad=M.steps.filter(t=>now-t<2500).length*24 },
   add(s){ const z=s.next, n=s.n++, v=Math.max(6,s.v); if(!s.bag.length){ s.bag=['jump','side','jump','side','duck']; for(let i=4;i>0;i--){ const j=Math.random()*(i+1)|0; [s.bag[i],s.bag[j]]=[s.bag[j],s.bag[i]] } s.bag.unshift('sprint') }   // the last one is used first, so every round of five ends in a sprint
     const k=n<4?['jump','side','jump','side'][n]:s.bag.pop(), star=(z,l,h=0)=>s.items.push({z,l,h}); let gap=v*Math.max(2.1,3-n*.05);
     if(k==='sprint'){ s.rows.push({z,k,len:48}); for(let i=0;i<16;i++) star(z+3+i*3,0); gap=48+v*1.6 }
@@ -1262,9 +1249,9 @@ def('run',{name:'Masti Run',em:'🏃',col:'#ff7a5c',blurb:'Run, jump and dodge d
       else if(k==='jump') for(let i=-2;i<3;i++) star(z+i*1.7,0,1.35-Math.abs(i)*.3); else for(let i=0;i<4;i++) star(z+4+i*2,0); s.rows.push(r) }
     s.next+=gap },
   update(s,dt,now){
-    if(now-(s.seen??-9e9)>800){ s.x0=null; s.pk=0; s.bob=.06; if(camOn) s.v=s.cad=s.chain=0; s.rows=s.rows.filter(r=>r.k==='sprint'||r.z<s.d||r.z>s.d+14) } s.seen=now;   // back from a break: stand anywhere, that is the new middle
+    if(now-(s.seen??-9e9)>800){ s.x0=null; s.pk=0; s.bob=.06; s.rows=s.rows.filter(r=>r.k==='sprint'||r.z<s.d||r.z>s.d+14) } s.seen=now;   // back from a break: stand anywhere, that is the new middle
     this.sense(s,dt,now);
-    const goal=s.cad?1.5+7.5*clamp(s.cad/165,0,1.1):0; s.v+=(goal-s.v)*Math.min(1,dt*(goal>s.v?3:goal?1.6:9)); if(!goal&&s.v<.15) s.v=0; /* no running, no moving */ const v=s.v*s.sp*(s.trip>0?.35:1), was=s.d; s.d+=v*dt; s.ph+=v?(2.5+v*1.35)*dt:0; s.lx+=(s.lane-s.lx)*(1-Math.exp(-dt*11));
+    const goal=2+7*clamp(s.cad/165,0,1.1); s.v+=(goal-s.v)*Math.min(1,dt*(goal>s.v?2.4:1.3)); const v=s.v*s.sp*(s.trip>0?.35:1), was=s.d; s.d+=v*dt; s.ph+=(2.5+v*1.35)*dt; s.lx+=(s.lane-s.lx)*(1-Math.exp(-dt*11));
     s.trip=Math.max(0,s.trip-dt); s.flash=Math.max(0,s.flash-dt*2); s.duck+=((now-s.duckT<350?1:0)-s.duck)*(1-Math.exp(-dt*16));
     while(s.next<s.d+R_FAR) this.add(s);
     const L=Math.floor(s.d/R_LAND); if(L!==s.land){ s.land=L; s.flash=1; shout(R_LANDS[L%4]+'!','#ffd23f',W/2,H*.34); burst(W/2,H*.45); say('New place! Keep running!') }
@@ -1292,7 +1279,7 @@ def('run',{name:'Masti Run',em:'🏃',col:'#ff7a5c',blurb:'Run, jump and dodge d
     for(const r of s.rows){ const z=r.z-s.d; if(r.k==='sprint') continue; if(r.k==='side'){ for(const l of r.lanes) add(z,()=>{ const [x,y,k]=this.at(s,l,z); A.dblock(g,x,y,k,r.i,n,r.hit) }); if(!r.done&&z>.5&&z<26) add(z+.02,()=>{ const [x,y,k]=this.at(s,r.free,z); A.dgo(g,x,y,k*1.3,t) }) }
       else add(z,()=>{ const [x,y,k]=this.at(s,0,z); r.k==='jump'?A.dhurdle(g,x,y,k*3,k,r.hit):A.dbar(g,x,y,k*3.1,k,t,r.hit) }) }
     for(const i of s.items){ const z=i.z-s.d; if(z>.2) add(z,()=>{ const [x,y,k]=this.at(s,i.l,z); A.star(g,x,y-k*(.45+i.h*.75),Math.max(2,k*.17),t) }) }
-    const jp=(now-s.jt)/750, [rx,ry,k]=this.at(s,s.lx,0), a=Math.sin(s.ph), run=phase==='play'?clamp(s.v/2,0,1)*clamp(.45+s.v/9,0,1):.35; if(phase!=='play') s.ph+=.09;
+    const jp=(now-s.jt)/750, [rx,ry,k]=this.at(s,s.lx,0), a=Math.sin(s.ph), run=phase==='play'?clamp(.45+s.v/9,0,1):.35; if(phase!=='play') s.ph+=.09;
     add(0,()=>A.runner3(g,rx,ry,k*1.42,{kl:Math.max(0,a)*run,kr:Math.max(0,-a)*run,al:-a*run,ar:a*run,jump:jp>0&&jp<1?Math.sin(jp*Math.PI)*.42:Math.abs(Math.cos(s.ph))*.03*run,c:s.duck,lean:(s.lane-s.lx)*.16,trip:s.trip>0?1:0},t,me()?.color));
     put.sort((p,q)=>q[0]-p[0]); for(const [z,f] of put){ const o=fade(z)*(z<-.6?clamp((z+3)/2.4,0,1):1); if(o<=0) continue; g.save(); g.globalAlpha=o; f(); g.restore() }
     if((s.sprint&&s.v>6||s.v>8.6)&&phase==='play') A.dlines(g,W,H,W/2,hy,s.sprint,t);
@@ -1306,8 +1293,8 @@ def('run',{name:'Masti Run',em:'🏃',col:'#ff7a5c',blurb:'Run, jump and dodge d
     g.restore(); A.frame(g,x,y,w,h,r,proUI()?4:5) },
   cue(s){ let c=null; for(const r of s.rows) if(!r.done&&r.k!=='sprint'){ const m=(r.z-s.d)/Math.max(2,s.v*s.sp); if(m<2.6&&(!c||m<c[1])) c=[r,m] } if(!c) return null; const [r,m]=c;
     if(r.k==='jump') return m<.8?['JUMP!',1]:['Get ready to jump!']; if(r.k==='duck') return m<1.1?['DUCK!',1]:['Get ready to duck!']; return r.lanes.includes(s.lane)?[r.free<0?'⬅ Step left':'Step right ➜',1]:['Good! Stay there'] },
-  fx(s){ if(phase!=='play') return; const c=s.v<.4&&s.lane===0&&performance.now()-s.jt>900?null:this.cue(s), y=H*.945, m=W>H?1:.94; if(c) return banner(c[0],W/2,y,U*(c[1]?.085:.06),{col:c[1]?'#ffd23f':'#fff'});
-    const f=s.cad; banner(s.sprint?'Sprint!':f>=150?'Super fast!':f>=110?'Fast!':f>=50?'Go go go!':'Run on the spot!',W/2,y,U*(s.sprint||f<50?.085:.065),{col:s.sprint||f>=150||f<50?'#ffd23f':'#fff',p:s.sprint||f>=150||f<50?null:clamp(f/150,0,1)}) },
+  fx(s){ if(phase!=='play') return; const c=this.cue(s), y=H*.945, m=W>H?1:.94; if(c) return banner(c[0],W/2,y,U*(c[1]?.085:.06),{col:c[1]?'#ffd23f':'#fff'});
+    const f=s.cad; banner(s.sprint?'Sprint!':f>=150?'Super fast!':f>=110?'Fast!':f>=50?'Go go go!':'Run on the spot!',W/2,y,U*(s.sprint?.085:.065),{col:s.sprint||f>=150?'#ffd23f':'#fff',p:s.sprint||f>=150?null:clamp(f/150,0,1)}) },
   hud:s=>['📏 '+Math.floor(s.d)+' m',s.streak>2?'🔥 '+s.streak:''],
   stars:s=>s.d>=420*s.sp?3:s.d>=240*s.sp?2:1, kcal:s=>Math.round((s._dur||0)/60*3+s.steps*.05+s.jumps*.12+s.ducks*.3), reps:s=>({jumps:s.jumps,steps:s.steps,stretch:s.sides+s.ducks}),
   stats:s=>[['Meters',Math.floor(s.d)],['Dodged',s.clear+' / '+s.all],['Jumps',s.jumps]]
@@ -2421,7 +2408,7 @@ function play(k,step=null){
   M.near=game.tag==='move'; F.k=0; F.box=null; smallT=0; doll=null; FAR.raw=1; setFar(1);
   Object.assign(toon,{hop:0,trip:0,phase:0,arms:'down',duck:0,tilt:0});
   M.onJump=n=>{ toon.hop=1; if(phase==='play'){ if(!game.quietJump) sfx('boing'); game.onJump?.(state,n) } };
-  M.onStep=n=>{ if(phase==='play'){ if(!game.quietJump) sfx('tap'); game.onStep?.(state,n) } };
+  M.onStep=n=>{ if(phase==='play'){ sfx('tap'); game.onStep?.(state,n) } };
   hush(); greeted=false;
   ['home','detail','result','pauseM','leaveSheet'].forEach(i=>$(i).style.display='none'); $('play').style.display='block'; $('play').classList.toggle('split',!!game.split); fit(); $('play').style.setProperty('--c',game.col); $('play').style.setProperty('--em',JSON.stringify(game.em));
   relaxed=false; lostT=0; prev=performance.now(); cancelAnimationFrame(raf); raf=requestAnimationFrame(loop);
