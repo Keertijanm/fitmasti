@@ -2,7 +2,7 @@
    A track is fetched only when its game's page is opened. The music dips while the coach speaks, most of all where speech sits, and comes back slowly. */
 (()=>{
 const REC=2, PAD=.25;   // PAD: each file starts with a bit of the loop's end, and ends with a bit of its start
-const LEN={rocket:29.53846,race:27.42857,rope:30.47619,bunny:31.47542,puddle:30.0,warm:30.6383,power:36.92308,power2:29.38776,ninja:32.54238,bubbles:34.28571,gates:32.0,posep:30.96773,says:35.55556,wash:33.10345,rps:36.92308,desk:36.92308,garden:40.0,kite:31.30435,menu:34.28571};   // seconds in one loop
+const LEN={run:26.30136,rocket:29.53846,race:27.42857,rope:30.47619,bunny:31.47542,puddle:30.0,warm:30.6383,power:36.92308,power2:29.38776,ninja:32.54238,bubbles:34.28571,gates:32.0,posep:30.96773,says:35.55556,wash:33.10345,rps:36.92308,desk:36.92308,garden:40.0,kite:31.30435,menu:34.28571};   // seconds in one loop
 const COACH={coachWarm:['warm'],coachPower:['power','power2'],coachDesk:['desk']}, turn={};
 // Under the coach's voice the music steps back mostly in the speech range, so the beat goes on. A short word (a count, "Up!") needs a smaller step.
 const LOUD=.95, TALK=[.95,.72,.5], DIP=[0,-9,-12.5];   // [music alone, under a short word, under a sentence]: loudness, and the cut in the speech range (dB)

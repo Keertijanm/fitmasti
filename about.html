@@ -513,7 +513,7 @@ window.__film={frame,DUR,async audioWav(){ const sr=44100, oc=new OfflineAudioCo
 <script>
 /* public, anonymous counts from GoatCounter */
 (()=>{ const GC='https://fitmasti.goatcounter.com/counter/', MIN=10;
- const G=[['bunny','Bunny Bounce','🐰'],['rope','Rope Skip','🪢'],['race','Turbo Feet','🏁'],['rocket','Rocket Squat','🚀'],['puddle','Puddle Hop','🐸'],['gates','Magic Gates','🌀'],['bubbles','Bubble Pop','🫧'],['ninja','Ninja Spots','🥷'],['wash','Window Wash','🧽'],['kite','Kite Flyer','🪁'],['garden','Tilt Garden','🌷'],['posep','Pose Party','🦸'],['rps','Rock Paper Scissors','✊'],['says','Kiwi Says','🗣️'],['dance','Dance Party','💃'],['coachWarm','Warm-up with Coach','🧢'],['coachPower','Power Moves','💪'],['coachDesk','Desk Stretch','🪑']];
+ const G=[['bunny','Bunny Bounce','🐰'],['rope','Rope Skip','🪢'],['race','Turbo Feet','🏁'],['run','Masti Run','🏃'],['rocket','Rocket Squat','🚀'],['puddle','Puddle Hop','🐸'],['gates','Magic Gates','🌀'],['bubbles','Bubble Pop','🫧'],['ninja','Ninja Spots','🥷'],['wash','Window Wash','🧽'],['kite','Kite Flyer','🪁'],['garden','Tilt Garden','🌷'],['posep','Pose Party','🦸'],['rps','Rock Paper Scissors','✊'],['says','Kiwi Says','🗣️'],['dance','Dance Party','💃'],['coachWarm','Warm-up with Coach','🧢'],['coachPower','Power Moves','💪'],['coachDesk','Desk Stretch','🪑']];
  const num=p=>fetch(GC+encodeURIComponent(p)+'.json').then(r=>r.ok?r.json():null).then(d=>parseInt(String(d?.count||'0').replace(/\D/g,''))||0).catch(()=>0);
  const show=n=>n>=MIN?n.toLocaleString('en-IN')+'+':T('Coming soon');
  Promise.all([num('/fitmasti/'),num('/fitmasti/about.html'),...G.map(g=>num('play-'+g[0])),...G.map(g=>num('finish-'+g[0]))]).then(v=>{ const draw=()=>{

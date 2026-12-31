@@ -90,7 +90,7 @@ const hairState={}, blend={};
 const mixPose=(a,b,k)=>{ const o={...b}; for(const n of ['ls','c','kl','kr','jump','tilt','shrug','lean','hip','twist','yaw','toes','bob','look']) o[n]=mix(a[n],b[n],k); o.L=mixArm(a.L,b.L,k); o.R=mixArm(a.R,b.R,k); return o };
 
 function draw(ctx,who,x,y,s,pose,seated=false,opt={}){
-  g=ctx; const W=LOOK[who]||LOOK.neil, t=opt.t??performance.now()/1000; let P=norm(pose);
+  g=ctx; const W=LOOK[who]||LOOK.neil, t=opt.t??performance.now()/1000, back=!!pose.back; let P=norm(pose); if(back) P.yaw=PI;   // back: seen from behind
   // a new move starts from where the last one ended
   if(pose.id){ const B=(blend[opt.key||who]??={id:pose.id,t:-9}); if(B.id!==pose.id){ B.id=pose.id; B.t=t; B.from=B.last } if(B.from&&t-B.t<.45) P=mixPose(B.from,P,ease((t-B.t)/.45)); B.last=P }
   const S=skeleton(W,P,seated,t), cy=cos(P.yaw), sy=sin(P.yaw);
@@ -120,23 +120,27 @@ function draw(ctx,who,x,y,s,pose,seated=false,opt={}){
   rope('back'); const arms=['L','R'].sort((a,b)=>q['sh'+a][2]-q['sh'+b][2]), front=n=>P.front||q['wr'+n][2]>q.ch[2]+.05||S['wr'+n][1]>S['sh'+n][1]&&false, backArms=arms.filter(n=>!front(n)), frontArms=arms.filter(front);
   // long hair hangs behind the shoulders
   const hx=q.head[0], hy=q.head[1], hs=(hairState[opt.key||who]??={x:hx/s,y:hy/s,vx:0,vy:0,ox:0,oy:0,t}); { const dt=clamp(t-hs.t,0,.05); hs.t=t; if(dt>0){ const ax=(hx/s-hs.x), ay=(hy/s-hs.y); hs.x=hx/s; hs.y=hy/s; hs.vx+=(-hs.ox*90-hs.vx*7)*dt-ax*7; hs.vy+=(-hs.oy*90-hs.vy*7)*dt-ay*7; hs.ox=clamp(hs.ox+hs.vx*dt,-.12,.12); hs.oy=clamp(hs.oy+hs.vy*dt,-.1,.1) } }
-  const headT=()=>{ g.translate(hx,hy); g.rotate(S.ha) }, fx=sin(P.yaw)*.055;
-  if(W.f){ g.save(); headT(); const ox=hs.ox*s, oy=hs.oy*s, bx=-fx*s*1.6, sd=P.yaw?-1:1; g.fillStyle=W.hair; smooth([[bx+sd*s*.02,-s*.145],[bx+sd*s*.1,-s*.15],[bx+sd*s*.155+ox*.5,-s*.07+oy*.4],[bx+sd*s*.165+ox,s*.05+oy],[bx+sd*s*.125+ox*1.3,s*.16+oy*1.2],[bx+sd*s*.105+ox*1.1,s*.07+oy],[bx+sd*s*.08+ox*.4,-s*.03]]); g.fill(); g.strokeStyle=W.hairL; g.lineWidth=s*.008; g.beginPath(); g.moveTo(bx+sd*s*.09,-s*.12); g.quadraticCurveTo(bx+sd*s*.15+ox*.6,-s*.03+oy*.5,bx+sd*s*.13+ox*1.1,s*.1+oy); g.stroke(); g.restore() }
+  const hair=()=>{ g.save(); headT(); const ox=hs.ox*s, oy=hs.oy*s; g.fillStyle=W.hair; smooth([[-s*.03,-s*.1],[s*.03,-s*.1],[s*.06,-s*.02],[s*.05+ox,s*.1+oy],[s*.012+ox*1.4,s*.2+oy*1.2],[-s*.035+ox*1.2,s*.12+oy],[-s*.055,-s*.02]]); g.fill(); g.strokeStyle=W.hairL; g.lineWidth=s*.008; g.beginPath(); g.moveTo(0,-s*.05); g.quadraticCurveTo(s*.015+ox*.6,s*.05,ox*1.2,s*.14+oy); g.stroke(); g.restore() }, headT=()=>{ g.translate(hx,hy); g.rotate(S.ha) }, fx=sin(P.yaw)*.055;
+  if(W.f&&!back){ g.save(); headT(); const ox=hs.ox*s, oy=hs.oy*s, bx=-fx*s*1.6, sd=P.yaw?-1:1; g.fillStyle=W.hair; smooth([[bx+sd*s*.02,-s*.145],[bx+sd*s*.1,-s*.15],[bx+sd*s*.155+ox*.5,-s*.07+oy*.4],[bx+sd*s*.165+ox,s*.05+oy],[bx+sd*s*.125+ox*1.3,s*.16+oy*1.2],[bx+sd*s*.105+ox*1.1,s*.07+oy],[bx+sd*s*.08+ox*.4,-s*.03]]); g.fill(); g.strokeStyle=W.hairL; g.lineWidth=s*.008; g.beginPath(); g.moveTo(bx+sd*s*.09,-s*.12); g.quadraticCurveTo(bx+sd*s*.15+ox*.6,-s*.03+oy*.5,bx+sd*s*.13+ox*1.1,s*.1+oy); g.stroke(); g.restore() }
   backArms.forEach(A);
   // hips and legs
   if(!seated){ const L=['L','R'].sort((a,b)=>q['kn'+a][2]-q['kn'+b][2]); const pel=()=>{ const a=q.hipL, b=q.hipR, w=s*(W.f?.076:.078)*W.leg, up=s*.075; g.fillStyle=W.pants; smooth([[a[0]-w*.6,a[1]-up],[b[0]+w*.6,b[1]-up],[b[0]+w*1.04,b[1]],[b[0]+w*.7,b[1]+s*.055],[(a[0]+b[0])/2,(a[1]+b[1])/2+s*.06],[a[0]-w*.7,a[1]+s*.055],[a[0]-w*1.04,a[1]]]); g.fill() };
     leg(L[0]); pel(); leg(L[1]);
     J[23]=q.hipL; J[24]=q.hipR; J[25]=q.knL; J[26]=q.knR; J[27]=q.anL; J[28]=q.anR }
   // torso
-  { const c=q.ch, p=q.pel, a=q.shL, b=q.shR, w=cy*.75+.25, ang=S.inc, ax=cos(ang), ay=-sin(ang), M=(k,off,dn=0)=>[mix(c[0],p[0],k)+off*ax*s*w,mix(c[1],p[1],k)+off*ay*s*w*(1-k)+dn*s], ns=.05*(W.f?.85:1.08);
+  { const c=q.ch, p=q.pel, a=back?q.shR:q.shL, b=back?q.shL:q.shR, w=Math.abs(cy)*.75+.25, ang=S.inc, ax=cos(ang), ay=-sin(ang), M=(k,off,dn=0)=>[mix(c[0],p[0],k)+off*ax*s*w,mix(c[1],p[1],k)+off*ay*s*w*(1-k)+dn*s], ns=.05*(W.f?.85:1.08);
     // neck
     limb([c[0],c[1]+s*.03],[mix(c[0],hx,.62),mix(c[1],hy,.62)],[[0,ns+.012],[.4,ns],[1,ns*.96]],s,W.skinD);
     const bot=seated?1.35:W.f?1:1.1, body=[[c[0]-s*.05,c[1]-s*.022],[c[0]+s*.05,c[1]-s*.022],[mix(c[0],b[0],.62),mix(c[1],b[1],.62)-s*.034],[b[0]+s*.03*w,b[1]-s*.022],[b[0]+s*.022*w,b[1]+s*.05],M(.36,W.chest),M(.7,W.waist),M(.9,W.f?.118:.128),M(bot+.03,W.f?.138:.142),M(bot+.07,0),M(bot+.03,-(W.f?.138:.142)),M(.9,-(W.f?.118:.128)),M(.7,-W.waist),M(.36,-W.chest),[a[0]-s*.022*w,a[1]+s*.05],[a[0]-s*.03*w,a[1]-s*.022],[mix(c[0],a[0],.62),mix(c[1],a[1],.62)-s*.034]];
     g.fillStyle=W.top; smooth(body); g.fill(); g.save(); g.clip();
     g.fillStyle=W.topD; smooth([M(-.1,.2),M(.2,W.chest*.72),M(.45,W.chest*.62),M(.7,W.waist*.55),M(1.6,.07),M(1.6,.3),M(.4,.3)]); g.fill();
-    const f=fx*s*.9; g.fillStyle=W.skin; g.beginPath(); g.ellipse(c[0]+f,c[1]-s*.02,s*(W.f?.058:.05),s*(W.f?.062:.04),0,0,7); g.fill(); g.strokeStyle=W.trim; g.lineWidth=s*.009; g.stroke();   // neckline
+    const f=fx*s*.9; if(!back){ g.fillStyle=W.skin; g.beginPath(); g.ellipse(c[0]+f,c[1]-s*.02,s*(W.f?.058:.05),s*(W.f?.062:.04),0,0,7); g.fill(); g.strokeStyle=W.trim; g.lineWidth=s*.009; g.stroke() }   // neckline
     // initial on the chest
     g.restore(); const m=M(.27,W.f?-.062:-.082); g.fillStyle=W.trim; g.font=`800 ${s*.052}px Manrope,sans-serif`; g.textAlign='center'; g.textBaseline='middle'; g.fillText(who[0].toUpperCase(),m[0]+f,m[1]) }
+  // head from behind: only ears, hair and cap
+  if(back){ g.save(); headT(); const fw=W.f?.078:.084; g.fillStyle=W.skinD; g.beginPath(); g.ellipse(-s*(fw+.004),s*.012,s*.014,s*.024,0,0,7); g.ellipse(s*(fw+.004),s*.012,s*.014,s*.024,0,0,7); g.fill(); dot([0,s*.05],s*.06,W.skin); g.fillStyle=W.hair; g.beginPath(); g.ellipse(0,-s*.02,s*(fw+.012),s*.112,0,0,7); g.fill();
+    if(!W.f){ g.fillStyle=W.cap; smooth([[-s*.1,-s*.035],[-s*.101,-s*.105],[-s*.07,-s*.16],[0,-s*.18],[s*.07,-s*.16],[s*.101,-s*.105],[s*.1,-s*.035],[0,-s*.02]]); g.fill(); g.fillStyle=W.hair; g.beginPath(); g.ellipse(0,-s*.036,s*.034,s*.022,0,PI,T2); g.fill(); g.strokeStyle=W.brim; g.lineWidth=s*.014; g.beginPath(); g.moveTo(-s*.036,-s*.034); g.lineTo(s*.036,-s*.034); g.stroke(); dot([0,-s*.172],s*.009,W.brim) }
+    g.restore(); if(W.f) hair(); frontArms.forEach(A); g.restore(); return J }
   // head
   g.save(); headT(); const F=fx*s, sk=W.skin, fw=W.f?.078:.084, R=(a,b)=>[a*s,b*s];
   g.fillStyle=W.skinD; g.beginPath(); g.ellipse(-s*(fw+.002)-F*.5,s*.012,s*.014,s*.024,0,0,7); g.ellipse(s*(fw+.002)-F*.5,s*.012,s*.014,s*.024,0,0,7); g.fill();

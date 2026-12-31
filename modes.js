@@ -11,7 +11,7 @@ const GAME={
  rocket:{tag:'Legs & Glutes',cue:'Keep your chest up'}, puddle:{tag:'Legs & Balance',cue:'Bend your knees as you land'}, gates:{tag:'Full Body'},
  bubbles:{tag:'Arms & Shoulders',cue:'Reach with both arms'}, ninja:{tag:'Full Body & Reflexes',cue:'Stay light on your feet'}, wash:{tag:'Arms & Shoulders',cue:'Use your whole arm'},
  kite:{tag:'Arms & Shoulders',cue:'Relax your shoulders'}, garden:{tag:'Neck',cue:'Slow and easy'}, posep:{tag:'Full Body & Balance',cue:'Stand tall'},
- rps:{tag:'Hands & Fingers'}, says:{tag:'Full Body & Focus'}, dance:{tag:'Full Body & Cardio'},
+ rps:{tag:'Hands & Fingers'}, says:{tag:'Full Body & Focus'}, dance:{tag:'Full Body & Cardio'}, run:{tag:'Full Body & Cardio',cue:'Land softly'},
  coachWarm:{tag:'Full Body Warm-up'}, coachPower:{tag:'Full Body & Cardio'}, coachDesk:{tag:'Neck & Shoulders'}
 };
 const LINES={
@@ -22,6 +22,18 @@ const LINES={
 'Land softly':['','Soft landing karo','आराम से उतरो'],'Stay light on your feet':['','Feet light rakho','पैर हल्के रखो'],'Keep your chest up':['','Chest up rakho','सीना ऊपर रखो'],
 'Bend your knees as you land':['','Land karte time knees bend karo','उतरते वक़्त घुटने मोड़ो'],'Reach with both arms':['','Dono haath full stretch karo','दोनों हाथ बढ़ाओ'],'Use your whole arm':['','Poora arm use karo','पूरा हाथ चलाओ'],
 'Relax your shoulders':['','Shoulders relax rakho','कंधे ढीले रखो'],'Slow and easy':['','Slow aur aaram se','धीरे और आराम से'],
+/* Masti Run */
+'Masti Run':['','Masti Run'],'New game':['','Naya game'],'Only on FitMasti':['','Sirf FitMasti par'],
+'Run, jump and dodge down the road':['Run, jump, sidestep and duck in one workout','Run, jump, sidestep aur duck, ek hi workout mein'],
+'Run on the spot. Jump the hurdles and step sideways to dodge':['Run on the spot. Jump over the hurdles, step sideways past the blocks','Apni jagah par run karo. Hurdles par jump, blocks se side step','अपनी जगह पर रन करो। हर्डल पर जंप, ब्लॉक से साइड स्टेप'],
+'Run on the spot. The faster your feet, the faster you go':['Run on the spot. Quicker steps mean more speed','Apni jagah par run karo. Feet jitne fast, speed utni zyada'],
+'Jump over the hurdles with both feet':['Jump over the hurdles. Take off and land with both feet','Hurdles par dono feet se jump karo, soft landing'],
+'Step or lean to the side to change lane. Come back to the middle after':['Take one step to the side to change lane, then come back to the middle','Lane change ke liye ek side step lo, phir center mein wapas aao'],
+'Duck under the banners, and sprint when the road is clear':['Squat under the banners, and sprint when the road is clear','Banner aaye toh squat karo. Road clear ho toh sprint'],
+'Step left':['','Left step','लेफ़्ट स्टेप'],'Step right':['','Right step','राइट स्टेप'],'⬅ Step left':['','⬅ Left step'],'Step right ➜':['','Right step ➜'],'Get ready to jump':['','Jump ke liye ready'],'Get ready to duck':['','Duck ke liye ready'],'Good! Stay there':['Good. Stay there','Good. Yahin raho'],
+'Sprint':['','Sprint'],'Sprint! Run as fast as you can':['Sprint. Top speed','Sprint. Full speed','स्प्रिंट। फ़ुल स्पीड'],'New place! Keep running':['Next stretch. Keep running','Naya road. Run karte raho','नया रोड। रन करते रहो'],
+'Run on the spot':['','Apni jagah par run karo'],'Run on the spot! Lift your knees':['Run on the spot. Lift your knees','Apni jagah par run karo. Knees up','अपनी जगह पर रन करो। नीज़ अप'],
+'Green Valley':['','Green Valley'],'Sunny Beach':['','Sunny Beach'],'Night City':['','Night City'],'Star Land':['Hill Road','Hill Road'],'Meters':['','Meter'],'Dodged':['Cleared','Clear kiye'],
 /* cards */
 'Jump to bounce the bunny':['Steady jumps for 45 seconds','45 second non-stop jumps'],'Skip the swinging rope':['Jump rope, no rope needed','Jump rope, bina rope ke'],
 'Run fast, win the race':['Three short sprints on the spot','Ek hi jagah par 3 chhoti sprints'],'Squat to fuel the rocket':['One minute of counted squats','1 minute squats, ginti ke saath'],
@@ -155,7 +167,7 @@ const P=[
  [/^Race (\d+)( of \d+)?$/i,m=>`Sprint ${m[1]}${m[2]||''}`],
  [/^Trips: (\d+)$/i,m=>`Sets: ${m[1]}`],
  [/^(\d+) bubbles!$/i,m=>`${m[1]} done`],
- [/^(\d+) in a row!$/i,m=>`${m[1]} in a row`],
+ [/^(\d+) in a row!$/i,m=>`${m[1]} in a row`],[/^\d+ m$/,m=>m[0]],
  [/^(\d+) days in a row! Keep it going\.$/i,m=>`${m[1]}-day streak. Keep it going.`]
 ];
 // Grown-up line -> Hinglish [shown, spoken]
@@ -193,6 +205,7 @@ const PAGE={
 '<b>👨‍👩‍👧</b><h4>One game, the whole family</h4><p>Kid mode or Grown-up mode: same games, your own style. Switch any time!</p>':['<b>👨‍👩‍👧</b><h4>One device, the whole family</h4><p>Each player keeps their own mode, scores and progress. Switch any time.</p>','<b>👨‍👩‍👧</b><h4>Ek device, poori family</h4><p>Har player ka apna mode, score aur progress. Jab chahein badlo.</p>'],
 '<b>💪</b><h4>Fit with masti</h4><p>Short, silly games that work your heart, legs and arms.</p>':['<b>⏱️</b><h4>Fits into your day</h4><p>Most sessions take a minute or two, standing or at your desk.</p>','<b>⏱️</b><h4>Daily routine mein easily fit</h4><p>Zyadatar sessions 1-2 minute ke hain, standing ya desk par.</p>'],
 '<b>🔒</b><h4>Safe and private</h4><p>Camera video stays on your device. It is never recorded or sent.</p>':['<b>🔒</b><h4>Private by design</h4><p>Camera video stays on your device. It is never recorded or sent.</p>','<b>🔒</b><h4>100% private</h4><p>Camera ka video aapke device par hi rehta hai. Na record hota hai, na kahin jaata hai.</p>'],
+'<h3>New game</h3><span>only on FitMasti</span>':['','<h3>Naya game</h3><span>sirf FitMasti par</span>'],
 '<h3>Play a routine</h3><span>a few games in a row, the coach leads the way</span>':['<h3>Guided routines</h3><span>pick the time you have</span>','<h3>Guided routines</h3><span>jitna time ho, utna chuno</span>'],'What is in it':['The plan','Plan'],
 'Tap a game to see how to play.':['The tag on each card shows the body area it works.','Har card ka tag batata hai ki kis body area ke liye hai.'],
 '<h3>Follow the coach</h3><span>copy the moves, side by side</span>':['<h3>Coach workouts</h3><span>every move shown by your coach, side by side</span>','<h3>Coach workouts</h3><span>har move coach dikhayega, saath mein karo</span>'],
