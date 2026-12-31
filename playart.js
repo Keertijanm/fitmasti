@@ -62,7 +62,14 @@ const TOYS={
   // the coming gate: a white frame with your coach in the shape to make
   gate(w,h,k,ok,t,fade=.85){ const R=w*.07, l=w*.035; box(-w/2,-h/2,w,h,R,ok?'#d5f3eab0':fade<.8?'#ffffff4d':'#ffffff8c'); edge(-w/2,-h/2,w,h,R,'#ffffff',l*1.9); edge(-w/2,-h/2,w,h,R,ok?MINT:MID,l*.8);
     const s=min(h*.4,w*.6), g0=c.globalAlpha; oval(0,s*1.02,s*.4,s*.05,'#12302f26'); c.globalAlpha=g0*min(1,fade+.15); window.FMTrainer.draw(c,who(),0,s,s,GATE[k],false,{key:'gate'}) },
-  spot(x,y,r,f,p,t){ const u=t%1; c.globalAlpha=(1-u)*.7; arc(x,y,r*(1.05+u*.5),r*.1,'#fff'); c.globalAlpha=1; circ(x,y+2,r*1.14,'#12302f33'); circ(x,y,r*1.14,'#fff'); arc(x,y,r*.98,r*.17,'#e7efec'); arc(x,y,r*.98,r*.17,f,p) },
+  // a round leather training pad, the kind a boxing coach holds. Same parts as in kidart.js
+  pad(x,y,r,f,p,t,em,{near=0,a=0,k=0,spin=0,hot=0}={}){ c.translate(x,y);
+    if(!spin&&!hot){ const u=(t*(1+near))%1; c.globalAlpha=(1-u)*.7; arc(0,0,r*(1.3+u*.4),r*.1,'#fff'); c.globalAlpha=1 }
+    c.rotate(a); c.scale(1-k*.45,1+k*.28); c.rotate(spin-a);
+    circ(0,r*.2,r*1.32,TEAL); circ(0,0,r*1.32,'#fff'); circ(0,0,r*1.22,MID); arc(0,0,r*1.03,r*.15,'#ffffff30'); arc(0,0,r*1.03,r*.15,f,p); circ(0,0,r*.84,'#fff'); arc(0,0,r*.74,r*.03,LINE); pic(em,0,r*.05,r);
+    oval(-r*.6,-r*.95,r*.26,r*.07,'#ffffff80',-.6); if(hot>0) circ(0,0,r*1.32,`rgba(255,255,255,${hot})`) },
+  pow(x,y,r,f,u,rot){ const e=1-(1-u)**3; c.globalAlpha=1-u; for(let i=0;i<12;i++){ const a=rot+i*T2/12, q=r*(.62+e*.5), l=r*(i%2?.22:.38)*(1-u); const L=[[x+cos(a)*q,y+sin(a)*q],[x+cos(a)*(q+l),y+sin(a)*(q+l)]]; line(L,r*.11,'#fff'); line(L,r*.06,f) } circ(x,y,r*.62*(1-u*.4),'#ffffff66') },
+  glove(x,y,s,a,up,k=0){ c.translate(x,y); c.rotate(a); c.scale(1-k*.3,1+k*.2); const G=e=>{ c.beginPath(); c.ellipse(0,0,s*.74+e,s*.62+e,0,0,T2); c.fill(); c.beginPath(); c.ellipse(-s*.12,-up*s*.44,s*.38+e,s*.22+e,up*.25,0,T2); c.fill() }; box(-s*1.12,-s*.44,s*.54,s*.88,s*.14,'#fff'); box(-s*1.05,-s*.37,s*.42,s*.74,s*.1,TEAL); c.fillStyle='#fff'; G(s*.07); c.fillStyle=CORAL; G(0); oval(-s*.12,-up*s*.44,s*.34,s*.17,'#ffffff30',up*.25); oval(s*.12,up*s*.3,s*.26,s*.07,'#ffffff59') },
   joint(x,y,r,f){ circ(x,y,r*1.25,'#fff'); circ(x,y,r*.85,f) },
   log(x,y,w,h){ const q=h*.62; tile(x,y-q/2,w,q,q*.3); c.save(); c.beginPath(); c.roundRect(x+3,y-q/2+3,w-6,q-6,q*.24); c.clip(); c.fillStyle=CORAL; for(let X=x-q;X<x+w+q;X+=q*1.3){ c.beginPath(); c.moveTo(X,y+q/2); c.lineTo(X+q*.6,y+q/2); c.lineTo(X+q*1.2,y-q/2); c.lineTo(X+q*.6,y-q/2); c.fill() } c.restore() },
   bricks(x,y,w,h,b){ c.beginPath(); c.rect(x,y,w,h); c.clip(); c.fillStyle=TEAL; c.fillRect(x,y,w,h); c.fillStyle='#ffffff14'; for(let X=x-h;X<x+w;X+=b*2){ c.beginPath(); c.moveTo(X,y+h); c.lineTo(X+b,y+h); c.lineTo(X+b+h*.5,y); c.lineTo(X+h*.5,y); c.fill() } c.fillStyle='#fff'; c.fillRect(x?x:x+w-b*.12,y,b*.12,h) },

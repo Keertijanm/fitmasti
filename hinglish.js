@@ -6,6 +6,7 @@
 (()=>{
 const W={
 /* games */
+'POW':'DHISHUM','BAM':'DHAAM','WHAM':'DHAPPAK','BOOM':'DHADAAM','KAPOW':'DHISHKIYAAON','POP':'PHATAK',
 'Masti Run':['Masti Run','मस्ती रन'],'New game':'Naya game','Only on FitMasti':'Sirf FitMasti par','90 seconds':'90 second',
 'Run, jump and dodge down the road':'Road par daudo, koodo aur bacho','Run on the spot. Jump the hurdles and step sideways to dodge':['Apni jagah par daudo. Hurdle aaye toh koodo, aur side mein hatkar bacho','अपनी जगह पर दौड़ो। हर्डल आए तो कूदो, और साइड में हटकर बचो'],
 'Run on the spot. The faster your feet, the faster you go':'Apni jagah par daudo. Pair jitne tez, speed utni zyada','Jump over the hurdles with both feet':'Hurdle aaye toh dono pairon se koodo','Step or lean to the side to change lane. Come back to the middle after':'Lane badalne ke liye side mein ek kadam lo ya jhuko. Phir beech mein wapas aao','Duck under the banners, and sprint when the road is clear':'Banner ke neeche jhuko, aur road khaali ho toh full speed mein bhaago',
