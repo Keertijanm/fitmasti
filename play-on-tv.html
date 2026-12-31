@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-look="kid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b1d6b">
+<title>Play FitMasti on Your TV or Projector: 3 Easy Steps</title>
+<meta name="description" content="Play FitMasti exercise games on your TV or school projector. Your phone or laptop camera sees you move and the big screen shows the game. Steps for Samsung, Redmi, realme, vivo, iPhone and laptops.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://keertijanm.github.io/fitmasti/play-on-tv.html">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FitMasti">
+<meta property="og:title" content="Play FitMasti on your TV or projector">
+<meta property="og:description" content="Your phone or laptop camera sees you move, and the big screen shows the game. 3 easy steps for home and school.">
+<meta property="og:url" content="https://keertijanm.github.io/fitmasti/play-on-tv.html">
+<meta property="og:image" content="https://keertijanm.github.io/fitmasti/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FitMasti: fun fitness games you play with your body">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pages.css">
+<style>
+.stage{display:grid;place-items:center;align-content:center;gap:10px;padding:18px}
+.stage .tv{position:relative;width:min(100%,400px);aspect-ratio:16/9;border:9px solid #1d1450;border-radius:16px;background:#1d1450;z-index:1}
+.stage .tv::after{content:"";position:absolute;left:32%;right:32%;bottom:-17px;height:8px;border-radius:0 0 8px 8px;background:#1d1450}
+.stage .ph{position:relative;width:92px;aspect-ratio:16/9;margin-top:12px;border:4px solid #1d1450;border-radius:9px;background:#1d1450;z-index:1}
+.stage canvas{border-radius:6px}
+@media(max-width:720px){.stage{aspect-ratio:auto;padding:18px 18px 22px}.stage .tv{width:min(100%,330px)}}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 14px;padding:6px;border-radius:999px;background:var(--soft);max-width:460px}
+.pick button{min-height:52px;border:0;border-radius:999px;background:none;color:var(--ink);font:800 17px/1.2 var(--text);cursor:pointer}
+.pick [aria-pressed=true]{background:#fff;color:#2b1d6b}
+.steps{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:10px;max-width:720px}
+.steps>li{counter-increment:n;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:18px;background:var(--card);border-radius:var(--r)}
+.steps>li::before{content:counter(n);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--sun);color:var(--sunInk);font:800 24px/1 var(--head)}
+.steps h3{font-size:22px;padding-top:9px}.steps p{margin-top:6px;color:var(--muted)}.steps p b{color:var(--ink)}
+.brand{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:12px;font-weight:800}
+.brand select{font:800 17px var(--text);min-height:48px;max-width:100%;padding:6px 10px;border:0;border-radius:12px;background:#fff;color:#2b1d6b}
+.path{margin-top:10px;padding:14px 16px;border-radius:16px;background:#fff;color:#2b1d6b}
+.steps .path p{margin:0;color:inherit;font:800 19px/1.4 var(--text)}.steps .path p+p{margin-top:6px;font:700 15.5px/1.45 var(--text)}
+.steps details{background:none;border:0;padding:0;margin-top:12px}.steps summary{padding:10px 0;color:var(--link)}
+.steps ul{margin:0;padding-left:20px;color:var(--muted)}.steps li li{margin-top:8px}.steps li li b{color:var(--ink)}
+.start{margin-top:18px;max-width:720px}.start .btn{width:100%;min-height:64px;font-size:21px}.start p{margin-top:10px;text-align:center;color:var(--muted);font-size:15px}
+.save{margin-top:16px;max-width:720px;background:var(--card);border-radius:var(--r);padding:18px}.save .btn{border:0;cursor:pointer}.save .btn[disabled]{opacity:.7;cursor:default}.save p{margin:0 0 14px;color:var(--muted)}#offNote:empty{display:none}#offNote{margin:12px 0 0;color:var(--ink)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><a class="logo" href="./"><img src="icons/icon-192.png" alt="">FitMasti</a><label class="lang">🌐<select class="langSel" aria-label="Language"><option value="en">English</option><option value="hinglish">Hinglish</option></select></label></div>
+
+ <header class="hero">
+  <div class="say">
+   <h1>Play on your TV or projector</h1>
+   <p>Your phone or laptop camera sees you move, and the big screen shows the game.</p>
+   <div class="go"><a class="btn" href="#connect">Show me how</a><a class="btn line" href="./?tv=1">Already connected? Start</a></div>
+  </div>
+  <div class="stage" role="img" aria-label="A TV showing a FitMasti game, with a phone standing sideways below it showing the same game"><div class="tv"><canvas data-art="run" aria-hidden="true"></canvas></div><div class="ph"><canvas data-art="run" aria-hidden="true"></canvas></div></div>
+ </header>
+
+ <section id="connect">
+  <h2>3 easy steps</h2>
+  <div class="pick" role="group" aria-label="What will you play with?"><button type="button" data-dev="phone">📱 With a phone</button><button type="button" data-dev="laptop">💻 With a laptop</button></div>
+
+  <ol class="steps" data-for="phone">
+   <li><div><h3>Use the same Wi-Fi</h3><p>Turn on the TV. Connect the TV and your phone to the same Wi-Fi.</p></div></li>
+   <li><div><h3>Show your phone on the TV</h3>
+    <label class="brand"><span>Your phone:</span><select id="brand"><option value="">Choose your phone</option><option value="samsung">Samsung</option><option value="xiaomi">Redmi, Xiaomi, POCO</option><option value="oppo">realme, OPPO, OnePlus</option><option value="vivo">vivo, iQOO</option><option value="stock">Motorola, Pixel, Nokia</option><option value="ios">iPhone, iPad</option><option value="other">Another Android phone</option></select></label>
+    <div class="path" aria-live="polite"><p id="path"></p><p id="alt"></p></div>
+    <p>Tap your TV's name when it shows up. The TV now shows whatever is on your phone.</p>
+    <details><summary>Can't find it, or no Wi-Fi?</summary><ul>
+     <li id="tipSearch"><b>Search for it.</b> Open Settings on your phone and type "cast" in the search bar.</li>
+     <li id="tipHome"><b>Google TV, Android TV or Chromecast.</b> Open the Google Home app, touch and hold your TV, then tap Cast and Cast my screen.</li>
+     <li><b>TV not in the list?</b> Many TVs need Screen Mirroring or Cast opened on the TV first, from its apps or input menu.</li>
+     <li id="tipCable"><b>Use a cable.</b> A USB-C to HDMI adapter needs no Wi-Fi, but it only works on phones that can send video through USB-C. Many budget phones can't, so check your model before you buy one.</li>
+     <li id="tipApple"><b>Use a cable.</b> Apple's HDMI adapter for your iPhone or iPad works with any TV or projector and needs no Wi-Fi.</li>
+    </ul></details></div></li>
+   <li><div><h3>Stand the phone below the TV</h3><p>Turn it <b>sideways</b>, with the screen facing you. Lean it on a water bottle or some books. Then step back until it sees you from head to feet.</p></div></li>
+  </ol>
+
+  <ol class="steps" data-for="laptop" hidden>
+   <li><div><h3>Plug in the cable</h3><p>Connect the laptop to the TV or projector with an HDMI or VGA cable. Pick that input on the TV or projector.</p></div></li>
+   <li><div><h3>Show the same picture on both</h3><div class="path"><p id="keys"></p><p id="keysAlt"></p></div><p id="winNo">No cable? Press <b>Windows + K</b> to look for a wireless TV or projector nearby.</p></div></li>
+   <li><div><h3>Point the laptop at the player</h3><p>Put it near the big screen with its camera facing you. Then step back until it sees you from head to feet.</p></div></li>
+  </ol>
+
+  <div class="start"><a class="btn" href="./?tv=1">▶ Start on the big screen</a><p>Bigger words, full screen, and raise both hands to play again.</p></div>
+ </section>
+
+ <section id="offline">
+  <h2>No internet in the classroom?</h2>
+  <div class="save">
+   <p>Save the games on this phone or laptop while you have Wi-Fi. After that they open and follow your moves without internet, in this same browser. It is about 30 MB.</p>
+   <button class="btn" type="button" id="off">⬇ Save for offline</button>
+   <p id="offNote" role="status"></p>
+  </div>
+ </section>
+
+ <section>
+  <h2>In a classroom</h2>
+  <ul class="tips">
+   <li><span><b>One player at a time.</b> The camera follows one student, so let them take turns at the front. The rest of the class can copy the moves.</span></li>
+   <li><span><b>Keep the front clear.</b> Ask the others to stay out of the camera's view, so the game follows the right student.</span></li>
+   <li><span><b>Play a routine.</b> The games run one after another, so you don't have to keep going back to the phone or laptop.</span></li>
+  </ul>
+ </section>
+
+ <section>
+  <h2>Quick fixes</h2>
+  <details><summary>The game is only a thin strip on the TV</summary><p>Turn the phone sideways. If the picture does not turn, switch on Auto-rotate, or turn off the rotation lock on an iPhone.</p></details>
+  <details><summary>There is no sound from the TV</summary><p>Turn up the volume on both the phone and the TV. With some phones the sound stays on the phone, so turn that up or connect a speaker.</p></details>
+  <details><summary>The TV is a little late</summary><p>Wireless screens are always a tiny bit behind. Move the phone and TV closer to the Wi-Fi router, or use a cable, which is the fastest.</p></details>
+  <details><summary>Will my messages show on the TV?</summary><p>They can, because the TV shows your whole phone screen. Turn on Do Not Disturb before you start.</p></details>
+  <details><summary>Is the camera video private?</summary><p>FitMasti never records or sends it. The game does show you on your screen, so everyone watching the TV can see you too. On the big screen the camera stays on for up to 30 seconds after a game, to see you raise your hands.</p></details>
+  <details><summary>Can I open FitMasti in the TV's own browser?</summary><p>Most TVs have no camera, so the game can't see you move. Playing from a phone or laptop works much better.</p></details>
+ </section>
+
+ <section>
+  <h2>More from FitMasti</h2>
+  <p class="more"><a href="exercise-games-for-kids.html">Exercise games for kids</a><a href="workout-games-for-adults.html">Workout games for adults</a><a href="desk-stretches.html">Desk stretches</a><a href="about.html">About FitMasti</a></p>
+ </section>
+ <footer>© 2026–2027 Keerti Gupta. All rights reserved.</footer>
+</div>
+<script src="hinglish.js"></script>
+<script>window.PAGE_HI={
+"Play on your TV or projector": "TV ya projector par khelein",
+"Your phone or laptop camera sees you move, and the big screen shows the game.": "Phone ya laptop ka camera aapke moves dekhta hai, aur game badi screen par dikhta hai.",
+"Show me how": "Kaise karein, dekhein",
+"Already connected? Start": "Pehle se connected hai? Shuru karein",
+"3 easy steps": "3 easy steps",
+"📱 With a phone": "📱 Phone se",
+"💻 With a laptop": "💻 Laptop se",
+"Use the same Wi-Fi": "Ek hi Wi-Fi use karein",
+"Turn on the TV. Connect the TV and your phone to the same Wi-Fi.": "TV on karein. TV aur phone, dono ko ek hi Wi-Fi se connect karein.",
+"Show your phone on the TV": "Phone ki screen TV par dikhayein",
+"Your phone:": "Aapka phone:",
+"Tap your TV's name when it shows up. The TV now shows whatever is on your phone.": "TV ka naam dikhe toh us par tap karein. Ab phone par jo hai, wahi TV par dikhega.",
+"Can't find it, or no Wi-Fi?": "Nahi mil raha, ya Wi-Fi nahi hai?",
+"<b>Search for it.</b> Open Settings on your phone and type \"cast\" in the search bar.": "<b>Search karein.</b> Phone ki Settings kholein aur search bar mein \"cast\" likhein.",
+"<b>Google TV, Android TV or Chromecast.</b> Open the Google Home app, touch and hold your TV, then tap Cast and Cast my screen.": "<b>Google TV, Android TV ya Chromecast.</b> Google Home app kholein, apne TV ko daba kar rakhein, phir Cast aur Cast my screen par tap karein.",
+"<b>TV not in the list?</b> Many TVs need Screen Mirroring or Cast opened on the TV first, from its apps or input menu.": "<b>List mein TV nahi hai?</b> Kai TV mein pehle TV par hi Screen Mirroring ya Cast kholna padta hai, apps ya input menu se.",
+"<b>Use a cable.</b> A USB-C to HDMI adapter needs no Wi-Fi, but it only works on phones that can send video through USB-C. Many budget phones can't, so check your model before you buy one.": "<b>Cable lagayein.</b> USB-C to HDMI adapter ko Wi-Fi nahi chahiye, par yeh sirf un phones mein chalta hai jo USB-C se video bhej sakte hain. Kai budget phones mein yeh nahi hota, isliye khareedne se pehle apna model check karein.",
+"<b>Use a cable.</b> Apple's HDMI adapter for your iPhone or iPad works with any TV or projector and needs no Wi-Fi.": "<b>Cable lagayein.</b> iPhone ya iPad ka Apple HDMI adapter kisi bhi TV ya projector ke saath chalta hai, aur Wi-Fi nahi chahiye.",
+"Stand the phone below the TV": "Phone ko TV ke neeche khada karein",
+"Turn it <b>sideways</b>, with the screen facing you. Lean it on a water bottle or some books. Then step back until it sees you from head to feet.": "Phone ko <b>side se ghumayein (landscape)</b>, screen aapki taraf. Paani ki bottle ya kitaabon ke sahare tika dein. Phir itna peeche jaayein ki camera aapko sir se pair tak dekhe.",
+"Plug in the cable": "Cable lagayein",
+"Connect the laptop to the TV or projector with an HDMI or VGA cable. Pick that input on the TV or projector.": "Laptop ko HDMI ya VGA cable se TV ya projector se jodein. TV ya projector par wahi input chunein.",
+"Show the same picture on both": "Dono par same picture dikhayein",
+"No cable? Press <b>Windows + K</b> to look for a wireless TV or projector nearby.": "Cable nahi hai? <b>Windows + K</b> dabayein aur paas ka wireless TV ya projector dhoondhein.",
+"Point the laptop at the player": "Laptop ka camera player ki taraf karein",
+"Put it near the big screen with its camera facing you. Then step back until it sees you from head to feet.": "Laptop ko badi screen ke paas rakhein, camera aapki taraf. Phir itna peeche jaayein ki camera aapko sir se pair tak dekhe.",
+"▶ Start on the big screen": "▶ Badi screen par shuru karein",
+"Bigger words, full screen, and raise both hands to play again.": "Bade akshar, full screen, aur phir se khelne ke liye bas dono haath upar.",
+"No internet in the classroom?": "Classroom mein internet nahi hai?",
+"Save the games on this phone or laptop while you have Wi-Fi. After that they open and follow your moves without internet, in this same browser. It is about 30 MB.": "Jab Wi-Fi ho, tab games is phone ya laptop mein save kar lein. Uske baad isi browser mein bina internet ke games khulenge aur aapke moves bhi pehchanenge. Lagbhag 30 MB hai.",
+"In a classroom": "Classroom mein",
+"<b>One player at a time.</b> The camera follows one student, so let them take turns at the front. The rest of the class can copy the moves.": "<b>Ek baar mein ek player.</b> Camera ek hi student ko follow karta hai, isliye baari baari aage bulayein. Baaki class moves copy kar sakti hai.",
+"<b>Keep the front clear.</b> Ask the others to stay out of the camera's view, so the game follows the right student.": "<b>Aage ki jagah khaali rakhein.</b> Baaki bachche camera ke view se bahar rahein, taaki game sahi student ko follow kare.",
+"<b>Play a routine.</b> The games run one after another, so you don't have to keep going back to the phone or laptop.": "<b>Routine chalayein.</b> Games ek ke baad ek chalte hain, baar baar phone ya laptop ke paas jaane ki zaroorat nahi.",
+"Quick fixes": "Dikkat ho toh",
+"The game is only a thin strip on the TV": "TV par game bas ek patli patti mein dikh raha hai",
+"Turn the phone sideways. If the picture does not turn, switch on Auto-rotate, or turn off the rotation lock on an iPhone.": "Phone ko side se ghumayein. Picture na ghoome toh Auto-rotate on karein, ya iPhone mein rotation lock off karein.",
+"There is no sound from the TV": "TV se awaaz nahi aa rahi",
+"Turn up the volume on both the phone and the TV. With some phones the sound stays on the phone, so turn that up or connect a speaker.": "Phone aur TV, dono ka volume badhayein. Kuch phones mein awaaz phone se hi aati hai, toh phone ka volume badhayein ya speaker lagayein.",
+"The TV is a little late": "TV thoda late chal raha hai",
+"Wireless screens are always a tiny bit behind. Move the phone and TV closer to the Wi-Fi router, or use a cable, which is the fastest.": "Wireless screen hamesha thodi si peeche rehti hai. Phone aur TV ko Wi-Fi router ke paas rakhein, ya cable lagayein, wahi sabse tez hai.",
+"Will my messages show on the TV?": "Kya mere messages TV par dikhenge?",
+"They can, because the TV shows your whole phone screen. Turn on Do Not Disturb before you start.": "Dikh sakte hain, kyunki TV par poori phone screen dikhti hai. Shuru karne se pehle Do Not Disturb on kar lein.",
+"Is the camera video private?": "Kya camera ka video private hai?",
+"FitMasti never records or sends it. The game does show you on your screen, so everyone watching the TV can see you too. On the big screen the camera stays on for up to 30 seconds after a game, to see you raise your hands.": "FitMasti ise na record karta hai, na kahin bhejta hai. Game mein aap screen par dikhte hain, isliye TV dekhne wale sab log aapko dekh sakte hain. Badi screen par game ke baad camera 30 second tak on reh sakta hai, taaki aapke uthe hue haath dikhein.",
+"Can I open FitMasti in the TV's own browser?": "Kya FitMasti seedha TV ke browser mein khul sakta hai?",
+"Most TVs have no camera, so the game can't see you move. Playing from a phone or laptop works much better.": "Zyadatar TV mein camera nahi hota, isliye game aapke moves nahi dekh paata. Phone ya laptop se khelna kaafi behtar hai.",
+"More from FitMasti": "FitMasti par aur bhi",
+"Exercise games for kids": "Bacchon ke exercise games",
+"Workout games for adults": "Badon ke workout games",
+"Desk stretches": "Desk stretches",
+"About FitMasti": "FitMasti ke baare mein"
+}</script>
+<script src="kidart.js"></script>
+<script src="pages.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id), L=window.FMLang, hi=()=>!!L?.on, say=(en,hin)=>hi()?hin:en;
+const ua=navigator.userAgent, data=navigator.userAgentData, touchMac=navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;   // an iPad says it is a Mac
+const iOS=/iPhone|iPad|iPod/.test(ua)||touchMac, android=/Android/.test(ua), mac=!iOS&&/Mac/.test(ua);
+
+/* ---------- which phone? ----------
+   Menu names were checked in December 2026 against the makers' help pages where they exist. They change between versions, so each has a second way in. */
+const G={
+ samsung:{path:['Swipe down from the top → Smart View','Upar se neeche swipe karein → Smart View'],alt:['Or: Settings → Connected devices → Smart View. Some Galaxy A, M and F phones do not have Smart View. If yours does not, use the Google Home way below.','Ya: Settings → Connected devices → Smart View. Kuch Galaxy A, M aur F phones mein Smart View nahi hota. Aisa ho toh neeche Google Home wala tareeka use karein.']},
+ xiaomi:{path:['Settings → More connectivity options → Cast','Settings → More connectivity options → Cast'],alt:['On older phones: Settings → Connection & sharing → Cast.','Purane phones mein: Settings → Connection & sharing → Cast.']},
+ oppo:{path:['Settings → Connection & sharing → Screencast','Settings → Connection & sharing → Screencast'],alt:['Not there? Search for "screencast" in Settings.','Nahi mila? Settings mein "screencast" search karein.']},
+ vivo:{path:['Settings → Other networks & connections → Smart Mirroring','Settings → Other networks & connections → Smart Mirroring'],alt:['The menu name changes between versions. If it looks different, search for "mirroring" in Settings.','Alag version mein menu ka naam alag hota hai. Na mile toh Settings mein "mirroring" search karein.']},
+ stock:{path:['Settings → Connected devices → Connection preferences → Cast','Settings → Connected devices → Connection preferences → Cast'],alt:['It works with a Google TV, Android TV or Chromecast. On newer phones it is called Google Cast.','Yeh Google TV, Android TV ya Chromecast ke saath chalta hai. Naye phones mein iska naam Google Cast hai.']},
+ ios:{path:['Swipe down from the top right corner → Screen Mirroring','Upar right corner se neeche swipe karein → Screen Mirroring'],alt:['It works with an Apple TV or a smart TV that has AirPlay. With a Home button, swipe up from the bottom on an older iPhone.','Yeh Apple TV ya AirPlay wale smart TV ke saath chalta hai. Home button wale purane iPhone mein neeche se upar swipe karein.']},
+ other:{path:['Open Settings and search for "cast"','Settings kholein aur "cast" search karein'],alt:['It may also be called Screen Mirroring, Wireless Display or Smart View.','Iska naam Screen Mirroring, Wireless Display ya Smart View bhi ho sakta hai.']}
+};
+const RE=[['samsung',/\bSM-[A-Z]|Samsung/i],['xiaomi',/Redmi|POCO|Xiaomi|Miui|\bMi \w|\bM2\d{3}[A-Z]|\b2\d{3,7}[0-9A-Z]*[A-Z]{1,2}\b/i],['oppo',/OPPO|realme|OnePlus|HeyTap|\bCPH\d{4}|\bRMX\d{4}|\b(?:AC|BE|DN|EB|GM|HD|IN|IV|KB|LE|MT|NE)2\d{3}\b/i],['vivo',/vivo|iQOO|\b[VI]2\d{3}[A-Z]?\b/i],['stock',/\bmoto|motorola|\bXT\d{4}|\bPixel|Nokia/i]];
+const brandOf=t=>RE.find(([,re])=>re.test(t))?.[0]||'';
+let brand=iOS?'ios':android?brandOf(ua):'', touched=false;
+function showBrand(){ const g=G[brand]; $('brand').value=brand;
+  $('path').textContent=g?say(...g.path):say('Choose your phone above','Upar apna phone chunein'); $('alt').textContent=g?say(...g.alt):say('Then we show you where to tap.','Phir hum batayenge kahan tap karna hai.');
+  const ap=brand==='ios'; $('tipApple').hidden=!ap; $('tipCable').hidden=$('tipHome').hidden=$('tipSearch').hidden=ap;
+  const o=$('brand').options; o[0].text=say('Choose your phone','Apna phone chunein'); o[o.length-1].text=say('Another Android phone','Koi aur Android phone') }
+$('brand').onchange=e=>{ touched=true; brand=e.target.value; showBrand() };
+// Chrome hides the model in the usual place, so ask for it. No answer: the person picks.
+if(android&&!brand) data?.getHighEntropyValues?.(['model']).then(v=>{ if(!touched&&(brand=brandOf(v.model||''))) showBrand() }).catch(()=>{});
+
+function showKeys(){ $('keys').textContent=mac?say('Press Command + F1','Command + F1 dabayein'):say('Press Windows + P, then choose Duplicate','Windows + P dabayein, phir Duplicate chunein');
+  $('keysAlt').textContent=mac?say('Nothing happens? Try fn + Command + F1.','Kuch nahi hua? fn + Command + F1 try karein.'):say('On a Mac, press Command + F1.','Mac mein Command + F1 dabayein.'); $('winNo').hidden=mac }
+function pick(d){ document.querySelectorAll('[data-dev]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dev===d)); document.querySelectorAll('[data-for]').forEach(o=>o.hidden=o.dataset.for!==d) }
+document.querySelectorAll('[data-dev]').forEach(b=>b.onclick=()=>pick(b.dataset.dev));
+pick(iOS||android?'phone':'laptop');
+
+/* ---------- save for offline ----------
+   The body tracker is the big part. These are the files index.html loads (MP, MODEL and HAND_MODEL there): keep both lists the same. TRACKER is the store sw.js reads them from. */
+const TRACKER='fitmasti-tracker-1', MP='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.3.0/', MOD='https://storage.googleapis.com/mediapipe-models/';
+const FILES=[[MP+'vision_bundle.mjs',.16],[MP+'wasm/vision_wasm_internal.js',.34],[MP+'wasm/vision_wasm_internal.wasm',14.9],[MOD+'pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task',5.8],[MOD+'hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',7.8]];
+const can='serviceWorker' in navigator&&'caches' in window, total=FILES.reduce((a,f)=>a+f[1],0);
+let st=can?'':'no', pc=0;   // '' not saved, busy, done, fail, no
+function showOff(){ const b=$('off'); b.disabled=st==='busy'||st==='done'||st==='no';
+  b.textContent=st==='busy'?say(`Saving… ${pc}%`,`Save ho raha hai… ${pc}%`):st==='done'?say('✓ Saved on this device','✓ Is device mein save hai'):st==='fail'?say('Try again','Phir se try karein'):say('⬇ Save for offline','⬇ Offline ke liye save karein');
+  $('offNote').textContent=st==='done'?say('You can play without internet now. Coach voices and music you have not heard yet may be missing.','Ab bina internet ke khel sakte hain. Jo coach ki awaaz ya music abhi tak nahi suna, woh shayad na chale.'):st==='fail'?say('That did not finish. Check your internet and free space, then try again.','Poora save nahi hua. Internet aur khaali jagah check karke phir try karein.'):st==='no'?say('This browser can not save the games. Try Chrome or Safari.','Yeh browser games save nahi kar sakta. Chrome ya Safari mein try karein.'):st==='busy'?say('Keep this page open.','Yeh page khula rakhein.'):'' }
+const saved=async()=>{ const c=await caches.open(TRACKER); return (await Promise.all(FILES.map(([u])=>c.match(u,{ignoreVary:true})))).every(Boolean) };
+const shell=()=>new Promise((ok,no)=>{ setTimeout(no,60000); navigator.serviceWorker.ready.then(ok) });   // ready means the pages themselves are saved
+$('off').onclick=async()=>{ st='busy'; pc=0; showOff();
+  try{ navigator.storage?.persist?.().catch(()=>{}); const c=await caches.open(TRACKER); let got=0;
+    for(const [u,mb] of FILES){ if(!await c.match(u,{ignoreVary:true})){
+        const r=await fetch(u); if(!r.ok) throw new Error(u+' '+r.status); const rd=r.body.getReader(), parts=[]; let n=0;
+        for(;;){ const {done,value}=await rd.read(); if(done) break; parts.push(value); n+=value.length; const p=Math.min(99,Math.round((got+Math.min(mb,n/1e6))/total*100)); if(p!==pc){ pc=p; showOff() } }
+        await c.put(u,new Response(new Blob(parts),{headers:{'Content-Type':r.headers.get('Content-Type')||'application/octet-stream'}})) }
+      got+=mb }
+    await shell(); st=await saved()?'done':'fail' }catch(e){ console.error(e); st='fail' } showOff() };
+if(can){ if(location.protocol==='https:'||location.hostname==='localhost') navigator.serviceWorker.register('sw.js').catch(()=>{});
+  Promise.all([saved(),navigator.serviceWorker.getRegistration()]).then(([s,r])=>{ if(s&&r?.active&&st===''){ st='done'; showOff() } }).catch(()=>{}) }
+
+const all=()=>{ showBrand(); showKeys(); showOff() }; all(); L?.onChange(all);
+})();
+</script>
+<script data-goatcounter="https://fitmasti.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -142,6 +142,22 @@ summary{cursor:pointer;font-weight:800;min-height:28px}
 #play.far #hud .hb span,#play.far #bSnd{display:none}
 #pauseMsg{font-size:calc(16px*var(--z,1))}
 #play.fit #hud,#play.fit #big{display:none}
+/* big screen: this phone or laptop is shown on a TV or projector (see play-on-tv.html) */
+.tvGo{display:flex;align-items:center;justify-content:center;width:max-content;max-width:100%;min-height:48px;margin:14px auto 0;padding:8px 20px;border:2px solid #ffffff80;border-radius:999px;color:#fff;font-weight:800;text-decoration:none}
+html[data-mode=kid] .brand .tvGo{order:1;margin:18px auto 0}[data-mode=adult] .tvGo{color:var(--ink);border-color:var(--line);background:#fff}
+#tvBar{display:none;align-items:center;gap:6px 14px;flex-wrap:wrap;margin:12px 0 0;padding:10px 12px 10px 16px;border-radius:20px;background:var(--mint);color:#2b1d6b}
+#tvBar p{flex:1 1 220px;margin:0;font-size:15px;line-height:1.35}#tvBar b{display:block;font-size:17px}#tvBar button{background:#2b1d6b;color:#fff;min-height:44px;padding:8px 16px}
+html[data-tv] #tvBar{display:flex;order:0}[data-mode=adult] #tvBar{background:var(--soft);color:var(--ink);border-radius:14px}[data-mode=adult] #tvBar button{background:var(--ink)}
+html[data-tv] #home :is(#install,header.brand,.why){display:none!important}   /* straight to the games */
+@media(max-height:560px){html[data-tv][data-mode=kid] #big{top:20%}html[data-tv] #bigT{font-size:96px!important}
+ html[data-tv] #result{padding:8px}html[data-tv] #result .box{max-width:560px;padding:10px 16px}html[data-tv] #resStars{margin:0}html[data-tv][data-mode=adult] #resStars svg{width:76px;height:76px}html[data-tv] #resTitle{font-size:28px;margin:0}html[data-tv] #resNote{margin:2px 0 6px}
+ html[data-tv] #resWave{margin:0 0 8px;padding:8px 14px}html[data-tv] #resStats{margin:0 0 8px}html[data-tv] #resStats div{padding:4px 6px}html[data-tv] #result .row button{min-height:48px;padding-top:8px;padding-bottom:8px}}
+#turnM{z-index:60}#turnM .turnPic{width:64px;height:112px;margin:4px auto 14px;border:5px solid currentColor;border-radius:14px}
+@media(prefers-reduced-motion:no-preference){#turnM .turnPic{animation:turn 2.4s ease-in-out infinite}}@keyframes turn{0%,20%{rotate:0deg}60%,100%{rotate:-90deg}}
+@media(orientation:portrait) and (pointer:coarse){html[data-tv]:not([data-upright]) #turnM{display:grid}}
+#resWave{display:none;position:relative;overflow:hidden;margin:0 0 14px;padding:12px 16px;border-radius:18px;background:#0003;font-weight:800;font-size:20px;line-height:1.25}
+#resWave::before{content:"";position:absolute;inset:0;background:var(--mint);opacity:.55;transform-origin:0 50%;transform:scaleX(var(--p,0))}#resWave span{position:relative}
+[data-mode=adult] #resWave{background:var(--soft);color:var(--ink)}
 /* game detail */
 #detail{overflow:auto;background:var(--bg);padding:calc(10px + var(--safeT)) 16px calc(100px + var(--safeB))}
 #detail .wrap{max-width:560px}
@@ -468,6 +484,7 @@ html[data-mode=kid] #fitHint{margin:0;text-align:left;background:#fff;color:#2b1
 <section id="home" class="screen">
  <div class="wrap">
   <div class="top"><div class="logo fun"><img src="icons/icon-192.png" alt="">FitMasti</div><label class="lang">🌐<select class="langSel" aria-label="Language"><option value="en">English</option><option value="hinglish">Hinglish</option></select></label><a class="aboutLink" href="about.html">ℹ️ About</a><button id="meChip"><i id="meAv">?</i><span id="meName">Player</span></button></div>
+  <div id="tvBar"><p><b>📺 Big screen is on</b><span>Pick a routine and the games play one after another, so you can stay in your spot.</span></p><button id="tvOff">Turn off</button></div>
   <button id="install"><img src="icons/icon-192.png" alt=""><span><b>Install FitMasti on your device</b><small>It works like an app. One tap and you are playing!</small></span></button>
   <header class="brand">
    <canvas class="kidOnly" id="scene" data-art="hero" aria-hidden="true"></canvas>
@@ -481,6 +498,7 @@ html[data-mode=kid] #fitHint{margin:0;text-align:left;background:#fff;color:#2b1
    <div class="modes" id="modeSw" role="group" aria-label="Choose a mode"><button type="button" data-mode="kid">🧒 Kid mode</button><button type="button" data-mode="adult">🧑 Grown-up mode</button></div>
    <div class="modes" id="coachSw" role="group" aria-label="Choose your coach"><button type="button" data-coach="vyomika"><canvas width="132" height="132" aria-hidden="true"></canvas><span>Coach Vyomika</span></button><button type="button" data-coach="neil"><canvas width="132" height="132" aria-hidden="true"></canvas><span>Coach Neil</span></button></div>
    <button id="goPlay">▶ Start playing</button>
+   <a class="tvGo" href="play-on-tv.html">📺 Play on TV or projector</a>
    <p class="film"><a href="about.html">🎬 Watch the FitMasti film &amp; meet the developer</a></p>
    </div>
   </header>
@@ -521,7 +539,7 @@ html[data-mode=kid] #fitHint{margin:0;text-align:left;background:#fff;color:#2b1
     <div><h3>💪 For grown-ups</h3><p>Fun <b>workout games for adults</b>: home workouts, dance and desk stretches. Start with just a few minutes.</p></div>
    </div>
    <p class="hi" lang="hi">बच्चों के लिए मज़ेदार एक्सरसाइज़ गेम: मोबाइल कैमरे से खेलो, खेल-खेल में एक्सरसाइज़! बड़ों के लिए होम वर्कआउट: घर पर, बिना जिम के। <span lang="hi-Latn">Bacchon ki exercise khel khel mein, aur badon ke liye ghar par workout. Bilkul free.</span></p>
-   <p class="find"><a href="exercise-games-for-kids.html">Exercise games for kids</a><a href="workout-games-for-adults.html">Workout games for adults</a><a href="desk-stretches.html">Desk stretches</a></p>
+   <p class="find"><a href="exercise-games-for-kids.html">Exercise games for kids</a><a href="workout-games-for-adults.html">Workout games for adults</a><a href="desk-stretches.html">Desk stretches</a><a href="play-on-tv.html">Play on TV or projector</a></p>
    <h2>Questions parents and teachers ask</h2>
    <div class="faq"><details><summary>What is FitMasti?</summary><p>FitMasti (some people write it as Fit Masti) is a free website of fun fitness games: exercise games for kids and home workouts for grown-ups. It uses your phone, tablet or laptop camera to track your body movements in real time, so you play by jumping, squatting, dancing and posing instead of pressing buttons.</p></details><details><summary>How does the real-time motion tracking work?</summary><p>When a game starts, FitMasti turns on your camera and an on-device AI model finds your head, arms and legs many times a second. The game reacts to your moves instantly. The video is processed only on your device and is never recorded or uploaded.</p></details><details><summary>What do I need to play?</summary><p>A phone, tablet or laptop with a camera, and a little space to move. You do not need any equipment. You can also add FitMasti to your home screen to open it in one tap.</p></details><details><summary>Which age is FitMasti for?</summary><p>Children in classes 2 to 8 (about 7 to 14 years old) and grown-ups. Each player picks Kid mode or Grown-up mode: the games are the same, and the look, words and coach voice change to suit. There are standing games, sit-and-play desk stretches and follow-the-coach workouts.</p></details><details><summary>Can schools and teachers use FitMasti in PE class?</summary><p>Yes. Teachers can put FitMasti on a classroom screen or laptop for PE periods, brain breaks and rainy-day indoor activity. It is free, needs no sign-up and keeps the camera video private.</p></details><details><summary>FitMasti bachon ke liye kaise madad karta hai?</summary><p>FitMasti bachon ke liye exercise ko khel bana deta hai. Mobile ya laptop camera se bachche ghar par hi kood kar, naach kar aur pose bana kar khelte hain, aur fit rehte hain. Yeh bilkul free hai.</p></details><details><summary>Is my child's camera video safe?</summary><p>Yes. The camera turns on only inside a game, and the video stays on the device: it is never recorded or sent anywhere. No account or personal details are needed. We only count visits and plays, without names.</p></details></div>
   </section>
@@ -591,6 +609,14 @@ html[data-mode=kid] #fitHint{margin:0;text-align:left;background:#fff;color:#2b1
  </div>
 </section>
 
+<section class="modal" id="turnM" role="dialog" aria-modal="true" aria-labelledby="turnT">
+ <div class="pbox">
+  <div class="turnPic" aria-hidden="true"></div><h2 id="turnT">Turn your phone sideways</h2>
+  <p>Then the game fills the whole TV.</p>
+  <button id="turnGo">Turn the picture for me</button><button id="turnNo" class="btntext">Keep it upright</button>
+ </div>
+</section>
+
 <section class="modal" id="camAsk">
  <div class="pbox">
   <canvas class="kidOnly popPic" data-art="cam" aria-hidden="true"></canvas><div class="ico">📹</div><h2>Let the camera see you move</h2>
@@ -618,6 +644,7 @@ html[data-mode=kid] #fitHint{margin:0;text-align:left;background:#fff;color:#2b1
   <div id="resStars">⭐⭐⭐</div>
   <h2 id="resTitle">Super!</h2>
   <p id="resNote" class="note"></p>
+  <div id="resWave"><span>🙌 Raise both hands to play again</span></div>
   <div id="resStats"></div>
   <div class="row"><button id="again">Play again</button><button id="toHome" class="soft">More games</button></div>
  </div>
@@ -646,6 +673,21 @@ const store={ get(k,d){ try{ return JSON.parse(localStorage.getItem('moveArcade.
 const pick=a=>a[Math.random()*a.length|0];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rnd=(a,b)=>a+Math.random()*(b-a);
+
+/* ---------- big screen: TV or projector ---------- */
+// ?tv=1 (from play-on-tv.html) turns it on until the tab is closed. The words get bigger, the game goes full screen and sideways, and the screen stays on.
+const tabStore={ get(k){ try{ return sessionStorage.getItem('moveArcade.'+k) }catch{ return null } }, set(k,v){ try{ v==null?sessionStorage.removeItem('moveArcade.'+k):sessionStorage.setItem('moveArcade.'+k,v) }catch{} } };
+let TV=q.has('tv')?q.get('tv')!=='0':tabStore.get('tv')==='1';
+const setTV=on=>{ TV=on; tabStore.set('tv',on?'1':null); document.documentElement.toggleAttribute('data-tv',on) };
+setTV(TV); if(q.has('tv')){ q.delete('tv'); history.replaceState(null,'',location.pathname+(q.size?'?'+q:'')) }
+// Full screen needs a tap, so this runs from buttons. Browsers that can't do it (iPhone) just carry on.
+async function goBig(){ if(!TV) return; const d=document; try{ if(!d.fullscreenElement) await d.documentElement.requestFullscreen?.({navigationUI:'hide'}) }catch{} try{ await screen.orientation?.lock?.('landscape') }catch{} }
+// Nobody touches the phone during a game, so ask it not to go to sleep. The browser drops this when the page is hidden, so ask again on return.
+let awake=null, awakeAsk=false;
+async function keepAwake(){ const want=!document.hidden&&(TV||!!game);
+  if(!want){ awake?.release().catch(()=>{}); awake=null; return }
+  if(awake&&!awake.released||awakeAsk||!navigator.wakeLock) return; awakeAsk=true;
+  try{ awake=await navigator.wakeLock.request('screen') }catch{ awake=null } awakeAsk=false; if(document.hidden||!(TV||game)) keepAwake() }
 
 /* ---------- motion engine ---------- */
 // Turns body landmarks into simple moves: jump, step, duck, clap, hands, poses.
@@ -851,14 +893,15 @@ const FAR={z:1,raw:1};
 const isFar=()=>FAR.z>=1.25, TZ=()=>1+(FAR.z-1)*.6;
 const topY=y=>isFar()&&W<H?Math.max(y,160):y;   // keep big words below the score boxes
 let textZ=true;   // false while drawing something that has a fixed size, like a card
+const tvZ=()=>!TV?1:U<520?1.2:1.5;   // on a TV or projector everyone reads from across the room
 function setFar(z){ if(z===FAR.z) return; FAR.z=z; document.documentElement.style.setProperty('--z',z); $('play').classList.toggle('far',isFar()) }
 function farStep(dt){
   if(!camOn||game.hands||!M.lms||!M.upper) return;
-  const want=clamp(.17/M.sw,1,U<520?1.7:1.3); FAR.raw+=(want-FAR.raw)*Math.min(1,dt*.8);
+  const want=Math.max(tvZ(),clamp(.17/M.sw,1,U<520?1.7:1.3)); FAR.raw+=(want-FAR.raw)*Math.min(1,dt*.8);
   if(Math.abs(FAR.raw-FAR.z)>.08) setFar(Math.round(FAR.raw*10)/10) }
 function map(x,y){ const {s,ox,oy}=cover(); return [W-(ox+x*vw()*s), oy+y*vh()*s] }
-function drawCamera(){
-  const c=cover(), {s,ox,oy}=c; g.save(); g.translate(W,0); g.scale(-1,1); backdrop(0,0,W,H,c); g.restore(); g.save(); g.filter='saturate(1.15) contrast(1.05) brightness(1.04)'; g.translate(W,0); g.scale(-1,1); g.drawImage(video,ox,oy,vw()*s,vh()*s); g.restore();
+function drawCamera(){   // no color filter here: a filter on every camera picture was the slowest part of drawing a game
+  const c=cover(), {s,ox,oy}=c; g.save(); g.translate(W,0); g.scale(-1,1); backdrop(0,0,W,H,c); g.restore(); g.save(); g.translate(W,0); g.scale(-1,1); g.drawImage(video,ox,oy,vw()*s,vh()*s); g.restore();
   const vg=g.createRadialGradient(W/2,H/2,U*.45,W/2,H/2,Math.max(W,H)*.75); vg.addColorStop(0,'#0000'); vg.addColorStop(1,'#0005'); g.fillStyle=vg; g.fillRect(0,0,W,H);
 }
 function sky(a,b){ const gr=g.createLinearGradient(0,0,0,H); gr.addColorStop(0,MD.tint(a)); gr.addColorStop(1,MD.tint(b)); g.fillStyle=gr; g.fillRect(0,0,W,H) }
@@ -1997,7 +2040,7 @@ function drawMe(r,seated,lights){   // lights: draws its own body lines (used by
   const [x,y,w,h]=r; g.save(); g.beginPath(); g.rect(x,y,w,h); g.clip();
   if(camOn&&video.readyState>=2){
     const c=place(w,h), sc=c.s, ox=x+c.ox, oy=y+c.oy;
-    g.save(); g.translate(2*x+w,0); g.scale(-1,1); backdrop(x,y,w,h,c); if(!lights) g.filter='saturate(1.15) contrast(1.05) brightness(1.04)'; g.drawImage(video,ox,oy,vw()*sc,vh()*sc); g.restore();
+    g.save(); g.translate(2*x+w,0); g.scale(-1,1); backdrop(x,y,w,h,c); g.drawImage(video,ox,oy,vw()*sc,vh()*sc); g.restore();
     const lm=M.lms; if(lights) lights(lm&&(i=>(lm[i].visibility??1)>.5?[2*x+w-(ox+lm[i].x*vw()*sc), oy+lm[i].y*vh()*sc]:null));
     else if(lm){ const P=i=>[2*x+w-(ox+lm[i].x*vw()*sc), oy+lm[i].y*vh()*sc], vis=i=>(lm[i].visibility??1)>.5;
       g.strokeStyle='#ffffffcc'; g.lineWidth=Math.max(3,Math.min(w,h)*.012); g.lineCap='round';
@@ -2418,12 +2461,12 @@ function play(k,step=null){
   gcEvent('play-'+k,'Play: '+(GAMES[k]?.name||k));
   key=k; game=GAMES[k]; if(MD.adult) CV.ready(CO?.need(k,step?.moves||game.moves)||[]); SPD=speedOf(k)[3]; state=game.init(); state.sp=SPD; if(state.song==null) BGM.tune(k,step); if(state.song!=null) BGM.song(state.song,state.bpm); if(game.secs) state.t=game.secs; if(game.lives) state.lives=game.lives; if(step){ if(step.secs) state.t=step.secs; state._rested=true }   // in a routine the rests come between the games
   M.reset(); M.jumpThr=game.jumpThr; M.neckBase=null; SH.length=0; FX.length=0; jolt.k=0; simX=null;
-  M.near=game.tag==='move'; F.k=0; F.box=null; smallT=0; doll=null; FAR.raw=1; setFar(1);
+  M.near=game.tag==='move'; F.k=0; F.box=null; smallT=0; doll=null;
   Object.assign(toon,{hop:0,trip:0,phase:0,arms:'down',duck:0,tilt:0});
   M.onJump=n=>{ toon.hop=1; if(phase==='play'){ if(!game.quietJump) sfx('boing'); game.onJump?.(state,n) } };
   M.onStep=n=>{ if(phase==='play'){ if(!game.quietJump) sfx('tap'); game.onStep?.(state,n) } };
   hush(); greeted=false;
-  ['home','detail','result','pauseM','leaveSheet'].forEach(i=>$(i).style.display='none'); $('play').style.display='block'; $('play').classList.toggle('split',!!game.split); fit(); $('play').style.setProperty('--c',game.col); $('play').style.setProperty('--em',JSON.stringify(game.em));
+  ['home','detail','result','pauseM','leaveSheet'].forEach(i=>$(i).style.display='none'); $('play').style.display='block'; $('play').classList.toggle('split',!!game.split); fit(); FAR.raw=tvZ(); setFar(FAR.raw); goBig(); keepAwake(); $('play').style.setProperty('--c',game.col); $('play').style.setProperty('--em',JSON.stringify(game.em));
   relaxed=false; lostT=0; prev=performance.now(); cancelAnimationFrame(raf); raf=requestAnimationFrame(loop);
   if(RT?.i){ greeted=true; state._pre=true; startRest(8,`Good work! Next: ${RT.step.name||game.name}! Breathe in, and breathe out.`) }   // next game of a routine: the camera is already on
   else if(useCam){ startCamera(); toFit() } else { stopCamera(); toCount() }
@@ -2565,13 +2608,13 @@ $('pCam').onclick=()=>{ if(useCam){ useCam=false; stopCamera(); resume() } else 
 $('pQuit').onclick=()=>{ $('leaveSheet').style.display='block' };
 $('leaveStay').onclick=()=>{ $('leaveSheet').style.display='none' };
 $('leaveGo').onclick=()=>endGame();
-document.addEventListener('visibilitychange',()=>{ if(document.hidden&&game) pause() });
-function endGame(){ RT=null; hush(); cancelAnimationFrame(raf); stopCamera(); game=null; phase=''; $('play').classList.remove('fit'); ['play','result','veil','pauseM','leaveSheet','detail'].forEach(i=>$(i).style.display='none'); $('home').style.display='block'; renderHome() }
+document.addEventListener('visibilitychange',()=>{ if(document.hidden&&game){ pause(); if(phase==='done'){ stopCamera(); $('resWave').style.display='none' } } keepAwake() });
+function endGame(){ RT=null; hush(); cancelAnimationFrame(raf); stopCamera(); game=null; phase=''; keepAwake(); $('play').classList.remove('fit'); ['play','result','veil','pauseM','leaveSheet','detail'].forEach(i=>$(i).style.display='none'); $('home').style.display='block'; renderHome() }
 // Grown-up results show today's active minutes in place of stars
 const dayRing=m=>`<svg viewBox="0 0 120 120" role="img" aria-label="${Math.floor(m)} / ${GOAL} min"><circle cx="60" cy="60" r="50"/><circle class="v" cx="60" cy="60" r="50" pathLength="100" stroke-dasharray="${Math.round(clamp(m/GOAL,0,1)*100)} 100"/><text x="60" y="64">${m<10?m.toFixed(1):Math.floor(m)}</text><text class="s" x="60" y="82">${T('of '+GOAL+' min')}</text></svg>`;
 function finish(){
   gcEvent('finish-'+key,'Finished: '+game.name);
-  phase='done'; big(''); if(!RT) stopCamera();
+  phase='done'; big(''); const wave=TV&&camOn&&!RT&&!game.hands; if(!RT&&!wave) stopCamera(); $('resWave').style.display='none';
   const score=Number(state.score)||0, best=bestOf(), bk=bestKey(key), isBest=best[bk]==null||score>best[bk], st=game.stars(state);
   if(isBest){ best[bk]=score; store.set('best.'+cur,best) }
   const log=logOf(); log.push({game:key,speed:speedOf(key)[0],score,secs:Math.round(state._dur||0),kcal:game.kcal(state),reps:game.reps(state),stars:st,date:new Date().toISOString()}); store.set('log.'+cur,log.slice(-1000));
@@ -2582,7 +2625,17 @@ function finish(){
   $('resStats').innerHTML=game.stats(state).map(([l,v])=>`<div><b>${T(String(v))}</b><span>${T(l)}</span></div>`).join('');
   $('result').style.display='grid';
   sfx('win'); say(`${title} You got ${score} points! ${isBest?'That is your best ever!':''}`,{now:true});
+  if(wave) waveAgain();
 }
+// On a big screen the phone is out of reach, so raising both hands starts the same game again. The camera stays on for this for 30 seconds at most.
+function waveAgain(){
+  const el=$('resWave'), end=performance.now()+30000; let down=false, up=0, was=performance.now(); el.style.display='block'; el.style.setProperty('--p',0); say('Raise both hands to play again.',{queue:true});
+  const step=now=>{ if(phase!=='done'||!camOn) return;
+    if(now>end){ stopCamera(); el.style.display='none'; return }
+    const dt=Math.min(.1,(now-was)/1000); was=now; track(now); const on=M.upper&&M.armsUp;
+    if(!on) down=true; up=on&&down?up+dt:Math.max(0,up-dt*2);   // many games end with the hands up, so they must come down first
+    el.style.setProperty('--p',Math.min(1,up/1.5)); if(up>1.5){ sfx('go'); return play(key) } raf=requestAnimationFrame(step) };
+  cancelAnimationFrame(raf); raf=requestAnimationFrame(step) }
 $('again').onclick=()=>{ unlockAudio(); if(RT) startRoutine(RT.id); else play(key) };
 $('bSnd').onclick=()=>{ unlockAudio(); const on=!(AU.sfx||AU.voice||AU.music); setSnd('sfx',on); setSnd('voice',on); setSnd('music',on); if(on) sfx('click') }; $('toHome').onclick=endGame;
 
@@ -2602,6 +2655,9 @@ $('install').onclick=async()=>{
     :['Tap the browser menu <b>⋮</b> at the top right.','Tap <b>Install app</b> or <b>Add to Home screen</b>.','Tap <b>Install</b> or <b>Add</b>. Now find FitMasti on your home screen!']).map(t=>`<li>${T(t)}</li>`).join('');
   $('installM').style.display='grid' };
 $('goPlay').onclick=()=>{ unlockAudio(); say('Welcome to FitMasti! Pick a game and let\'s move!'); $(MD.adult?'coachSec':'starSec').scrollIntoView({behavior:'smooth',block:'start'}) };
+$('tvOff').onclick=()=>{ setTV(false); keepAwake(); try{ screen.orientation?.unlock?.() }catch{} if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}) };
+$('turnGo').style.display=screen.orientation?.lock&&document.documentElement.requestFullscreen?'':'none'; $('turnGo').onclick=async()=>{ await goBig(); if(innerWidth<innerHeight) $('turnGo').style.display='none' };   // it can't turn the picture here, so leave the other button
+$('turnNo').onclick=()=>document.documentElement.setAttribute('data-upright','');
 $('installOk').onclick=()=>{ $('installM').style.display='none' };
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')) navigator.serviceWorker.register('sw.js').catch(()=>{});
 installUI();
@@ -2610,7 +2666,7 @@ if(!players.length&&q.has('mode')) store.set('mode',asMode(q.get('mode')));   //
 // A link from one of our own pages: ?game=rope or ?routine=express opens that game's page. A new visitor adds a name first.
 let linkG=q.get('game'), linkR=q.get('routine'); if(!Object.hasOwn(GAMES,linkG||'')) linkG=null; if(!Object.hasOwn(ROUTINES,linkR||'')) linkR=null;
 function openLink(){ if(!me()||!(linkG||linkR)) return; const g=linkG, r=linkR; linkG=linkR=null; history.replaceState(null,'',location.pathname); g?showDetail(g):showRoutine(r) }
-$('home').style.display='block'; renderHome(); if(!me()) openWho(); else openLink();
+$('home').style.display='block'; renderHome(); keepAwake(); if(!me()) openWho(); else openLink();
 L.onChange(()=>{ sndUI(); renderHome(); if($('who').style.display==='grid') openWho(); unlockAudio(); say('Hi! I am Coach Kiwi!',{now:true}) });
 fetch('https://fitmasti.goatcounter.com/counter/'+encodeURIComponent('/fitmasti/')+'.json').then(r=>r.ok?r.json():null).then(d=>{ const n=parseInt(String(d?.count||'0').replace(/\D/g,''))||0; if(n>=10){ const show=()=>{ $('visits').textContent=T('👀 '+n.toLocaleString('en-IN')+' visits so far. Thank you for playing!') }; show(); L.onChange(show); $('visits').style.display='block' } }).catch(()=>{});
 if(q.has('autoplay')) play(q.get('autoplay'));
